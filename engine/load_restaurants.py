@@ -46,22 +46,27 @@ try:
         INSERT INTO restaurants
           (id, name, description, cuisine_type, category_id, location_id, address,
            price_range, halal_status, halal_source, avg_price, operating_hours,
+           latitude, longitude, saji_id, saji_halal_label, michelin, is_24h,
            is_active, created_at, updated_at)
-        VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,1,NOW(),NOW())
+        VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,1,NOW(),NOW())
         ON DUPLICATE KEY UPDATE
            name=VALUES(name), description=VALUES(description),
            cuisine_type=VALUES(cuisine_type), category_id=VALUES(category_id),
            location_id=VALUES(location_id), address=VALUES(address),
            price_range=VALUES(price_range), halal_status=VALUES(halal_status),
            halal_source=VALUES(halal_source), avg_price=VALUES(avg_price),
-           operating_hours=VALUES(operating_hours), updated_at=NOW()
+           operating_hours=VALUES(operating_hours), latitude=VALUES(latitude),
+           longitude=VALUES(longitude), saji_id=VALUES(saji_id),
+           saji_halal_label=VALUES(saji_halal_label), michelin=VALUES(michelin),
+           is_24h=VALUES(is_24h), updated_at=NOW()
     """
     for r in rest.itertuples(index=False):
         cur.execute(sql, (
             int(r.restaurant_id), r.restaurant_name, r.description, r.cuisine_type,
             category_id[r.category], location_id[(r.city, r.state)], r.address,
             r.price_range, r.halal_status, r.halal_source, float(r.avg_price_rm),
-            r.operating_hours))
+            r.operating_hours, r.latitude, r.longitude, r.saji_id,
+            r.saji_halal_label, r.michelin, int(r.is_24h)))
 
     conn.commit()
 except Exception:
