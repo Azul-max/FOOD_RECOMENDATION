@@ -1,0 +1,56 @@
+Loaded restaurants: 459 rows, 13 columns
+Loaded menu items:  971 rows, 7 columns
+Duplicate restaurants removed: 0
+Rows with invalid halal_status: 0
+Rows with invalid price_range:  0
+Rows where price_range disagrees with avg_price_rm: 0
+Rows sharing an address with another restaurant: 2
+Menu items that match no restaurant: 0
+
+halal_status counts:
+halal_status
+unknown      335
+not_halal    124
+
+cuisine_type counts:
+cuisine_type
+Seafood    134
+Other      103
+Malay       95
+Cafe        44
+Chinese     40
+Indian      28
+Western     14
+Thai         1
+
+state counts:
+state
+Kuala Lumpur       79
+Pulau Pinang       64
+Selangor           40
+Sabah              31
+Johor              29
+Perak              29
+Melaka             25
+Sarawak            24
+Pahang             21
+Terengganu         19
+Kelantan           17
+Negeri Sembilan    17
+Kedah              16
+Labuan             16
+Perlis             16
+Putrajaya          16
+
+avg_price_rm summary:
+count     459.00
+mean       45.06
+std        96.81
+min         5.75
+25%        15.00
+50%        22.00
+75%        40.00
+max      1035.00
+
+Columns that are completely empty: ['operating_hours']
+WARNING: no halal_certified restaurants. The halal filter cannot be tested yet.

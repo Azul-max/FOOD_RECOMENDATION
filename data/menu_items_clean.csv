@@ -1,0 +1,972 @@
+﻿menu_item_id,restaurant_id,food_name,food_price_rm,food_category
+1,1,Halal Butter Prawns with Crispy Egg Floss,36.0,Seafood
+2,1,Chili Mud Crab (Market Weight),92.5,Seafood
+3,2,Original Pontian Red Tomato-Chili Wantan Mee,8.25,Chinese
+4,3,Wood-Fired Banana Cake (Large Box - 10 Slices),13.0,Cafe
+5,3,Traditional Coconut Bun (Pack of 4),6.0,Cafe
+6,4,Vegan Vegetarian Char Siew & Roast Rice,10.5,Malay
+7,4,Vegan Curry Laksa Johor Style,11.0,Malay
+8,5,Crispy Vegetarian Hainanese Chicken Chop,24.0,Western
+9,5,Vegetarian Johor Asam Laksa,16.0,Western
+10,6,Fried Hainanese Chicken Chop (Black Pepper or Mushroom Gravy),21.0,Western
+11,6,Grilled Hainanese Chicken Chop,21.0,Western
+12,7,Sungai Rengit Superior Broth Live Lobster,200.0,Seafood
+13,7,Salted Egg Yolk Mud Crab,110.0,Seafood
+14,8,Claypot Curry Fish Head (Small / 1-2 Pax),32.0,Seafood
+15,8,Claypot Curry Fish Head (Large / 3-4 Pax),58.0,Seafood
+16,9,Sup Tulang Merah with Crusty Bread,16.0,Other
+17,9,Teh Tarik Halia & Traditional Kuih,5.0,Other
+18,10,Roti Bun Bakar Butter & Kaya,5.9,Cafe
+19,10,Kluang Kopi Susu (Hot / Iced),5.9,Cafe
+20,10,Nasi Lemak Ayam Rendang,11.9,Cafe
+21,11,Kopi 434 Elephant Bean Liberica Coffee,6.0,Chinese
+22,11,Nasi Lemak with Muar Otak-Otak & Ayam Rendang,21.0,Chinese
+23,12,Hakka Big Tree Lei Cha (Thunder Tea Rice),8.5,Chinese
+24,12,Kulai Hakka Stuffed Yong Tau Foo Platter,10.0,Chinese
+25,13,Mee Bandung Muar Special (Beef & Poached Egg),11.5,Malay
+26,14,Salted Egg Yolk Coastal Crab & Sotong,48.0,Seafood
+27,14,Crispy Butter Prawns Mersing Style,36.0,Seafood
+28,15,Sup Kambing Special with Benggali Bread,15.0,Other
+29,15,Sup Gear Box (Beef Marrow Bone),28.5,Other
+30,16,Murtabak Special Cheese (Beef / Chicken / Mutton),21.0,Other
+31,17,Nasi Briyani Gam Kambing (Mutton),19.0,Other
+32,17,Nasi Briyani Gam Ayam Merah,15.0,Other
+33,18,Nasi Dagang Gulai Ikan Tongkol Mersing,8.0,Malay
+34,18,Keropok Lekor Mersing Goreng Panas,5.0,Malay
+35,19,Paper-Baked Herbal Chicken (Half Bird),29.0,Seafood
+36,19,Curry Assam Fish Fillet,26.0,Seafood
+37,19,Claypot Tofu with Prawns,18.0,Seafood
+38,20,Nasi Briyani Gam Kambing / Daging,19.0,Other
+39,20,Sirap Bandung Soda Johor,5.0,Other
+40,21,Signature Hainanese Chicken Chop,21.9,Western
+41,21,Charcoal Kaya & Butter Toast,4.9,Western
+42,21,Mee Bandung Johor,14.9,Western
+43,22,Kacang Pool Daging Special (with Egg & Thick Toast),8.5,Malay
+44,22,Lontong Kering Johor,10.0,Malay
+45,22,Mee Rebus Johor,8.5,Malay
+46,23,Herbal Angelica Roast Duck (Half),38.0,Cafe
+47,23,Char Siew & Crispy Roast Pork Platter,24.0,Cafe
+48,24,Charcoal Chicken & Beef Satay (10 Skewers),16.0,Malay
+49,24,Specialty Duck & Mutton Satay (5 Skewers),12.5,Malay
+50,25,Nasi Beringin Ayam Masak Merah & Acar Nenas,12.0,Other
+51,25,Nasi Beringin Kari Kambing Segamat,16.0,Other
+52,26,Johor Straits Chili Crab with Fried Mantou,87.5,Seafood
+53,26,Ikan Siakap Bakar Sambal & Kupang (Mussels),45.0,Seafood
+54,27,Kam Heong Lala (Mersing Coastal Clams),24.0,Seafood
+55,27,Steamed Teochew Style Sea Grouper,70.0,Seafood
+56,28,Belangkas Sambal Tumis / Asam Pedas,46.5,Other
+57,29,Mee Rebus Tulang Gear Box,28.5,Malay
+58,29,Sup Gear Box Kambing / Lembu,31.0,Malay
+59,30,Peknga Kelapa (Kedah Coconut Pancake) with Gulai Ikan Temenung,9.75,Indian
+60,30,Roti Canai Sarang Burung,7.75,Indian
+61,31,Pandan Gula Melaka Cake & Specialty Coffee,23.0,Cafe
+62,32,Laksa Beras Telok Kechai with Sambal Kelapa,8.0,Malay
+63,33,Nasi Kandar Ayam Goreng & Sotong Kari,15.0,Seafood
+64,33,Roti Canai Banjir & Teh Tarik,5.5,Seafood
+65,34,Kuey Teow Kerang Special (Cockles & Prawns),10.0,Seafood
+66,34,Kuey Teow Kerang Telur Mata,9.0,Seafood
+67,35,Lai Huat Northern Curry Mee Special,10.0,Other
+68,36,Laksa Ikan Sekoq (Whole Mackerel Laksa Kedah),10.0,Malay
+69,36,Cendol Pulut & Pasembur Tepi Pantai,6.0,Malay
+70,37,Nasi Dagang Gulai Ikan Tongkol,12.0,Malay
+71,37,Nasi Dagang Daging Kerutuk / Korma Kambing,16.0,Malay
+72,38,Nasi Kandar Ayam Goreng + Kuah Banjir,11.0,Seafood
+73,38,Nasi Kandar Sotong Masala,15.0,Seafood
+74,39,Nasi Lemak Kuning Ayam Goreng + Kuah Campur,10.0,Malay
+75,39,Nasi Lemak Daging Masak Hitam,12.0,Malay
+76,40,Crispy Butter Tiger Prawns,58.0,Seafood
+77,40,Chili Mud Crab,127.5,Seafood
+78,40,Nyonya Steamed Sea Bass,65.0,Seafood
+79,41,Siakap Stim Limau & Tiga Rasa,46.0,Seafood
+80,41,Seafood Kerabu Maggi Siam,14.0,Seafood
+81,42,Salted Egg Yolk Coastal Crab,76.5,Seafood
+82,42,Kam Heong Clams & Stir-Fried Kangkung,24.0,Seafood
+83,43,Gulai Ikan Langkawi (Andaman Fish Curry),125.0,Malay
+84,43,Rendang Daging Warisan,135.0,Malay
+85,44,Salted Egg Yolk Crispy Squid,26.0,Seafood
+86,44,Black Pepper Crab,100.0,Seafood
+87,44,Sambal Belacan Kangkung,14.0,Seafood
+88,45,Laksa Kedah with Sambal Kelapa,6.5,Malay
+89,45,Laksa Special (Extra Fish & Egg),8.5,Malay
+90,46,Ayam Percik Kelantan (Charcoal Grilled),12.0,Western
+91,46,Nasi Kerabu Ayam Percik + Solok Lada,16.0,Western
+92,46,Kuih Akok & Jala Mas,5.0,Western
+93,47,Kelantan-Thai Seafood Kerabu Maggi,10.0,Seafood
+94,47,Charcoal Lokcing Sate Ikan with Sweet & Spicy Dip,5.0,Seafood
+95,48,Charcoal Roti Bakar Kaya & Butter,4.0,Malay
+96,48,Kopi O Kaw (Traditional Brew),3.0,Malay
+97,48,Kelantan Red-Rice Nasi Dagang Packet,6.5,Malay
+98,49,Nasi Kak Wook Original (Gulai Ayam + Ayam Goreng Kunyit),7.5,Malay
+99,49,Teh Tarik Beng Kelantan (Iced Pulled Tea),3.0,Malay
+100,50,Roti Titab (Original Kaya & Half-Boiled Egg Toast),6.5,Chinese
+101,50,Nasi Berlauk Air Dingin (Packed Kelantan Rice),8.0,Chinese
+102,50,Nasi Tumpang Kelantan,7.5,Chinese
+103,51,Nasi Kerabu Tumis Daging Bakar,12.0,Malay
+104,51,Nasi Kerabu Ayam Percik & Solok Lada,13.5,Malay
+105,52,Nasi Air Special (Chicken & Beef Broth Rice),8.5,Other
+106,52,Mee Celup Kelantan,8.0,Other
+107,53,Nasi Kerabu Daging Bakar & Solok Lada,10.0,Malay
+108,53,Nasi Kerabu Ayam Percik & Telur Masin,10.5,Malay
+109,54,Kelantan Laksam (Steamed Rice Rolls in Coconut Fish Gravy),6.0,Malay
+110,54,Kuih Akok Kedut (Charcoal Egg & Palm Sugar Custard),5.0,Malay
+111,55,Kelantan Nasi Kerabu with Solok Lada & Ayam Percik,11.0,Malay
+112,55,Nasi Tumpang (Layered Banana-Leaf Cone Rice),6.5,Malay
+113,55,"Kuih Akok, Jala Mas & Kuih Nekbat Assortment",7.0,Malay
+114,56,Kelantan Crispy Kerabu Chicken,24.0,Other
+115,56,Steamed Red Snapper with Lime & Chili,48.0,Other
+116,57,Nasi Ulam Kampung Set with Budu & Tempoyak,12.0,Malay
+117,57,Ikan Keli Goreng Berempah,7.0,Malay
+118,57,Singgang Ikan Tongkol (Clear Galangal Fish Broth),8.0,Malay
+119,58,Nasi Kukus Ayam Goreng Berempah,9.5,Malay
+120,58,Nasi Kukus Gulai Kawah Daging,12.0,Malay
+121,59,Siakap Stim Limau (Thai Lime Steamed Sea Bass),48.0,Seafood
+122,59,Tom Yum Seafood Kelantan-Thai,24.0,Seafood
+123,60,Sotong Celup Tepung (Crispy Battered Whole Squid),21.5,Seafood
+124,60,Ikan & Udang Celup Tepung Platter,18.0,Seafood
+125,61,Teh Tarik Madu Buih (Frothy Honey Pulled Tea),6.0,Seafood
+126,61,Sup Kepala Ikan Merah (Red Snapper Fish Head Soup),50.0,Seafood
+127,62,Maggi Sotong Special (Whole Fresh Squid Noodles),15.0,Seafood
+128,62,Lokcing Sate Ikan Kelantan (10 Skewers),6.0,Seafood
+129,63,Dewakan Multi-Course Tasting Menu,870.0,Other
+130,63,House-Fermented Non-Alcoholic Juice & Kombucha Pairing,230.0,Other
+131,64,Akar Dinner Tasting Menu,504.0,Other
+132,64,Weekend Lunch Tasting Menu,324.0,Other
+133,65,Beta Seasonal Malaysian Tasting Menu,630.0,Malay
+134,65,Malaysian Craft Cocktail & Wine Pairing,315.0,Malay
+135,66,Chef Noom Seasonal Tasting Menu (incl. Lost Recipe Tom Yum),660.0,Thai
+136,67,Les Classiques / Seasonal Dinner Tasting Menu,893.0,Other
+137,67,Friday Lunch Degustation,418.0,Other
+138,68,Molina Seasonal Tasting Menu,613.0,Other
+139,69,Potager Dinner Tasting Menu,580.0,Other
+140,69,Potager Lunch Tasting Menu,370.0,Other
+141,70,Seasonal Malaysian Tasting Course,450.0,Malay
+142,71,Signature Herbal Claypot Bak Kut Teh,29.0,Chinese
+143,71,Braised Pork Trotter in Black Vinegar,27.0,Chinese
+144,72,Sri Lankan Mud Crab Curry,145.0,Seafood
+145,72,Egg Appam (Hopper) with Seenisambol,12.0,Seafood
+146,72,Boneless Mutton Varuval,46.0,Seafood
+147,73,Nasi Lemak Ayam Goreng Kunyit,16.9,Malay
+148,73,Nyonya Curry Laksa,16.0,Malay
+149,73,Melaka Gula Melaka Cendol,7.5,Malay
+150,74,Kerala Fish Pollichathu (Banana-Leaf Grilled Fish),71.5,Seafood
+151,74,Lacy Appam & Coconut Prawn Moilee,45.0,Seafood
+152,75,Nasi Ambeng Platter (for 2-4 pax),128.0,Cafe
+153,75,Ikan Talapia Goreng Berlada,45.0,Cafe
+154,76,Rendang Daging Selangor,58.0,Seafood
+155,76,Kambing Kuzi,64.0,Seafood
+156,76,Cucur Udang Chef Wan,28.0,Seafood
+157,77,Charcoal Claypot Chicken Rice,20.0,Chinese
+158,77,Double-Boiled Lotus Root Pork Soup,12.0,Chinese
+159,78,Ayam Pongteh (Braised Taucheo Chicken),33.0,Malay
+160,78,Nyonya Asam Pedas Fish,44.0,Malay
+161,78,Pai Tee (Crispy Nyonya Top Hats),18.0,Malay
+162,79,Mixed Seafood Noodle,25.9,Seafood
+163,79,Grouper Fish Head Noodle,27.9,Seafood
+164,80,Signature Herbal Soup Bak Kut Teh (Claypot),22.0,Chinese
+165,80,Dry Bak Kut Teh with Dried Cuttlefish & Okra,24.0,Chinese
+166,80,Youtiao (Fried Dough Crullers) & Shallot Oil Rice,5.0,Chinese
+167,81,Charcoal Claypot Chicken Rice,18.5,Chinese
+168,81,Claypot Salted Fish Pork Belly,18.0,Chinese
+169,82,Signature Lala Bee Hoon (Ginger Rice Wine Clams),17.0,Seafood
+170,82,Superior Prawn & Lala Bee Hoon,25.0,Seafood
+171,83,Nyonya Fish Asam Pedas,42.0,Other
+172,83,Ayam Kapitan,34.0,Other
+173,83,Nyonya Pie Tee,18.0,Other
+174,84,Smoked Hummus with Spiced Lamb & Pine Nuts,33.0,Cafe
+175,84,Charcoal Shish Tawook & Lamb Kebab Platter,66.5,Cafe
+176,85,Nyonya Laksa,18.0,Malay
+177,85,Ayam Pongteh,24.0,Malay
+178,85,"Pai Tee (Top Hats, 6 pcs)",15.0,Malay
+179,86,Heritage Herbal Claypot Bak Kut Teh,29.0,Chinese
+180,86,Braised Pork Trotter,22.0,Chinese
+181,87,Signature Ghee Masala Dosa,12.5,Indian
+182,87,Rava Idli & South Indian Filter Coffee,14.0,Indian
+183,88,Signature Poached Kampung Chicken Rice,17.75,Malay
+184,88,Caramelized Char Siu & Roast Pork Combo,22.0,Malay
+185,89,Steamed Hainanese Chicken Rice,12.5,Chinese
+186,89,Roasted Hainanese Chicken Rice,12.5,Chinese
+187,89,Claypot Asam Fish,26.0,Chinese
+188,90,Hor Poh Hakka Lei Cha,15.0,Other
+189,90,Hakka Yam Abacus Seeds,10.0,Other
+190,90,Hakka Five-Spice Chicken,22.0,Other
+191,91,Shaoxing Wine Loongtun Fish Head Soup,124.0,Seafood
+192,91,Claypot Braised Pork Belly with Salted Fish,36.0,Seafood
+193,92,Charcoal-Roasted Crispy Pork Belly (Siew Yuk),32.0,Other
+194,92,Char Siu & Poached Chicken Combo Rice,23.0,Other
+195,93,Butter Chicken Masala,32.0,Indian
+196,93,Garlic Cheese Naan,12.0,Indian
+197,93,Lamb Dum Biryani,38.0,Indian
+198,94,24-Hour Simmered Beef Pho,32.0,Western
+199,94,Nem Nuong Grilled Pork Skewers,34.0,Western
+200,95,Peel-Skin Roast Duck (Pipa / Crispy Duck),71.5,Other
+201,95,Eight Treasure Stuffed Duck (Pre-order),133.0,Other
+202,95,Steamed Cold Chicken with White Cut Ginger,46.0,Other
+203,96,Mixed Beef Dry Noodles & Brisket Soup,15.0,Other
+204,97,Banana Leaf Rice Set (Vegetarian Base),13.5,Other
+205,97,Crispy Fried Bitter Gourd (Peria Goreng),10.0,Other
+206,97,Mutton Varuval,18.0,Other
+207,98,Ember-Grilled Dry-Aged Duck with Buah Kulim,128.0,Seafood
+208,98,Wood-Fired Sabah Tiger Prawns with Percik Emulsion,88.0,Seafood
+209,99,Signature Crispy Dancing Fish,68.0,Malay
+210,99,Beef Rendang Padang,46.0,Malay
+211,100,Kashmiri Lamb Rogan Josh,54.0,Seafood
+212,100,Goan Prawn Curry with Appam,58.0,Seafood
+213,101,Charcoal Tandoori Lamb Barra Chops,118.0,Indian
+214,101,Black Truffle Cheese Kulcha Naan,38.0,Indian
+215,102,10-Mile Journey Tasting Menu,600.0,Other
+216,103,Murgh Makhani (Signature Butter Chicken),36.0,Indian
+217,103,Cheese Garlic Naan,14.0,Indian
+218,104,Teochew Braised Duck & Pork Belly Platter,38.0,Cafe
+219,104,Steamed Teochew Pomfret with Salted Plum,60.0,Cafe
+220,105,Signature Artisan Dim Sum Basket,50.0,Chinese
+221,105,Crispy Roasted Peking Duck,328.0,Chinese
+222,106,Signature Hainan Tea (Cham),4.3,Other
+223,106,Charcoal Kaya & Cold Butter Toast,4.5,Other
+224,107,Hand-Pulled Lanzhou Beef Noodle Soup (Mee Tarik),24.0,Chinese
+225,107,Xinjiang Cumin Lamb Skewers (6 pcs),36.0,Chinese
+226,108,Paneer Butter Masala with Garlic Naan,32.0,Indian
+227,108,Royal Vegetable Dum Biryani,28.0,Indian
+228,108,Crispy Masala Thosai with Sambar & Chutneys,16.0,Indian
+229,109,Opor Rusuk (Braised Spiced Beef Short Ribs),78.0,Malay
+230,109,Rendang Daging Bijan,54.0,Malay
+231,109,Pucuk Paku Goreng Tahi Minyak,32.0,Malay
+232,110,Vegetarian Char Siew & Roast Goose Rice,10.0,Chinese
+233,110,Vegetarian Curry Laksa Mee,9.5,Chinese
+234,110,Vegetarian Wanton Mee (Dry),9.5,Chinese
+235,111,Signature Flaky Egg Tart (Original / Charcoal Sesame / Green Tea),3.5,Other
+236,111,Char Siu Sou (Flaky BBQ Pork Puff),4.5,Other
+237,111,Steamed Siew Mai & Har Gow,9.0,Other
+238,112,Vegetarian Cantonese Dim Sum Trio,18.0,Chinese
+239,112,Crispy Yam Ring with Kung Pao Monkey Head Mushroom,32.0,Chinese
+240,112,Claypot Vegetarian Lou Shu Fun,16.0,Chinese
+241,113,Rendang Daging Selangor Chef Wan,58.0,Seafood
+242,113,Nasi Telang & Kerabu Pucuk Paku Kerang,36.0,Seafood
+243,113,Cucur Udang Rangup & Satay De.Wan,38.0,Seafood
+244,114,Monastery Vegan Mixed Rice (3 Dishes),7.5,Malay
+245,114,Friday Special Vegan Hakka Lei Cha,9.0,Malay
+246,114,Vegan Curry Laksa (Daily Noodle Stall),8.0,Malay
+247,115,Egg Custard Bun (Liu Sha Bao),16.5,Seafood
+248,115,Crispy Golden Prawn Cheong Fun,21.5,Seafood
+249,115,Royal Har Gao (Prawn Dumplings),18.5,Seafood
+250,116,Nasi Kandar Ayam Bawang Kuah Campur,16.0,Indian
+251,116,Nasi Briyani Kambing (Mutton Biryani),22.0,Indian
+252,116,Hameediyah Beef Murtabak,16.0,Indian
+253,117,Homst Signature Wet Butter Prawns,38.0,Seafood
+254,117,Kam Heong Lala (Halal Wok Clams),26.0,Seafood
+255,117,Cantonese Ying Yong Crispy Noodles (Halal),18.0,Seafood
+256,118,Charcoal Claypot Chicken Rice,20.5,Seafood
+257,118,Portuguese Style Grilled Stingray,24.0,Seafood
+258,119,Charcoal Grilled Chicken Wings (Pair),9.0,Seafood
+259,119,KL Dark-Soy Hokkien Mee,16.0,Seafood
+260,119,Sambal Grilled Stingray (Ikan Pari Bakar),28.0,Seafood
+261,120,Tandoori Chicken with Cheese Garlic Naan,18.0,Indian
+262,120,Mee Goreng Mamak Ayam,10.5,Indian
+263,121,Madam Kwan's Signature Nasi Lemak,32.9,Seafood
+264,121,Nasi Bojari (Tri-Color Rice with Assam Prawns & Beef Rendang),42.9,Seafood
+265,121,Madam Kwan's Penang Char Kway Teow (Pork-Free),27.9,Seafood
+266,122,Roti Canai Special (Banjir with Two Half-Boiled Eggs),6.5,Indian
+267,122,Mansion Thick Frothy Teh Tarik,3.5,Indian
+268,123,Braised Beef Hand-Pulled Mee Tarik,16.0,Other
+269,123,Pan-Fried Chicken & Chive Dumplings (8 pcs),15.0,Other
+270,124,Cheese Garlic Naan with Palak Paneer,26.0,Indian
+271,124,Ghee Podi Idli Platter,13.0,Indian
+272,124,Vegetarian Claypot Dum Biryani,22.0,Indian
+273,125,Nasi Lemak Basmati Ayam Goreng Berempah,14.5,Malay
+274,125,Nasi Lemak Paru Berempah,13.0,Malay
+275,126,Nasi Lemak Biasa,5.0,Malay
+276,126,Nasi Lemak Rendang Daging & Telur Mata,11.5,Malay
+277,127,Nasi Lemak Ayam Goreng,11.0,Seafood
+278,127,Nasi Lemak Sambal Sotong,13.0,Seafood
+279,127,Nasi Lemak Rendang Daging,13.5,Seafood
+280,128,Claypot Herbal Vegetarian Bak Kut Teh,22.0,Chinese
+281,128,Vegetarian Assam Pedas Fish Claypot,24.0,Chinese
+282,128,Wok-Fried Vegetarian Char Kway Teow,14.0,Chinese
+283,129,Nyonya Blue-Pea Nasi Lemak with Beef Rendang,24.0,Cafe
+284,129,Crispy Nyonya Pai Tee Cups (6 pcs),16.0,Cafe
+285,129,Nyonya Laksa Lemak,19.0,Cafe
+286,130,Oriental Signature Thick Egg Tart (2 pcs),10.6,Malay
+287,130,Oriental Signature Nasi Lemak Ayam Goreng Berempah,18.9,Malay
+288,130,Oriental Kopi Kaw (Hot / Iced),7.5,Malay
+289,131,Original Charcoal KL Dark Hokkien Mee,20.0,Chinese
+290,131,Moonlight Hor Fun (Yuet Kwong Hor),19.0,Chinese
+291,132,Caramelized Half-Fat Char Siew Rice,15.0,Other
+292,132,Crispy Crackling Siew Yoke,22.0,Other
+293,133,Nasi Kandar Ayam Bawang & Daging Masak Hitam,16.5,Seafood
+294,133,Fish Head Curry (Kari Kepala Ikan),60.0,Seafood
+295,134,Nasi Kandar Ayam Madu Kuah Campur,16.0,Indian
+296,134,Crispy Roti Canai Banjir with Dhal & Fish Curry,4.5,Indian
+297,134,Frothed Teh Tarik Halia,4.5,Indian
+298,135,Traditional Malay Kampung Lunch Buffet,58.0,Malay
+299,135,Patin Masak Tempoyak & Daging Salai Station,58.0,Malay
+300,135,Traditional Malay Kuih & Bubur Dessert Bar,38.0,Malay
+301,136,Ghee Paper Masala Thosai,14.0,Indian
+302,136,South Indian Vegetarian Banana Leaf Meal,18.0,Indian
+303,136,Steamed Idli & Medu Vadai Combo,10.5,Indian
+304,137,Sangeetha Mini Tiffin Set,16.5,Indian
+305,137,Mysore Masala Thosai,12.0,Indian
+306,137,Madras Brass Filter Coffee,5.5,Indian
+307,138,Original Herbal Claypot Bak Kut Teh,33.0,Chinese
+308,138,Dry Claypot Bak Kut Teh with Okra & Cuttlefish,35.5,Chinese
+309,139,Crispy Apam Balik Peanut & Sweet Corn,5.0,Malay
+310,139,Penang Assam Laksa Street Bowl,9.0,Malay
+311,139,Air Mata Kucing (Iced Longan & Monk Fruit Drink),4.5,Malay
+312,140,Cheese Chilli Garlic Naan & Dal Makhani,29.0,Indian
+313,140,Crispy Cheese Masala Thosai,16.0,Indian
+314,140,Mumbai Pani Puri & Chaat Platter,18.0,Indian
+315,141,Hainanese Chicken Chop,18.0,Western
+316,141,Hainanese Pork Chop,20.0,Western
+317,141,Roti Babi (Hainanese Stuffed Pork Bread),14.0,Western
+318,142,Ketam Masak Telur Masin / Cili (Flower Crab),32.0,Seafood
+319,142,Ikan Bakar Sambal Labuan,24.0,Seafood
+320,143,Nasi Campur Berlauk Ikan Bakar & Ulam,16.0,Seafood
+321,143,Ambuyat Set with Cacah Tempoyak & Ikan Ampap,24.0,Seafood
+322,144,Labuan Spiced Shell-Out Seafood Platter,51.5,Seafood
+323,144,House Double Beef Smash Burger,16.0,Seafood
+324,145,Wet Butter Chicken with Rice,16.0,Seafood
+325,145,Crispy Butter Prawns & Seafood Soup,28.0,Seafood
+326,146,Labuan Soto Daging & Nasi Lalapan,12.0,Indian
+327,146,Roti Canai Telur & Teh Tarik,6.5,Indian
+328,147,Cheese-Baked Giant Tiger Prawns,58.0,Seafood
+329,147,Kam Heong Mud Crab,115.0,Seafood
+330,148,Salted Egg Soft-Shell Crab,38.0,Seafood
+331,148,Wet Butter Prawns,42.0,Seafood
+332,149,Crispy Butter Oat Tiger Prawns,45.0,Seafood
+333,149,Hong Kong Style Steamed Coral Trout,87.5,Seafood
+334,150,Charcoal Ikan Bakar Labuan with Sambal Kicap,18.5,Seafood
+335,150,Sayap Ayam Madu & Satay Skewers,10.0,Seafood
+336,151,Labuan Nasi Lalapan Ayam & Ikan Bakar,16.0,Seafood
+337,151,Butter Cereal Labuan Tiger Prawns,38.0,Seafood
+338,152,Red Onion Signature Grilled Lamb Chop,42.0,Seafood
+339,152,Nasi Goreng Kampung Seafood Labuan,22.0,Seafood
+340,153,Labuan Island Grilled Fish & Herb Rice,32.0,Western
+341,153,Artisan Sabahan Coffee & Cake Set,22.0,Western
+342,154,Signature Tiara Laksa,24.0,Western
+343,154,Labuan Chicken Curry with Steamed Rice,26.0,Western
+344,155,Traditional Labuan Ambuyat Set with Cacah Tempoyak,12.0,Other
+345,155,Soto Daging Labuan,9.0,Other
+346,156,Labuan Seafood & Malaysian Heritage Buffet,98.0,Seafood
+347,156,Nasi Lemak Rendang & Labuan Curry Laksa,32.0,Seafood
+348,157,Labuan Pork-Free Curry Laksa,12.0,Cafe
+349,157,Kaya Butter Toast & Tenom Iced Kopi,8.5,Cafe
+350,158,Portuguese Baked Stingray (Ikan Pari Bakar Portugis),45.0,Seafood
+351,158,Straits Chili Crab with Fried Mantou,76.5,Seafood
+352,159,Claypot Asam Pedas Ikan Pari Set,23.0,Seafood
+353,160,Set Asam Pedas Ikan Pari / Tenggiri,20.0,Seafood
+354,160,Asam Pedas Daging Tetel,17.5,Seafood
+355,161,Asam Pedas Jenahak / Pari & Kampung Lauk,21.5,Seafood
+356,162,13-States Malaysian Traditional Coffee,10.0,Chinese
+357,162,Claypot Nyonya Laksa,18.0,Chinese
+358,163,Freshly Brewed Satay Celup Peanut Pot,18.0,Seafood
+359,163,"Assorted Skewered Prawns, Cockles, Abalone & Vegetables",3.0,Seafood
+360,164,Chef Cyril Heirloom Kari Debal (Devil's Curry),38.5,Cafe
+361,164,Kristang Babi Pongteh & Sambal Timun,33.0,Cafe
+362,165,Kari Debal (Kristang Devil's Curry),35.0,Seafood
+363,165,Portuguese Baked Stingray / Fish in Foil,47.5,Seafood
+364,165,Traditional Eurasian Sugee Cake,12.0,Seafood
+365,166,Halal Hainanese Poached Chicken & Rice Balls Set,18.0,Chinese
+366,166,Nyonya Asam Pedas Fish Claypot,26.0,Chinese
+367,166,Melaka Nyonya Cendol Gula Melaka,7.5,Chinese
+368,167,Chicken Rice Balls (5 Balls),4.5,Other
+369,167,Poached Hainanese Chicken (Half Bird),26.0,Other
+370,167,Asam Fish Fillet,20.0,Other
+371,168,Portuguese Baked Fish & Sambal Petai Prawns,43.5,Seafood
+372,169,Baba Cendol with Gula Melaka,5.5,Malay
+373,169,Durian Cendol,8.5,Malay
+374,169,Baba Nyonya Laksa (Coconut Curry Laksa),12.0,Malay
+375,170,Crispy Durian Puffs (Box),12.0,Other
+376,170,Gula Melaka Putu Piring,6.0,Other
+377,170,Fresh Watermelon Juice in Whole Fruit,10.0,Other
+378,171,Original Coconut Shake Special (with Vanilla Ice Cream),5.5,Other
+379,171,Kuih Keria Gula Melaka,3.0,Other
+380,172,Kuih Keria Gula Melaka (5 pieces),5.0,Other
+381,173,Vegetarian Melaka Nyonya Laksa,12.5,Malay
+382,173,Vegetarian Hainanese Rice Balls Set,13.0,Malay
+383,174,Ikan Siakap Bakar Sambal Petai,46.0,Seafood
+384,174,Sotong Goreng Tepung Rangup,22.0,Seafood
+385,174,Ketam Masak Lemak & Chili Crab Alai,66.5,Seafood
+386,175,Ayam Buah Keluak,26.0,Other
+387,175,Ayam Pongteh (Fermented Bean Chicken & Potato),22.0,Other
+388,175,Nyonya Popiah (2 Rolls),12.0,Other
+389,176,Charcoal Tandoori Chicken Quarter,12.0,Indian
+390,176,Double Cheese Garlic Naan,9.0,Indian
+391,176,Chicken Tikka Masala,15.0,Indian
+392,177,Signature Melaka Pork-Lard Popiah,3.5,Other
+393,178,Gula Melaka Putu Piring (5 pieces),7.5,Other
+394,179,Asam Pedas Ikan Pari Melaka,16.0,Seafood
+395,179,Nasi Lemak Ayam Masak Merah,12.0,Seafood
+396,179,Teh Tarik Halia Melaka,3.5,Seafood
+397,180,Ikan Pari Bakar Sambal Umbai (Charcoal-Grilled Stingray),45.0,Seafood
+398,180,Butter Cereal Tiger Prawns & Nasi Lemak Bungkus,38.0,Seafood
+399,180,Kerang Bakar Sambal Kicap (Charcoal-Grilled Cockles),16.0,Seafood
+400,181,Nasi Kandar Ayam Bawang & Kuah Banjir,14.5,Indian
+401,181,Cheese Garlic Naan & Tandoori Chicken,16.0,Indian
+402,182,Ikan Gerang Asam (Melaka Nyonya Tamarind Fish),36.0,Seafood
+403,182,Udang Lemak Nanas (Pineapple Coconut Prawns),34.0,Seafood
+404,182,Ayam Pongteh,24.0,Seafood
+405,183,Itik Salai Masak Lemak Terachi,18.0,Malay
+406,183,Daging Salai & Pucuk Ubi Masak Lemak,15.0,Malay
+407,184,Original Pork Siew Pau (Per Piece),3.0,Other
+408,184,Flaky Portuguese-Style Egg Tart,3.0,Other
+409,185,Hainanese Chicken Chop with Brown Onion Gravy,18.5,Western
+410,185,Kaya Butter Toast & Kopi O,6.75,Western
+411,186,Cendol Biasa,4.0,Malay
+412,186,Cendol Pulut Kacang Jagung,5.5,Malay
+413,186,Rojak Pasembur,7.5,Malay
+414,187,Daging Salai Masak Lemak Opah,19.0,Malay
+415,187,Rendang Daging Minang & Sambal Gesek,20.0,Malay
+416,188,Whole Smoked Duck (Itik Salai Terachi),55.0,Malay
+417,188,Daging Salai Masak Lemak Cili Api Rice Set,15.0,Malay
+418,189,Itik Salai Masak Lemak Cili Api Set,16.0,Malay
+419,189,Daging Salai & Keli Salai Masak Lemak,14.0,Malay
+420,190,Set Itik Salai Masak Lemak Cili Api,20.0,Malay
+421,191,Lempeng Kelapa with Sambal Bilis,7.0,Malay
+422,191,Roti Jala & Kari Ayam Kampung,8.5,Malay
+423,192,Signature Seremban Sweet-Soy Baked Crab,107.5,Seafood
+424,192,Marmite Chicken,26.0,Seafood
+425,193,Set Nasi Putih Daging Salai Masak Lemak,15.0,Malay
+426,193,Ikan Keli Salai Masak Lemak (Smoked Catfish),14.0,Malay
+427,193,Puyuh Salai Goreng Berempah (Smoked Quail),12.0,Malay
+428,194,Dry Seremban Beef Noodles (Mixed Beef & Tendon),13.0,Other
+429,194,Clear Soup Beef Ball Noodles,11.5,Other
+430,195,Daging Salai Masak Lemak Cili Api,16.0,Malay
+431,195,Itik Salai Masak Lemak Cili Api (Smoked Duck),18.0,Malay
+432,195,Sambal Gesek Ikan Bilis & Ulam Kampung,6.0,Malay
+433,196,Daging Salai Masak Lemak Cili Api,14.0,Malay
+434,196,Ayam Kampung Masak Lemak Cili Api,12.0,Malay
+435,196,Sambal Tempoyak Daun Kayu,7.0,Malay
+436,197,Daging Salai Masak Lemak Cili Api,15.6,Malay
+437,197,Itik Salai Masak Lemak Cili Api,20.7,Malay
+438,197,Keli Salai Masak Lemak,13.0,Malay
+439,198,Marmite / Salted Egg Mud Crab,92.5,Seafood
+440,198,Sizzling Hotplate Otak-Otak,27.0,Seafood
+441,199,Signature Dry Yi Poh Loh Shu Fun,9.5,Other
+442,199,Char Siew Hakka Mee,9.5,Other
+443,200,"Cameron Highlands Scones with Strawberry Jam, Clotted Cream & BOH Palas Supreme Tea",25.0,Cafe
+444,201,Nasi Kukus Ayam Goreng Berempah,9.5,Malay
+445,201,Nasi Kukus Ayam Percik,11.5,Malay
+446,202,Nasi Minyak Gulai Ayam,7.0,Malay
+447,202,Nasi Dagang Ikan Tongkol,7.5,Malay
+448,203,Ikan Patin Masak Tempoyak (Sangkar / Sungai),30.5,Western
+449,203,Pais Patin Tempoyak (Banana-Leaf Grilled Patin),31.0,Western
+450,203,Sambal Hitam Pahang (Belimbing Buluh Anchovy Sambal),8.5,Western
+451,204,Gulai Patin Tempoyak Temerloh,29.0,Malay
+452,204,Pais Patin Bakar Tempoyak,29.0,Malay
+453,205,ABC Special with Homemade Pandan & Peanut Ice Cream,7.5,Other
+454,206,Wood-Fired Bamboo Lemang with Beef Rendang,14.0,Malay
+455,206,Smoky Bentong Charcoal Ayam Bakar,12.0,Malay
+456,207,Puding Raja Pahang (Royal Banana & Jala Mas Custard),16.0,Western
+457,207,Smoked Duck Masak Lemak Pasta,28.0,Western
+458,208,Murtabak Mengkasar Daging Special (Double Layer),14.0,Other
+459,208,Murtabak Mengkasar Ayam,13.0,Other
+460,209,Ikan Patin Masak Tempoyak (Patin Mas),20.0,Malay
+461,209,Ikan Patin Buah Masak Tempoyak (Wild River),32.5,Malay
+462,209,Sambal Hitam Pahang (Belimbing Buluh & Anchovy),5.0,Malay
+463,210,Ikan Pari Bakar Petai (Grilled Stingray with Petai Sambal),43.5,Seafood
+464,210,Sotong Celup Tepung (Crispy Battered Squid),22.0,Seafood
+465,210,Siakap Tiga Rasa (Three-Flavor Sea Bass),45.0,Seafood
+466,211,Cameron Highlands Charcoal Steamboat Set (for 2),75.0,Other
+467,211,Nyonya Curry Kapitan Chicken,35.0,Other
+468,212,Signature Kuantan Curry Mee,9.5,Other
+469,212,Kopi O & Kaya Butter Toast,6.5,Other
+470,213,Salted Egg Yolk Soft-Shell Crab,36.0,Seafood
+471,213,Cantonese Crispy Yee Mee (Seafood),18.0,Seafood
+472,214,Claypot Patin Tempoyak Set with Ulam & Sambal Hitam,26.5,Chinese
+473,215,Ratha Signature Fish Head Curry,55.0,Seafood
+474,215,Banana Leaf Rice with Mutton Peratal,22.0,Seafood
+475,216,Patin Gulai Masam Tempoyak,27.0,Malay
+476,217,Sate Ayam (Chicken Satay),1.6,Malay
+477,217,Sate Daging (Beef Satay),1.8,Malay
+478,217,Sate Kambing (Mutton Satay),2.4,Malay
+479,218,Stuffed Bentong Tau Fu Pok (5 pcs),8.0,Other
+480,218,Silky Bentong Ginger Tau Fu Fah,4.5,Other
+481,219,Homemade Highland Scones with Fresh Cream & Strawberry Jam,9.25,Cafe
+482,219,Freshly Baked Chicken Pie,8.5,Cafe
+483,220,Thong Kee Signature '1+1' Iced Hainan Cham,4.5,Cafe
+484,220,Crispy Butter Kaya Croissant & Half-Boiled Eggs,9.5,Cafe
+485,221,Mastan Ghany Mee Rebus Special,8.0,Seafood
+486,221,Rojak Pasembur with Cucur Udang,8.5,Seafood
+487,222,Ansari Special Cendol Pulut & Red Bean,4.5,Seafood
+488,222,Taiping Pasembur Rojak with Crispy Cucur Udang,7.5,Seafood
+489,223,Cendol Pulut Kacang Special,5.75,Malay
+490,223,Taiping Pasembur Rojak,8.5,Malay
+491,224,Charcoal Claypot Chicken Rice with Salted Fish,20.0,Chinese
+492,225,Free-Range Poached Chicken (Half),28.0,Other
+493,225,Cowan Street Hor Fun in Chicken Oil Broth,4.0,Other
+494,226,Crispy Yam Puff (Wu Kok),7.0,Seafood
+495,226,Loh Mai Kai (Steamed Glutinous Rice),7.5,Seafood
+496,226,Steamed Chee Cheong Fun with Prawns,8.0,Seafood
+497,227,Tau Fu Fah (Warm Soya Beancurd),3.5,Other
+498,227,Fresh Soya Bean Milk with Grass Jelly (Michael Jackson),3.5,Other
+499,228,Signature Kaya Puff (Box of 5),9.0,Cafe
+500,228,Heong Peah (Maltose Shallot Pastry Pack),12.0,Cafe
+501,229,Original Ipoh White Coffee,3.8,Cafe
+502,229,Kaya & Butter Steamed Bread,4.0,Cafe
+503,229,Egg Caramel Custard,5.0,Cafe
+504,230,Ipoh White Coffee (Hot / Iced),4.2,Cafe
+505,230,Flaky Egg Tart,3.5,Cafe
+506,230,Steamed Char Siew Pau,4.0,Cafe
+507,231,Laksa Kuala Kangsar Telur Sarang,7.5,Malay
+508,231,Cendol Pulut Kuala Kangsar,5.0,Malay
+509,232,Taiping Charcoal Char Kway Teow,9.25,Chinese
+510,232,Taiping Traditional Popiah & Curry Mee,7.75,Chinese
+511,233,Sitiawan Foochow Red Wine Chicken Mee Sua (Ang Jiu Mee Sua),25.0,Seafood
+512,233,Foochow Stuffed Fishballs & Sweet-Sour Pork,30.0,Seafood
+513,234,Teluk Intan Dried-Shrimp & Turnip Chee Cheong Fun,8.0,Chinese
+514,235,Siakap Tiga Rasa (Three-Flavour Crispy Fish),48.0,Seafood
+515,235,Crispy Lumut Oyster Omelette (Oh Chien),22.0,Seafood
+516,236,Mee Goreng Combat Special (with Cuttlefish & Egg),7.0,Indian
+517,236,Taiping Mamak Mee Rebus,6.5,Indian
+518,237,Steamed Pork & Prawn Siew Mai,6.5,Seafood
+519,237,Crystal Prawn Har Gow,7.5,Seafood
+520,237,Stuffed Fish Paste Beancurd Skin Roll,6.5,Seafood
+521,238,Nasi Bamboo Set with Ayam Bunian & Sambal Belacan,16.0,Other
+522,238,Daging Bakar & Kambing Bakar Cicah Air Asam,18.0,Other
+523,239,Nasi Ganja Ayam Merah Set (with Salted Egg & Okra),10.5,Other
+524,239,Nasi Ganja Mutton Curry Set,14.0,Other
+525,240,OLDTOWN Signature Ipoh White Coffee (Hot / Iced),7.9,Cafe
+526,240,Halal Ipoh Chicken Hor Fun (Kuey Teow Soup),16.5,Cafe
+527,240,Kaya & Cold Butter Double Toast + Soft-Boiled Eggs,10.9,Cafe
+528,241,Pangkor Assam Curry Grouper,55.0,Seafood
+529,241,Kam Heong Lala (Wok-Fried Clams),24.0,Seafood
+530,242,Pun Chun Herbal Duck Drumstick Wantan Mee,16.5,Other
+531,242,Traditional Handmade Sat Kai Ma & Chicken Biscuit Pack,13.0,Other
+532,242,Pork Trotter & Mushroom Wantan Noodles,14.5,Other
+533,243,Mee Udang Special Kuala Sepetang,14.5,Seafood
+534,243,Udang Goreng Tepung (Crispy Battered Prawns),18.0,Seafood
+535,244,Poached Chicken (Half Bird),26.0,Other
+536,244,Ipoh Crunchy Bean Sprouts (Tauge),6.5,Other
+537,244,Silky Hor Fun Soup,3.5,Other
+538,245,Ipoh Kai See Hor Fun (Shredded Chicken & Prawn Hor Fun),8.5,Seafood
+539,245,Chilled Caramel Egg Custard,5.0,Seafood
+540,245,Charcoal Pork Satay (10 Sticks),14.0,Seafood
+541,246,Steamed Freshwater Giant Prawns (Udang Galah) with Shaoxing Egg White,107.5,Seafood
+542,246,Crispy Sang Har Mee (River Prawn Crispy Noodles),75.0,Seafood
+543,247,Kampar Golden Pillow Curry Chicken Bread,49.0,Other
+544,247,Hakka Braised Pork Belly with Yam,35.0,Other
+545,248,Ipoh Vegetarian Shredded Mushroom Hor Fun,12.0,Chinese
+546,248,Vegetarian Curry Mutton Claypot,22.0,Chinese
+547,249,Handmade Steamed Beef & Kaya Pau (Each),3.6,Western
+548,249,Classic Hainanese Chicken Chop,16.0,Western
+549,250,Thai-Style Steamed Lime & Chili Fish,55.0,Seafood
+550,250,Butter Prawns & Pandan Cakoi,45.0,Seafood
+551,251,Nasi Kandar Ayam Goreng Berempah Kuah Campur,12.5,Other
+552,251,Nasi Kandar Daging Masak Hitam & Telur Masin,14.0,Other
+553,252,Roti Bakar Kaya Butter Classic,7.0,Malay
+554,252,Rutiyn Nasi Lemak Telur Mata,9.0,Malay
+555,253,Laksa Kuala Perlis,6.0,Seafood
+556,253,Pulut Udang Bakar (3 Pieces),4.5,Seafood
+557,254,Nasi Goreng Kambing Bakar Perlis,24.0,Other
+558,254,Harumanis Mango Cooler (Seasonal) & Iced Kopi,12.0,Other
+559,255,Fresh Air Nira Nipah Asli (Chilled Nipah Palm Sap),6.0,Malay
+560,255,Laksa Utara Perlis & Bihun Sup Utara,7.5,Malay
+561,256,Siakap Bakar Air Asam Kuala Perlis,42.0,Seafood
+562,256,Udang Butter Nestum & Sotong Goreng Tepung,28.0,Seafood
+563,257,Kangar Nasi Lemak Ayam Crispy,14.5,Cafe
+564,257,Gula Melaka Iced Latte,13.0,Cafe
+565,258,Ikan Keli Bakar (Charcoal-Grilled Catfish),7.0,Western
+566,258,Nasi Campur Kampung + Ulam & Sambal Belacan,14.0,Western
+567,258,Gulai Daging Rebung (Bamboo Shoot Beef Curry),9.0,Western
+568,259,Ikan Siakap Bakar Sambal & Air Asam,46.5,Seafood
+569,259,Sotong Celup Tepung & Kerabu Mangga,25.0,Seafood
+570,260,Belangkas Bakar dengan Kerabu Mangga (Grilled Horseshoe Crab),47.5,Seafood
+571,260,Ikan Bakar Nyiru Klasik,43.5,Seafood
+572,261,Nasi Campur Gulai Kawah & Ikan Keli Bakar,14.0,Malay
+573,262,Kurma Daging Utara,10.0,Other
+574,262,Ikan Pekasam Goreng (Fried Fermented Freshwater Fish),8.0,Other
+575,263,Ikan Bakar Sabut & Ketam Sambal,43.5,Seafood
+576,264,Roti Jala & Peknga Kelapa with Kari Ayam,8.0,Seafood
+577,264,Pulut Udang & Kopi Kampung,6.0,Seafood
+578,265,Peknga Kelapa with Fish Curry (Northern Coconut Pancake),5.0,Malay
+579,265,Pulut Ikan Masin (Glutinous Rice with Salted Fish),6.0,Malay
+580,265,Nasi Lemak Kampung,5.5,Malay
+581,266,Pie Tee (Crispy Top Hats),16.0,Other
+582,266,Nasi Ulam (Penang Herb Rice),18.0,Other
+583,266,Egg Belanda (Tamarind Fried Eggs),18.0,Other
+584,267,Au Jardin Multi-Course Degustation Menu,500.0,Other
+585,268,Handmade Eel-Fishball Koay Teow Th'ng (Soup / Dry),10.0,Other
+586,269,Duck Egg Char Koay Teow,11.75,Other
+587,269,Regular Char Koay Teow,8.5,Other
+588,270,Pork-Free Penang White Curry Mee,10.0,Cafe
+589,270,Pork-Free Penang Char Koay Teow,10.0,Cafe
+590,271,Jiu Hu Char with Lettuce Wraps,22.0,Malay
+591,271,Crispy Nyonya Lor Bak (2 Rolls),12.0,Malay
+592,271,Gulai Tumis (Nyonya Tamarind Fish Curry),32.0,Malay
+593,272,Original Charcoal Apam Balik (Peanut & Sugar),1.5,Other
+594,272,Sweet Corn & Butter Apam Balik,2.5,Other
+595,273,Signature BM Yam Rice (Taro Rice),3.5,Chinese
+596,273,Salted Vegetable Mixed Pork Soup (Kiam Chye Soup),14.0,Chinese
+597,274,Bridge Street Penang Hokkien Prawn Mee with Pork Ribs,12.5,Seafood
+598,275,Aged Duck Breast Bao with Local Pickles,38.0,Other
+599,275,Penang Nutmeg & Harumanis Mango Gelato,24.0,Other
+600,276,Penang Duck Blood White Curry Mee,10.25,Other
+601,277,Green Tomyam Fried Fish Bee Hoon,18.0,Seafood
+602,277,Clear Fish Head Bee Hoon,14.0,Seafood
+603,278,Penang Hokkien Prawn Mee,8.5,Seafood
+604,278,Special Prawn Mee with Roast Pork & Ribs,14.0,Seafood
+605,278,Penang Loh Mee,8.5,Seafood
+606,279,Signature Penang White Curry Mee,11.25,Other
+607,280,Jiu Hu Char (Stir-Fried Jicama & Cuttlefish),22.0,Other
+608,280,Curry Kapitan Chicken,26.0,Other
+609,280,Hong Bak (Coriander-Braised Pork Belly),28.0,Other
+610,281,Penang Assam Laksa,12.9,Malay
+611,281,Nyonya Laksa Lemak,13.9,Malay
+612,282,Lemon Pork-Patty Koay Teow Th'ng,10.0,Other
+613,282,Dry Soy Koay Teow with Pork Soup,8.5,Other
+614,283,Duck Meat Koay Teow Th'ng,9.25,Other
+615,283,Dry Duck Meat Koay Teow,8.5,Other
+616,284,Charcoal Duck Egg Char Koay Teow,13.0,Seafood
+617,284,Special Mantis Prawn Duck Egg CKT,18.0,Seafood
+618,285,"Assorted Nyonya Kuih (Kuih Lapis, Seri Muka, Ang Koo)",2.75,Other
+619,285,Pulut Tai Tai with House Kaya,5.5,Other
+620,285,Nasi Kunyit with Chicken Curry,12.0,Other
+621,286,Penang Assam Laksa / Nyonya Lemak Laksa,11.0,Cafe
+622,286,Freshly Rolled Nyonya Popiah,7.75,Cafe
+623,287,Wood-Fired Duck Leg Confit with Local Herbs,58.0,Other
+624,287,Artisan Wood-Fired Sourdough with Cultured Butter,18.0,Other
+625,288,Char Kuey Teow with Duck Egg & Fresh Prawns,12.25,Seafood
+626,289,Penang Assam Laksa,7.0,Seafood
+627,289,Penang Char Koay Kak,7.0,Seafood
+628,289,Oyster Omelette (Oh Chien),14.0,Seafood
+629,290,Penang Nyonya Nasi Ulam,16.0,Other
+630,290,Nyonya Ayam Kapitan Set,22.0,Other
+631,290,Crispy Nyonya Pie Tee,14.0,Other
+632,291,Claypot Penang Apom Manis (Plain),1.2,Chinese
+633,291,Banana / Egg Claypot Apom Manis,2.5,Chinese
+634,292,Punjabi Butter Chicken,28.0,Indian
+635,292,Garlic Butter Naan,9.0,Indian
+636,293,Handmade Cantonese Dim Sum Assortment,9.25,Chinese
+637,293,Flaky Cantonese Egg Tarts (2 pcs),6.0,Chinese
+638,293,Tho Yuen Poached Hainanese Chicken Rice,12.0,Chinese
+639,294,Kuih Serabai with Pandan Kaya Dip (Set of 4),4.0,Other
+640,294,Kuih Serabai with Durian Serawa,6.0,Other
+641,295,Charcoal Char Kway Teow (Regular),9.5,Seafood
+642,295,Charcoal Char Kway Teow (Large with Extra Prawns),12.0,Seafood
+643,296,Nyonya Tau Eu Bak (Soy-Braised Pork Belly),32.0,Other
+644,296,Jiu Hu Char,26.0,Other
+645,296,Inchi Kabin (Nyonya Spiced Fried Chicken),28.0,Other
+646,297,Signature Char Koay Kak with Egg & Chye Poh,7.75,Other
+647,298,Signature Penang Koay Teow Th'ng,10.25,Other
+648,298,Braised Herbal Chicken Feet,7.0,Other
+649,299,Taman Bukit Heritage Curry Mee,9.25,Other
+650,300,Double-Roasted Pork with Chili Padi,24.0,Seafood
+651,300,Homemade Tofu with Prawns & Egg White Gravy,18.0,Seafood
+652,300,Asam Tumis Stingray,28.0,Seafood
+653,301,Red Seafood Tom Yum Soup,32.0,Seafood
+654,301,Miang Kham Betel Leaf Bites,18.0,Seafood
+655,302,Signature Penang Assam Laksa,8.25,Malay
+656,303,Nyonya Kerabu Bee Hoon,18.0,Cafe
+657,303,Steamed Penang Nyonya Otak-Otak,18.0,Cafe
+658,303,Jiu Hu Char,25.0,Cafe
+659,304,888 Hokkien Prawn Mee with Siew Yuk & Pork Ribs,13.25,Seafood
+660,305,Air Itam Sister Charcoal Curry Mee,8.0,Other
+661,306,Nasi Lemak Ikan Bilis (Banana Leaf Packet),3.5,Seafood
+662,306,Nasi Lemak Sotong (Squid),4.5,Seafood
+663,306,Nasi Lemak Ikan Masin (Salted Fish),4.0,Seafood
+664,307,Signature Bamboo Steamer Dim Sum,14.0,Seafood
+665,307,Prawn Chee Cheong Fun,14.0,Seafood
+666,308,Jawi Peranakan Nasi Lemuni with Ayam Masak Ros,33.0,Indian
+667,308,Jawi Bamia Lamb & Heritage Biryani,41.0,Indian
+668,309,Four-Course Peranakan Heritage Tasting Dinner,210.0,Other
+669,310,Eel Fishball Duck-Broth Koay Teow Th'ng,13.5,Other
+670,311,Ais Tingkap (Rose Coconut Sherbet),4.5,Other
+671,311,Coconut Water with Basil Seeds,5.0,Other
+672,312,Annalakshmi South Indian Vegetarian Thali,15.0,Indian
+673,312,Crispy Morning Masala Thosai,8.5,Indian
+674,313,Tiramisu Cake Slice,21.0,Other
+675,313,Gula Melaka Pandan Layer Cake,19.0,Other
+676,314,Chulia Street Heritage Wantan Mee,8.0,Other
+677,314,Penang Curry Mee with Cuttlefish & Cockles,8.5,Other
+678,315,Nasi Kandar Ayam Goreng + Kuah Campur,11.5,Seafood
+679,315,Daging Masak Hitam (Black Spiced Beef),8.0,Seafood
+680,315,Kari Sotong Telur,12.0,Seafood
+681,316,Penang Pasembur (Gurney Famous Stall),16.0,Seafood
+682,316,Crispy Penang Oyster Omelette (Oh Chien),18.0,Seafood
+683,316,Ais Kacang (ABC) & Muah Chee,7.5,Seafood
+684,317,Organic Brown Rice Hakka Lei Cha,16.0,Malay
+685,317,Blue Pea Flower Vegan Nasi Lemak,16.5,Malay
+686,318,Kimberley Street Duck Kway Chap,10.0,Other
+687,318,Four-Fruit Sweet Soup (Si Guo Tang),5.5,Other
+688,319,Penang Nyonya Chicken Kapitan with Blue-Pea Rice,32.0,Cafe
+689,319,Nyonya Otak-Otak & Kerabu Mangga,22.0,Cafe
+690,320,Trishaw Flaky Egg Tart,3.5,Cafe
+691,320,Penang Tambun Biscuit (Tau Sar Pneah),16.0,Cafe
+692,321,Penang Charcoal Char Kway Teow (Duck Egg),10.0,Seafood
+693,321,Penang Prawn Paste Chee Cheong Fun,6.5,Seafood
+694,321,Charcoal BBQ Chicken Wings & Satay,12.0,Seafood
+695,322,Penang Nasi Kandar Fish Head Curry & Kuah Campur,51.5,Seafood
+696,322,Nasi Briyani Ayam Bawang & Crispy Roti Tisu,16.5,Seafood
+697,323,Fresh Batu Ferringhi Coconut Shake,7.0,Malay
+698,323,Penang Pasembur & Charcoal Chicken Satay,14.0,Malay
+699,324,Air Itam Heritage Penang Assam Laksa,7.5,Malay
+700,325,Nasi Kandar Ayam Goreng Berempah,12.0,Seafood
+701,325,Nasi Kandar Sotong & Telur Masin,16.0,Seafood
+702,325,Kari Kepala Ikan (Fish Head Curry),55.0,Seafood
+703,326,Nasi Kandar Ayam Goreng & Kari Ikan Bawal,14.0,Indian
+704,326,Roti Canai Telur & Teh Tarik Penang,5.0,Indian
+705,327,Charcoal-Toasted Kaya Butter Bread & Half-Boiled Eggs,8.5,Cafe
+706,327,Iced Hainan Kopi Peng,4.2,Cafe
+707,328,Woodlands Special Paper Masala Thosai,10.0,Indian
+708,328,North Indian Vegetarian Thali Set,18.0,Indian
+709,328,Fluffy Steamed Idli & Vadai Set,8.0,Indian
+710,329,Penang Vegetarian Assam Laksa,14.0,Malay
+711,329,Nyonya Vegetarian Rendang Hericium Mushroom,22.0,Malay
+712,330,Lamb Hanith with Saffron Mandi Rice,42.0,Cafe
+713,330,Chicken Mandi Platter,28.0,Cafe
+714,331,Udang Sambal Petai (Stink Bean Chili Prawns),65.0,Seafood
+715,331,Daging Salai Masak Lemak Cili Api,42.0,Seafood
+716,331,Puding Onde-Onde Gula Melaka,25.0,Seafood
+717,332,Malay-Style Char Kway Teow Basah,10.0,Chinese
+718,332,Cendol & Ais Kacang,7.0,Chinese
+719,333,Wet Butter Tiger Prawns (Curry Leaf Cream),38.0,Seafood
+720,333,Asam Steamed Seabass (Siakap),58.0,Seafood
+721,334,Nasi Kerabu Ayam Bakar,24.0,Seafood
+722,334,Inara Tomyam Seafood Carbonara,28.0,Seafood
+723,335,Weekday Express Malay Kampung Lunch Buffet,42.0,Malay
+724,335,Nasi Lemak Pandan Ayam Berempah,24.0,Malay
+725,336,All-You-Can-Eat Pork-Free Dim Sum Brunch,123.0,Chinese
+726,336,Crispy Aromatic Roasted Duck,113.0,Chinese
+727,337,Weekend Malaysian Heritage Dinner Buffet,133.0,Malay
+728,337,Sunday High Tea Malaysian Spread,118.0,Malay
+729,338,Nasi Lemak Royale Ayam Goreng Kuah Campur,12.0,Seafood
+730,338,Nasi Lemak Royale Sotong & Telur Masin,16.0,Seafood
+731,339,Salted Egg Buttermilk Chicken Rice Bowl,22.9,Other
+732,339,Wok-Fried Beef Kuey Teow,21.9,Other
+733,340,Charcoal Grilled Satay Set,14.0,Seafood
+734,340,Nasi Campur Kampung & Ikan Bakar,15.0,Seafood
+735,341,Salted Egg Yolk Crispy Squid (S/M/L),50.0,Seafood
+736,341,Seafood Fried Rice (S/M/L),30.0,Seafood
+737,342,Lunch / Dinner Kampung Heritage Buffet,58.0,Malay
+738,343,Nasi Campur Kampung (Choice of 2 Lauk & Ulam),14.0,Malay
+739,343,Sup Tulang & Roti Bengali,16.0,Malay
+740,344,Siakap Tiga Rasa (Three-Flavour Crispy Seabass),55.0,Seafood
+741,344,Seafood Tomyam Kung Claypot,26.0,Seafood
+742,345,Nasi Lemak Ayam Berempah,9.2,Seafood
+743,345,Lempeng Kelapa & Chicken Rendang,9.7,Seafood
+744,345,Cucur Udang (Prawn Fritters),4.7,Seafood
+745,346,Charcoal Brunei Beef & Chicken Satay (10 pcs),16.0,Seafood
+746,346,Borneo Ambuyat Set with Ikan Bakar & Sambal Belacan,24.0,Seafood
+747,347,Sandakan Bay Afternoon High Tea with Sabah Tea & Scones,58.5,Other
+748,348,Fatt Choi 1983 Heritage Tenom Kopi Susu,5.5,Cafe
+749,348,Sabah Fried Banana Fritters & Tenom Kopi O,8.0,Cafe
+750,349,Tomato Soup Mixed Fish Fillet Noodles,16.0,Seafood
+751,349,Tom Yam Seafood Fish Noodle,18.0,Seafood
+752,350,Original Wok-Fried Wet Beaufort Mee (Char Siu & Choy Sum),12.5,Other
+753,351,Wet Butter Sabah Tiger Prawns,58.0,Seafood
+754,351,Sabah Vegetable (Sayur Manis) & Steamed Reef Grouper,94.0,Seafood
+755,351,Salted Egg Yolk Soft-Shell Crab KK,46.0,Seafood
+756,352,Dry Sang Nyuk Mee with Pork Slice & Liver Soup,12.0,Other
+757,352,Soup Sang Nyuk Mee,12.0,Other
+758,353,Claypot Celebes Sea Mud-Crab & Prawn Porridge,43.0,Seafood
+759,354,Sandakan Seafood & Pork Herbal Bak Kut Teh,40.0,Seafood
+760,355,Crispy-Bottom Seafood Egg Gravy Beehoon (Heong Dai Mai Fun),14.5,Seafood
+761,355,Tawau Original Sang Nyuk Mee,12.0,Seafood
+762,356,Sabah Honey-Glazed BBQ Chicken Wings & Satay,12.0,Cafe
+763,356,Gaya Street Kuih Penjaram & Iced Tenom Coffee,8.0,Cafe
+764,356,Fresh Sabah Latok Sea Grapes Cup,10.0,Cafe
+765,357,Freshly Mixed Sabah Hinava & Pinasakan Pack,12.0,Other
+766,357,Bambangan & Tuhau Artisanal Village Jars,10.0,Other
+767,358,Tamparuli / Tuaran Mee with Chun Kien & Char Siu,12.0,Other
+768,359,Sandakan Pidan (Century Egg) Dumpling & Seafood Elastic Noodles,16.0,Seafood
+769,359,Sulu Sea Butter Tiger Prawns & Steamed Grouper,70.0,Seafood
+770,360,Sandakan Signature UFO Tart (Custard & Torched Meringue),5.0,Chinese
+771,360,Sabah Tenom Kopi & Charcoal Kaya Toast,9.25,Chinese
+772,361,Wet Butter Tiger Prawns (Semporna Catch),66.5,Seafood
+773,361,Fresh Sabahan Latok (Sea Grapes) with Lime & Chili,16.0,Seafood
+774,362,Sinalau Bakas (Wood-Smoked Wild Boar Platter),18.0,Cafe
+775,362,Kadazan Linopot Leaf-Wrapped Highland Rice & Tuhau,8.0,Cafe
+776,362,Smoked Wild Boar Herbal Soup (Sup Bakas),14.0,Cafe
+777,363,Sinsuran Kon Lau Sang Nyuk Mee,12.5,Other
+778,364,Vegetarian Banana Leaf Rice Set,8.0,Other
+779,364,Banana Leaf Rice with Spiced Fried Fish,17.0,Other
+780,364,Mutton Varuval,14.0,Other
+781,365,Semporna Seafood Curry Laksa,18.0,Seafood
+782,365,Iced Sabah Tenom Kopi Kaw,7.0,Seafood
+783,366,Single-Origin Tawau Hot Dark Chocolate & Cacao Tasting Plate,26.5,Cafe
+784,367,"Kadazan Heritage Platter (Linopot, Pinasakan & Hinava)",32.0,Cafe
+785,367,Sambal Tuhau & Pickled Wild Bambangan Set,12.0,Cafe
+786,367,Borneo Ambuyat Sago Pot with Fish Broth,22.0,Cafe
+787,368,Original Wok-Fried Tuaran Mee with Chun Kien & Char Siew,12.0,Other
+788,369,Freshly Baked Sandakan UFO Tart (Box of 6),21.0,Cafe
+789,370,Tawau Nasi Kuning Ayam / Ikan Tongkol,8.0,Other
+790,370,Union Signature Egg Mayo Sandwich & Teh C Ping,10.0,Other
+791,371,Soto Makassar Daging Semporna,11.0,Other
+792,371,Nasi Kuning Ikan Tongkol Sabah,9.0,Other
+793,372,Wet Butter Cream Tiger Prawns,42.0,Seafood
+794,372,Salted Egg Yolk Mud Crab,94.0,Seafood
+795,372,Stir-Fried Sabah Veggie (Sayur Manis) with Egg,16.0,Seafood
+796,373,Yee Fung Laksa (Prawns & Shredded Chicken),11.0,Seafood
+797,373,Claypot Chicken Rice,13.0,Seafood
+798,373,Sabah Ngiu Chap (Mixed Beef Noodles),12.0,Seafood
+799,374,"Mixed Beef Ngiu Chap Soup (Brisket, Tendon, Tripe, Balls)",13.5,Other
+800,374,Dry Kon Lau Ngiu Chap with Soup,14.0,Other
+801,375,Original Wood-Fired Tenom Kopi O Kaw,5.5,Cafe
+802,375,Tenom Kopi Butter & Sabah Kaya Toast Set,9.5,Cafe
+803,375,Sabah Nasi Kuning Ayam Goreng (Robusta Cafe),14.0,Cafe
+804,376,Tawau Soto Makassar / Soto Daging & Ketupat,12.5,Malay
+805,377,Original White Sarawak Kolo Mee,7.0,Other
+806,377,Red Char Siew Oil Kolo Mee Special,8.5,Other
+807,378,Original Sibu Kampua Mee & Dry Bian Nyuk,7.25,Cafe
+808,379,Butter Chicken with Cheese Garlic Naan,24.0,Indian
+809,379,Mutton Mysore Curry,22.0,Indian
+810,379,Banana Leaf Rice Set,12.0,Indian
+811,380,Poh Lam Sarawak Laksa (Regular),9.0,Seafood
+812,380,Sarawak Laksa Special (Big Prawns),14.0,Seafood
+813,380,Sarawak Kolo Mee,6.5,Seafood
+814,381,Signature Bintulu Sarawak Laksa Special,10.25,Malay
+815,382,Bintulu Belacan Bee Hoon with Century Egg,10.0,Cafe
+816,382,Sarawak Kolo Mee Bintulu,7.5,Cafe
+817,383,Sarikei Sweet Pineapple Tarts & Butter Cake,16.0,Cafe
+818,383,Charcoal-Oven Foochow Kompia (Sesame Bagels),6.0,Cafe
+819,384,Manok Pansoh (Bamboo-Cooked Ginger & Lemongrass Chicken),26.0,Other
+820,384,Umai Ikan (Melanau Lime-Cured Raw Fish Salad),22.0,Other
+821,384,Midin Belacan (Wild Sarawak Jungle Fern),16.0,Other
+822,385,Dark Soy Kampua Mee with Char Siu,6.0,Cafe
+823,386,Padungan Hakka Lei Cha (Pork-Free / Veg Option),14.5,Cafe
+824,386,Sarawak Gula Apong Three-Layer Teh C Peng,7.5,Cafe
+825,387,Classic Kek Lapis Sarawak (Original / Evergreen / Horlicks / Gula Apong),18.0,Malay
+826,387,Premium Kek Lapis (Lumut Cheese / Belacan Cheese / Cadbury),50.0,Malay
+827,388,Mita Signature Golden Butter Cake,23.0,Other
+828,388,Sarawak Kek Lapis Selection,31.0,Other
+829,389,Sizzling Black-Pepper Beef Kampua Mee,15.0,Other
+830,389,Foochow Red-Wine Chicken Mee Sua,15.5,Other
+831,390,Old-School Red Kolo Mee (Kolo Mee Merah),7.0,Other
+832,390,Kuching Sizzling Tomato Crispy Yee Mee & Ice Kacang,9.5,Other
+833,391,Sarikei Foochow Kampua Mee,6.0,Cafe
+834,391,Sarawak Dabai & Sweet Sarikei Pineapple Platter,10.0,Cafe
+835,392,Melanau Umai Ikan Pirang (Lime-Cured Raw Fish Salad),14.0,Seafood
+836,392,Midin Belacan Bintulu (Stir-Fried Jungle Fern),14.0,Seafood
+837,393,Vegetarian Sarawak Laksa,12.0,Malay
+838,393,Vegetarian Kolo Mee Kuching,9.5,Malay
+839,394,Sibu Charcoal-Oven Kompia (Plain / Crispy / Braised Pork Stuffed),2.35,Other
+840,395,White & Dark Kampua Mee,6.25,Malay
+841,395,Sarawak Laksa,10.0,Malay
+842,396,Bidayuh Bamboo-Cooked Ayam Pansuh,18.0,Malay
+843,396,Siniawan Hakka Charcoal Satay & Sarawak Kolo Mee,10.0,Malay
+844,396,Sarawak Gula Apong Ice Cream & Teh C Peng,7.0,Malay
+845,397,Sibu Black / White Kampua Mee,6.25,Chinese
+846,397,Bian Nyuk (Silky Foochow Wonton Soup),6.75,Chinese
+847,398,Sarawak Gula Apong Cendol Special,7.0,Malay
+848,398,Rojak Ayam Miri,9.25,Malay
+849,399,Miri Lalapan Ayam & Sambal Belacan,15.0,Malay
+850,399,Halal Sarawak Laksa & Beef Mee Kolok,12.5,Malay
+851,400,Crispy Sarawak Oyster Omelette,20.0,Seafood
+852,400,Stir-Fried Midin with Garlic or Belacan,14.0,Seafood
+853,400,Butter Cereal Prawns,38.0,Seafood
+854,401,7-Chai Ipoh Kai See Hor Fun,12.0,Other
+855,401,Poached Chicken with Bean Sprouts,16.0,Other
+856,402,Charcoal-Baked Kuih Kapit (Original / Peanut / Chocolate),18.0,Other
+857,403,Mentarang Bakar (Charcoal-Grilled Duck-Mouth Clams),26.5,Seafood
+858,403,Mentarang Masak Lemak Cili Api,27.5,Seafood
+859,404,Creamy Seafood Tom Yum,28.0,Seafood
+860,404,Thai Mango Sticky Rice,16.0,Seafood
+861,405,Kam Heong Lala & Salted Egg Squid,33.0,Chinese
+862,405,Teochew Steamed Siakap,56.5,Chinese
+863,406,Mui Choy Pork Belly Pau (Preserved Mustard Greens),3.8,Other
+864,406,Sang Yoke & Kaya Handmade Pau,3.5,Other
+865,407,Traditional Herbal Bak Kut Teh (Per Pax),21.0,Chinese
+866,407,Braised Pig's Trotter in Vinegar,22.0,Chinese
+867,408,Signature Kee Heong Dry Bak Kut Teh,32.0,Chinese
+868,408,Herbal Claypot Bak Kut Teh,29.0,Chinese
+869,409,Kopi Sawah Gula Melaka Iced Latte,11.5,Cafe
+870,409,Keropok Lekor & Pisang Goreng Platter,11.0,Cafe
+871,410,Mee Raja (Wok-Fried Mamak Noodles with Prawns & Chicken),16.0,Seafood
+872,410,Roti Hawaii & Cheese Naan,15.0,Seafood
+873,411,Nasi Lemak Ayam Goreng + Telur Mata,10.5,Malay
+874,411,Indomie Goreng Double with Ayam Goreng,11.0,Malay
+875,412,Nasi Lemak Bungkus Panas (Blue/Red Pack),3.5,Malay
+876,412,Muar Fish Otak-Otak (Per Piece),1.3,Malay
+877,413,Penang Nasi Kandar Ayam Goreng & Kuah Banjir,16.5,Other
+878,413,Towering Crispy Roti Tisu,8.0,Other
+879,414,String-Tied Pork Belly & Rib Bak Kut Teh,33.0,Chinese
+880,415,Roti Canai Sarang Burung Daging,8.5,Indian
+881,415,Nasi Kandar Ayam Madu & Kuah Banjir,16.0,Indian
+882,415,Putu Mayam & Teh Tarik Halia,7.5,Indian
+883,416,Tandoori Chicken & Mozzarella Cheese Naan,16.5,Indian
+884,416,Nasi Kandar Ayam Goreng Berempah,14.0,Indian
+885,416,Maggi Goreng Mamak Mata Kerbau,8.5,Indian
+886,417,Roti Canai Sarang Burung (Bird's Nest Egg Roti),6.5,Indian
+887,417,Nasi Kandar Ayam Goreng Berempah,14.0,Indian
+888,418,Siakap & Pari Bakar Sambal Petai,52.5,Seafood
+889,418,Pepahat (Bamboo Clams) Masak Kam Heong,28.0,Seafood
+890,419,Herbal Claypot Bak Kut Teh,25.0,Chinese
+891,420,Foo Hing Oven-Hot Portuguese Egg Tarts (3 pcs),12.0,Seafood
+892,420,Steamed Pork & Prawn Siew Mai + Har Gao,18.0,Seafood
+893,421,Roti Canai Banjir & Telur Goyang,5.5,Indian
+894,421,Nasi Kandar Daging & Ayam Goreng,14.5,Indian
+895,421,Mee Goreng Mamak Special,9.5,Indian
+896,422,Crispy Herbal Roast Duck (Half / Whole),54.0,Other
+897,422,Roast Duck & Char Siu Rice,15.0,Other
+898,423,Lan Je Signature Steamed Red Tilapia (Spicy / Mild),32.0,Other
+899,423,Fried Fu Chok (Crispy Beancurd Skin) & Steamed Egg,14.0,Other
+900,424,Sate Ayam / Daging (10 sticks with Nasi Impit & Peanut Gravy),19.0,Malay
+901,424,Sate Kambing / Rusa / Arnab (Specialty Skewers),2.95,Malay
+902,425,Sate Ayam & Daging Set with Ketupat,20.0,Malay
+903,426,Herbal Claypot Bak Kut Teh (Pork Ribs & Belly),21.0,Chinese
+904,426,Spicy Dry Bak Kut Teh,23.0,Chinese
+905,427,Salted Egg Yolk Mud Crab,115.0,Seafood
+906,427,Crispy Butter Mantis Prawns,38.0,Seafood
+907,428,Lamb Hanith Mandi Rice Platter,35.0,Cafe
+908,428,Chicken Kabsah & Yemeni Mulawah Bread,23.0,Cafe
+909,428,Adani Spiced Yemeni Milk Tea,6.0,Cafe
+910,429,Signature Lamb Hanith over Saffron Mandi Rice,36.0,Cafe
+911,429,Chicken Mandi Platter with Yemeni Mulawah Bread,24.0,Cafe
+912,430,Sana'a Signature Lamb Mandi Platter,38.0,Cafe
+913,430,Chicken Madhghout & Garlic Toum,24.0,Cafe
+914,430,Warm Cheese Kunafa with Pistachio & Rose Syrup,18.0,Cafe
+915,431,Fresh MD2 Pineapple Juice & Pineapple Soft-Serve,9.5,Malay
+916,431,Kampung Nasi Lemak Sambal Nanas,11.0,Malay
+917,432,Salted Egg & Sweet-Sour Sekinchan Mud Crab,82.5,Seafood
+918,432,Crispy Nestum Butter Prawns,53.0,Seafood
+919,433,Traditional Bowl Bak Kut Teh (Kah Wan / Pork Ribs),23.0,Chinese
+920,433,Crispy Youtiao & Chinese Tieguanyin Tea,7.0,Chinese
+921,434,Klang Claypot Herbal Bak Kut Teh,29.0,Chinese
+922,434,Klang Dry Bak Kut Teh,31.0,Chinese
+923,435,Signature Flaky KKB Kaya Puff,2.4,Cafe
+924,436,Caramelized Charcoal Char Siew & Siew Yoke Platter,26.0,Cafe
+925,436,Springy Hakka Mee with Minced Pork & Char Siew,12.0,Cafe
+926,437,Nasi Lemak Ayam Goreng Berempah,12.5,Malay
+927,437,Nasi Lemak Beef Rendang,14.0,Malay
+928,437,Lontong Sayur Lodeh,9.5,Malay
+929,438,Temple Herbal Mushroom Mee Sua,14.0,Malay
+930,438,Vegetarian Nasi Lemak Dong Zen Style,15.0,Malay
+931,439,Thick Herbal Bak Kut Teh (Tua Kut / Three-Layer Pork),28.0,Chinese
+932,440,"Satay Ayam (Chicken Satay, per skewer)",1.6,Malay
+933,440,"Satay Daging (Beef Satay, per skewer)",1.8,Malay
+934,440,"Satay Kambing (Mutton Satay, per skewer)",2.4,Malay
+935,441,Handmade Tenggiri Fish-Paste Noodle Soup,12.25,Other
+936,442,Nasi Kerabu Ayam Bakar + Solok Lada,10.0,Malay
+937,442,Nasi Kerabu Daging Bakar,12.0,Malay
+938,443,Udang & Sotong Celup Tepung Platter,22.0,Seafood
+939,443,Nasi Goreng Seafood & Keropok Lekor,12.0,Seafood
+940,444,Ikan Kembung & Sotong Celup Tepung,16.0,Seafood
+941,444,Keropok Lekor Rebus & Goreng,6.0,Seafood
+942,445,Nasi Dagang Gulai Ikan Tongkol,7.5,Malay
+943,445,Nasi Dagang Gulai Ayam,8.0,Malay
+944,446,Kemaman Roasted Kopi O / Kopi Susu & Charcoal Kaya Butter Bun,8.5,Malay
+945,446,Bungkus Terengganu Nasi Dagang & Curry Toast,9.5,Malay
+946,447,Ikan Pari & Siakap Bakar Sambal Terengganu,30.0,Seafood
+947,447,Sotong Bakar Sambal,22.0,Seafood
+948,448,Keropok Lekor Losong Goreng (Pack),6.0,Seafood
+949,448,Satar Ikan Bakar (Skewered Banana-Leaf Spiced Fish),6.0,Seafood
+950,449,"Set Madu 3 Ikan, Sotong & Udang Celup Tepung",25.0,Seafood
+951,449,Keropok Lekor Penarik & Coconut Shake,10.0,Seafood
+952,450,Nasi Dagang Gulai Ikan Tongkol Besut,7.0,Malay
+953,450,Laksa Kuah Putih Terengganu,6.5,Malay
+954,451,Nasi Dagang Ikan Tongkol + Telur Rebus,8.5,Malay
+955,451,Teh Ais Ombak Rindu (Frothy Iced Milk Tea),4.0,Malay
+956,452,Laksam Terengganu (Rolled Rice Noodles in Fish Coconut Gravy),6.0,Malay
+957,452,Kuih Akok & Kuih Nekbat Assortment,5.0,Malay
+958,453,Lempeng Kelapa with Gulai Ikan Tongkol,6.5,Malay
+959,453,Nasi Dagang Ikan Tongkol Marang,8.5,Malay
+960,454,Ketupat Sotong (Glutinous Rice Stuffed Squid),12.0,Seafood
+961,454,Nasi Campur Gulai Daging & Ikan Singgang,14.0,Seafood
+962,455,Ikan Tongkol Singgang Terengganu,12.0,Seafood
+963,455,Ulam Kampung with Budu Tempoyak & Ikan Bakar,15.0,Seafood
+964,456,Nasi Kerabu Daging Bakar & Telur Masin,11.0,Malay
+965,456,Nasi Kerabu Ayam Bakar Madu,10.0,Malay
+966,457,Signature Kemaman Stuffed Crab (Ketam Sumbat),23.0,Seafood
+967,458,Charcoal-Grilled Terengganu Satar (1 Skewer / 4 pcs),5.0,Western
+968,458,Kemaman Grilled Otak-Otak & Keropok Lekor,6.0,Western
+969,459,Sotong Celup Tepung (Whole Crispy Fried Squid),17.0,Seafood
+970,459,Ikan Celup Tepung (Whole Crispy Fried Fish),7.0,Seafood
+971,459,Udang Celup Tepung (Battered Prawns),12.0,Seafood
