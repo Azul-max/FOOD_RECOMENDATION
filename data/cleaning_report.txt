@@ -1,6 +1,28 @@
 Loaded restaurants: 459 rows, 13 columns
 Loaded menu items:  971 rows, 7 columns
 Duplicate restaurants removed: 0
+Fields merged from the GeoJSON for 459 restaurants
+Saji label counts:
+saji_halal_label
+pengusaha-muslim    170
+bukan-halal         124
+tiada-babi          104
+vegetarian           22
+pelbagai             16
+tidak-pasti          12
+halal                11
+Saji 'halal' label (leads to verify on MYeHALAL, NOT confirmed):
+  Kluang Rail Coffee (Kluang Railway Station)
+  Nasi Ayam Hainan Chee Meng (Bukit Bintang)
+  Dolly Dim Sum • Pavilion Kuala Lumpur
+  Oriental Kopi • Mid Valley Megamall
+  Restoran Rebung Chef Ismail (Taman Botani Perdana HQ)
+  Ee Ji Ban Chicken Rice Ball
+  Makan Kitchen @ DoubleTree by Hilton Putrajaya Lakeside
+  Rebung Chef Ismail 2 (Putrajaya)
+  Mita Cake House
+  Q Bistro Nasi Kandar (SS15 Subang Jaya)
+  Seafood D'bendang (Sekinchan) | 稻乡海鲜楼
 Halal checks applied from halal_verified.csv: 0
 Rows with invalid halal_status: 0
 Rows with invalid price_range:  0
@@ -53,5 +75,5 @@ min         5.75
 75%        40.00
 max      1035.00
 
-Columns that are completely empty: ['operating_hours']
+Columns that are completely empty: []
 WARNING: no halal_certified restaurants. The halal filter cannot be tested yet.

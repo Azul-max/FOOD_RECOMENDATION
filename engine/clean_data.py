@@ -1,9 +1,10 @@
 ﻿"""
 clean_data.py - Step 1 of dataset preparation.
-Loads the two raw CSV files, checks them, fixes only safe problems,
-and saves clean copies. halal_status only changes from YOUR data/halal_verified.csv.
+Loads the two raw CSV files (plus the original Saji.my GeoJSON), checks them, fixes only
+safe problems, and saves clean copies. halal_status only changes from YOUR data/halal_verified.csv.
 Run from the project root:  python engine/clean_data.py
 """
+import json
 from pathlib import Path
 import pandas as pd
 
@@ -46,6 +47,35 @@ if missing:
 before = len(rest)
 rest = rest.drop_duplicates(subset=["restaurant_name", "city"]).reset_index(drop=True)
 log(f"Duplicate restaurants removed: {before - len(rest)}")
+
+# 4a. Add fields that only the ORIGINAL Saji.my GeoJSON has (data/peta-makanan.geojson)
+GEO_FILE = DATA / "peta-makanan.geojson"
+if GEO_FILE.exists():
+    feats = json.loads(GEO_FILE.read_text(encoding="utf-8"))["features"]
+    rows = []
+    for f in feats:
+        p = f["properties"]
+        lon, lat = f["geometry"]["coordinates"][:2]
+        rows.append({
+            "restaurant_name": p["name"].strip(), "city": p["city"].strip(),
+            "saji_id": p["id"], "saji_halal_label": p.get("halalStatus"),
+            "michelin": p.get("michelin"), "is_24h": bool(p.get("is24h")),
+            "geo_hours": p.get("openingHours"), "latitude": lat, "longitude": lon,
+        })
+    geo = pd.DataFrame(rows).drop_duplicates(subset=["restaurant_name", "city"])
+    rest = rest.merge(geo, on=["restaurant_name", "city"], how="left")
+    not_found = rest[rest["saji_id"].isna()]
+    if len(not_found):
+        raise SystemExit(f"STOP: {len(not_found)} restaurants were not found in the GeoJSON, "
+                         f"for example: {not_found['restaurant_name'].head(3).tolist()}")
+    rest["operating_hours"] = rest["geo_hours"]
+    rest = rest.drop(columns=["geo_hours"])
+    log(f"Fields merged from the GeoJSON for {len(rest)} restaurants")
+    log("Saji label counts:\n" + rest["saji_halal_label"].value_counts().to_string())
+    leads = rest[rest["saji_halal_label"] == "halal"]["restaurant_name"].tolist()
+    log("Saji 'halal' label (leads to verify on MYeHALAL, NOT confirmed):\n  " + "\n  ".join(leads))
+else:
+    log("peta-makanan.geojson not found: skipping the GeoJSON merge")
 
 # 4b. Apply halal checks YOU did yourself (data/halal_verified.csv), if the file exists
 HALAL_FILE = DATA / "halal_verified.csv"
