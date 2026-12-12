@@ -1,6 +1,7 @@
 Loaded restaurants: 459 rows, 13 columns
 Loaded menu items:  971 rows, 7 columns
 Duplicate restaurants removed: 0
+Halal checks applied from halal_verified.csv: 0
 Rows with invalid halal_status: 0
 Rows with invalid price_range:  0
 Rows where price_range disagrees with avg_price_rm: 0
