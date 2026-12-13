@@ -1,0 +1,38 @@
+<?php
+
+namespace App\Services;
+
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Http;
+
+/** Talks to the Flask recommendation service. Only the server calls it, never the browser. */
+class EngineClient
+{
+    private function http()
+    {
+        return Http::baseUrl(config('engine.url'))
+            ->withHeaders(['X-API-Key' => config('engine.key')])
+            ->acceptJson()
+            ->asJson()
+            ->timeout((int) config('engine.timeout'));
+    }
+
+    /** Cuisines, states and price bands the engine knows. Cached for 5 minutes. */
+    public function options(): array
+    {
+        return Cache::remember('engine.options', 300, function () {
+            return $this->http()->get('/options')->throw()->json();
+        });
+    }
+
+    /** Top-N restaurants for one user. Throws an exception if the service is down or refuses. */
+    public function recommend(int $userId, array $prefs, int $n = 10, ?float $maxPrice = null): array
+    {
+        $payload = ['user_id' => $userId, 'prefs' => $prefs, 'n' => $n];
+        if ($maxPrice !== null) {
+            $payload['max_price'] = $maxPrice;
+        }
+
+        return $this->http()->post('/recommend', $payload)->throw()->json();
+    }
+}

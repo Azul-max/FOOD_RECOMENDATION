@@ -13,7 +13,8 @@
         <a href="{{ route('register') }}" class="btn btn-light btn-lg me-2">Get started</a>
         <a href="{{ route('login') }}" class="btn btn-outline-light btn-lg">Log in</a>
     @else
-        <p class="mb-0">Welcome back, {{ auth()->user()->name }}. Your recommendations are coming in the next step.</p>
+        <a href="{{ route('recommendations') }}" class="btn btn-light btn-lg me-2">See my recommendations</a>
+        <a href="{{ route('preferences.edit') }}" class="btn btn-outline-light btn-lg">Update preferences</a>
     @endguest
 </div>
 @endsection

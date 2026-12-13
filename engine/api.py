@@ -1,4 +1,4 @@
-﻿"""
+"""
 api.py - the recommendation service (Flask). Laravel calls this; browsers never do.
 
   GET  /health      is the service alive? (no key needed)
@@ -161,7 +161,10 @@ def recommend():
         if problem:
             return error(400, problem)
     if user_id is not None and user_id not in set(data["users"]["id"]):
-        return error(404, f"No user with id {user_id}.")
+        # the user may have registered after the last rebuild: rebuild once and look again
+        rec, data, built_at = get_model(force=True)
+        if user_id not in set(data["users"]["id"]):
+            return error(404, f"No user with id {user_id}.")
 
     df = rec.recommend(user_id=user_id, prefs=prefs, n=n, max_price=max_price)
     results = []

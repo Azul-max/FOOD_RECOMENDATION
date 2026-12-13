@@ -10,7 +10,7 @@
         .bg-brand { background-color: var(--brand-navy); }
         .btn-brand { background-color: var(--brand-navy); border-color: var(--brand-navy); color: #fff; }
         .btn-brand:hover, .btn-brand:focus { background-color: #162b4f; border-color: #162b4f; color: #fff; }
-        .badge-halal { background-color: var(--brand-green); }
+        .badge-halal { background-color: var(--brand-green); color: #fff; }
     </style>
 </head>
 <body class="bg-light">
@@ -28,6 +28,14 @@
                     <li class="nav-item">
                         <a class="nav-link {{ request()->routeIs('home') ? 'active' : '' }}" href="{{ route('home') }}">Home</a>
                     </li>
+                    @auth
+                        <li class="nav-item">
+                            <a class="nav-link {{ request()->routeIs('recommendations') ? 'active' : '' }}" href="{{ route('recommendations') }}">For You</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link {{ request()->routeIs('preferences.*') ? 'active' : '' }}" href="{{ route('preferences.edit') }}">Preferences</a>
+                        </li>
+                    @endauth
                 </ul>
                 <ul class="navbar-nav ms-auto align-items-md-center">
                     @auth
