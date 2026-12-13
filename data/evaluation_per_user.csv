@@ -1,0 +1,377 @@
+protocol,method,user_id,precision,recall,hit_rate,ndcg
+A: whole catalogue,hybrid (CB + CF),1,0.0,0.0,0.0,0.0
+A: whole catalogue,content-based only,1,0.0,0.0,0.0,0.0
+A: whole catalogue,popularity,1,0.0,0.0,0.0,0.0
+A: whole catalogue,random,1,0.0,0.0,0.0,0.0
+B: user's states,hybrid (CB + CF),1,0.0,0.0,0.0,0.0
+B: user's states,content-based only,1,0.0,0.0,0.0,0.0
+B: user's states,popularity,1,0.1,1.0,1.0,0.3562071871080222
+B: user's states,random,1,0.025,0.25,0.25,0.14884738146082052
+A: whole catalogue,hybrid (CB + CF),2,0.1,0.3333333333333333,1.0,0.15642624200758548
+A: whole catalogue,content-based only,2,0.2,0.6666666666666666,1.0,0.38364913903790027
+A: whole catalogue,popularity,2,0.0,0.0,0.0,0.0
+A: whole catalogue,random,2,0.005,0.016666666666666666,0.05,0.006782598671622389
+B: user's states,hybrid (CB + CF),2,0.1,0.3333333333333333,1.0,0.15642624200758548
+B: user's states,content-based only,2,0.2,0.6666666666666666,1.0,0.38364913903790027
+B: user's states,popularity,2,0.0,0.0,0.0,0.0
+B: user's states,random,2,0.04,0.13333333333333336,0.4,0.08036180803494246
+A: whole catalogue,hybrid (CB + CF),3,0.0,0.0,0.0,0.0
+A: whole catalogue,content-based only,3,0.0,0.0,0.0,0.0
+A: whole catalogue,popularity,3,0.0,0.0,0.0,0.0
+A: whole catalogue,random,3,0.005,0.0125,0.05,0.005642257067446763
+B: user's states,hybrid (CB + CF),3,0.1,0.25,1.0,0.24630238874073
+B: user's states,content-based only,3,0.1,0.25,1.0,0.24630238874073
+B: user's states,popularity,3,0.0,0.0,0.0,0.0
+B: user's states,random,3,0.06000000000000001,0.15,0.55,0.1251261595334062
+A: whole catalogue,hybrid (CB + CF),4,0.0,0.0,0.0,0.0
+A: whole catalogue,content-based only,4,0.3,1.0,1.0,0.5508095940041026
+A: whole catalogue,popularity,4,0.0,0.0,0.0,0.0
+A: whole catalogue,random,4,0.005,0.016666666666666666,0.05,0.007402047774146631
+B: user's states,hybrid (CB + CF),4,0.0,0.0,0.0,0.0
+B: user's states,content-based only,4,0.3,1.0,1.0,0.5508095940041026
+B: user's states,popularity,4,0.0,0.0,0.0,0.0
+B: user's states,random,4,0.07000000000000002,0.2333333333333333,0.6,0.14170126444915732
+A: whole catalogue,hybrid (CB + CF),5,0.0,0.0,0.0,0.0
+A: whole catalogue,content-based only,5,0.0,0.0,0.0,0.0
+A: whole catalogue,popularity,5,0.0,0.0,0.0,0.0
+A: whole catalogue,random,5,0.005,0.016666666666666666,0.05,0.007402047774146631
+B: user's states,hybrid (CB + CF),5,0.0,0.0,0.0,0.0
+B: user's states,content-based only,5,0.0,0.0,0.0,0.0
+B: user's states,popularity,5,0.1,0.3333333333333333,1.0,0.46927872602275644
+B: user's states,random,5,0.05,0.16666666666666669,0.4,0.09699397116233682
+A: whole catalogue,hybrid (CB + CF),6,0.1,0.25,1.0,0.13905617951077562
+A: whole catalogue,content-based only,6,0.1,0.25,1.0,0.19519002499605084
+A: whole catalogue,popularity,6,0.0,0.0,0.0,0.0
+A: whole catalogue,random,6,0.005,0.0125,0.05,0.005642257067446763
+B: user's states,hybrid (CB + CF),6,0.1,0.25,1.0,0.15101961822780524
+B: user's states,content-based only,6,0.2,0.5,1.0,0.312706129752478
+B: user's states,popularity,6,0.1,0.25,1.0,0.15101961822780524
+B: user's states,random,6,0.09000000000000001,0.225,0.75,0.13256057900143603
+A: whole catalogue,hybrid (CB + CF),7,0.0,0.0,0.0,0.0
+A: whole catalogue,content-based only,7,0.0,0.0,0.0,0.0
+A: whole catalogue,popularity,7,0.0,0.0,0.0,0.0
+A: whole catalogue,random,7,0.0,0.0,0.0,0.0
+B: user's states,hybrid (CB + CF),7,0.1,1.0,1.0,0.5
+B: user's states,content-based only,7,0.0,0.0,0.0,0.0
+B: user's states,popularity,7,0.0,0.0,0.0,0.0
+B: user's states,random,7,0.045,0.45,0.45,0.195078238727544
+A: whole catalogue,hybrid (CB + CF),8,0.1,0.3333333333333333,1.0,0.23463936301137822
+A: whole catalogue,content-based only,8,0.1,0.3333333333333333,1.0,0.2960819109658652
+A: whole catalogue,popularity,8,0.0,0.0,0.0,0.0
+A: whole catalogue,random,8,0.0,0.0,0.0,0.0
+B: user's states,hybrid (CB + CF),8,0.1,0.3333333333333333,1.0,0.2960819109658652
+B: user's states,content-based only,8,0.1,0.3333333333333333,1.0,0.2960819109658652
+B: user's states,popularity,8,0.1,0.3333333333333333,1.0,0.18154179253735267
+B: user's states,random,8,0.03,0.09999999999999999,0.25,0.09063265226915665
+A: whole catalogue,hybrid (CB + CF),9,0.1,0.3333333333333333,1.0,0.15642624200758548
+A: whole catalogue,content-based only,9,0.1,0.3333333333333333,1.0,0.18154179253735267
+A: whole catalogue,popularity,9,0.0,0.0,0.0,0.0
+A: whole catalogue,random,9,0.005,0.016666666666666666,0.05,0.008358022748310113
+B: user's states,hybrid (CB + CF),9,0.1,0.3333333333333333,1.0,0.2960819109658652
+B: user's states,content-based only,9,0.1,0.3333333333333333,1.0,0.2960819109658652
+B: user's states,popularity,9,0.1,0.3333333333333333,1.0,0.14126697285982898
+B: user's states,random,9,0.045,0.14999999999999997,0.4,0.0915532056459446
+A: whole catalogue,hybrid (CB + CF),10,0.1,0.3333333333333333,1.0,0.16716045496620227
+A: whole catalogue,content-based only,10,0.1,0.3333333333333333,1.0,0.46927872602275644
+A: whole catalogue,popularity,10,0.0,0.0,0.0,0.0
+A: whole catalogue,random,10,0.015000000000000003,0.05,0.15,0.02490946287332064
+B: user's states,hybrid (CB + CF),10,0.2,0.6666666666666666,1.0,0.6257049680303419
+B: user's states,content-based only,10,0.1,0.3333333333333333,1.0,0.46927872602275644
+B: user's states,popularity,10,0.1,0.3333333333333333,1.0,0.23463936301137822
+B: user's states,random,10,0.02,0.06666666666666667,0.2,0.04768164734793796
+A: whole catalogue,hybrid (CB + CF),11,0.1,0.3333333333333333,1.0,0.46927872602275644
+A: whole catalogue,content-based only,11,0.1,0.3333333333333333,1.0,0.18154179253735267
+A: whole catalogue,popularity,11,0.0,0.0,0.0,0.0
+A: whole catalogue,random,11,0.005,0.016666666666666666,0.05,0.006782598671622389
+B: user's states,hybrid (CB + CF),11,0.2,0.6666666666666666,1.0,0.6364391809889587
+B: user's states,content-based only,11,0.1,0.3333333333333333,1.0,0.18154179253735267
+B: user's states,popularity,11,0.1,0.3333333333333333,1.0,0.20210734650054757
+B: user's states,random,11,0.05,0.16666666666666669,0.5,0.09061948081688517
+A: whole catalogue,hybrid (CB + CF),12,0.0,0.0,0.0,0.0
+A: whole catalogue,content-based only,12,0.0,0.0,0.0,0.0
+A: whole catalogue,popularity,12,0.0,0.0,0.0,0.0
+A: whole catalogue,random,12,0.0,0.0,0.0,0.0
+B: user's states,hybrid (CB + CF),12,0.0,0.0,0.0,0.0
+B: user's states,content-based only,12,0.0,0.0,0.0,0.0
+B: user's states,popularity,12,0.0,0.0,0.0,0.0
+B: user's states,random,12,0.035,0.11666666666666665,0.35,0.09716404722294
+A: whole catalogue,hybrid (CB + CF),13,0.1,0.5,1.0,0.3065735963827292
+A: whole catalogue,content-based only,13,0.1,0.5,1.0,0.3065735963827292
+A: whole catalogue,popularity,13,0.0,0.0,0.0,0.0
+A: whole catalogue,random,13,0.0,0.0,0.0,0.0
+B: user's states,hybrid (CB + CF),13,0.1,0.5,1.0,0.6131471927654584
+B: user's states,content-based only,13,0.1,0.5,1.0,0.6131471927654584
+B: user's states,popularity,13,0.2,1.0,1.0,0.45749452618986164
+B: user's states,random,13,0.07000000000000002,0.35,0.6,0.19201626277171252
+A: whole catalogue,hybrid (CB + CF),14,0.0,0.0,0.0,0.0
+A: whole catalogue,content-based only,14,0.2,0.4,1.0,0.4599715079731103
+A: whole catalogue,popularity,14,0.0,0.0,0.0,0.0
+A: whole catalogue,random,14,0.03,0.06,0.3,0.03841486334444637
+B: user's states,hybrid (CB + CF),14,0.1,0.2,1.0,0.10699313236726378
+B: user's states,content-based only,14,0.2,0.4,1.0,0.4599715079731103
+B: user's states,popularity,14,0.1,0.2,1.0,0.21398626473452756
+B: user's states,random,14,0.09000000000000001,0.18000000000000002,0.7,0.144227371267729
+A: whole catalogue,hybrid (CB + CF),16,0.0,0.0,0.0,0.0
+A: whole catalogue,content-based only,16,0.0,0.0,0.0,0.0
+A: whole catalogue,popularity,16,0.0,0.0,0.0,0.0
+A: whole catalogue,random,16,0.0,0.0,0.0,0.0
+B: user's states,hybrid (CB + CF),16,0.0,0.0,0.0,0.0
+B: user's states,content-based only,16,0.0,0.0,0.0,0.0
+B: user's states,popularity,16,0.1,0.3333333333333333,1.0,0.23463936301137822
+B: user's states,random,16,0.03,0.09999999999999999,0.3,0.08235995167464674
+A: whole catalogue,hybrid (CB + CF),17,0.0,0.0,0.0,0.0
+A: whole catalogue,content-based only,17,0.1,0.5,1.0,0.38685280723454163
+A: whole catalogue,popularity,17,0.0,0.0,0.0,0.0
+A: whole catalogue,random,17,0.015000000000000003,0.075,0.15,0.0378002100396839
+B: user's states,hybrid (CB + CF),17,0.0,0.0,0.0,0.0
+B: user's states,content-based only,17,0.1,0.5,1.0,0.38685280723454163
+B: user's states,popularity,17,0.0,0.0,0.0,0.0
+B: user's states,random,17,0.005,0.025,0.05,0.013203406128629544
+A: whole catalogue,hybrid (CB + CF),18,0.1,0.25,1.0,0.11284514134893527
+A: whole catalogue,content-based only,18,0.0,0.0,0.0,0.0
+A: whole catalogue,popularity,18,0.0,0.0,0.0,0.0
+A: whole catalogue,random,18,0.005,0.0125,0.05,0.0123151194370365
+B: user's states,hybrid (CB + CF),18,0.1,0.25,1.0,0.11751610475642714
+B: user's states,content-based only,18,0.0,0.0,0.0,0.0
+B: user's states,popularity,18,0.0,0.0,0.0,0.0
+B: user's states,random,18,0.045,0.1125,0.35,0.07670978472527246
+A: whole catalogue,hybrid (CB + CF),19,0.0,0.0,0.0,0.0
+A: whole catalogue,content-based only,19,0.2,0.4,1.0,0.227804435066758
+A: whole catalogue,popularity,19,0.0,0.0,0.0,0.0
+A: whole catalogue,random,19,0.01,0.02,0.1,0.015804182992871958
+B: user's states,hybrid (CB + CF),19,0.0,0.0,0.0,0.0
+B: user's states,content-based only,19,0.2,0.4,1.0,0.227804435066758
+B: user's states,popularity,19,0.0,0.0,0.0,0.0
+B: user's states,random,19,0.05,0.1,0.45,0.05336251578809835
+A: whole catalogue,hybrid (CB + CF),20,0.1,0.2,1.0,0.3391602052736161
+A: whole catalogue,content-based only,20,0.1,0.2,1.0,0.21398626473452756
+A: whole catalogue,popularity,20,0.0,0.0,0.0,0.0
+A: whole catalogue,random,20,0.005,0.01,0.05,0.0073034174921353225
+B: user's states,hybrid (CB + CF),20,0.2,0.4,1.0,0.44615333764087994
+B: user's states,content-based only,20,0.1,0.2,1.0,0.21398626473452756
+B: user's states,popularity,20,0.1,0.2,1.0,0.14606834984270645
+B: user's states,random,20,0.11000000000000003,0.22000000000000006,0.85,0.18276102909049932
+A: whole catalogue,hybrid (CB + CF),21,0.0,0.0,0.0,0.0
+A: whole catalogue,content-based only,21,0.1,0.2,1.0,0.3391602052736161
+A: whole catalogue,popularity,21,0.0,0.0,0.0,0.0
+A: whole catalogue,random,21,0.015000000000000003,0.030000000000000006,0.15,0.026481735860702106
+B: user's states,hybrid (CB + CF),21,0.1,0.2,1.0,0.21398626473452756
+B: user's states,content-based only,21,0.3,0.6,1.0,0.591176585485452
+B: user's states,popularity,21,0.0,0.0,0.0,0.0
+B: user's states,random,21,0.05000000000000001,0.10000000000000002,0.4,0.07855089983458008
+A: whole catalogue,hybrid (CB + CF),22,0.0,0.0,0.0,0.0
+A: whole catalogue,content-based only,22,0.0,0.0,0.0,0.0
+A: whole catalogue,popularity,22,0.0,0.0,0.0,0.0
+A: whole catalogue,random,22,0.0,0.0,0.0,0.0
+B: user's states,hybrid (CB + CF),22,0.0,0.0,0.0,0.0
+B: user's states,content-based only,22,0.1,1.0,1.0,0.31546487678572877
+B: user's states,popularity,22,0.0,0.0,0.0,0.0
+B: user's states,random,22,0.015000000000000003,0.15,0.15,0.07435684703397398
+A: whole catalogue,hybrid (CB + CF),23,0.0,0.0,0.0,0.0
+A: whole catalogue,content-based only,23,0.2,1.0,1.0,0.5437713091520254
+A: whole catalogue,popularity,23,0.0,0.0,0.0,0.0
+A: whole catalogue,random,23,0.0,0.0,0.0,0.0
+B: user's states,hybrid (CB + CF),23,0.0,0.0,0.0,0.0
+B: user's states,content-based only,23,0.2,1.0,1.0,0.5437713091520254
+B: user's states,popularity,23,0.0,0.0,0.0,0.0
+B: user's states,random,23,0.06000000000000001,0.3,0.45,0.20022921455422255
+A: whole catalogue,hybrid (CB + CF),24,0.0,0.0,0.0,0.0
+A: whole catalogue,content-based only,24,0.0,0.0,0.0,0.0
+A: whole catalogue,popularity,24,0.0,0.0,0.0,0.0
+A: whole catalogue,random,24,0.01,0.05,0.1,0.023422526008053852
+B: user's states,hybrid (CB + CF),24,0.0,0.0,0.0,0.0
+B: user's states,content-based only,24,0.0,0.0,0.0,0.0
+B: user's states,popularity,24,0.0,0.0,0.0,0.0
+B: user's states,random,24,0.015000000000000003,0.075,0.15,0.02945365636097414
+A: whole catalogue,hybrid (CB + CF),25,0.0,0.0,0.0,0.0
+A: whole catalogue,content-based only,25,0.2,0.6666666666666666,1.0,0.7653606369886217
+A: whole catalogue,popularity,25,0.0,0.0,0.0,0.0
+A: whole catalogue,random,25,0.01,0.03333333333333333,0.1,0.015140621419932504
+B: user's states,hybrid (CB + CF),25,0.2,0.6666666666666666,1.0,0.4367467095119258
+B: user's states,content-based only,25,0.2,0.6666666666666666,1.0,0.7653606369886217
+B: user's states,popularity,25,0.3,1.0,1.0,0.6653497124326151
+B: user's states,random,25,0.24500000000000002,0.8166666666666667,1.0,0.52967983744776
+A: whole catalogue,hybrid (CB + CF),26,0.1,0.16666666666666666,1.0,0.09109240322345807
+A: whole catalogue,content-based only,26,0.1,0.16666666666666666,1.0,0.3026024134988135
+A: whole catalogue,popularity,26,0.0,0.0,0.0,0.0
+A: whole catalogue,random,26,0.01,0.016666666666666666,0.1,0.015399172965844912
+B: user's states,hybrid (CB + CF),26,0.4,0.6666666666666666,1.0,0.711318759689527
+B: user's states,content-based only,26,0.4,0.6666666666666666,1.0,0.7618870795651186
+B: user's states,popularity,26,0.3,0.5,1.0,0.3465620753753259
+B: user's states,random,26,0.385,0.6416666666666667,1.0,0.519205549714808
+A: whole catalogue,hybrid (CB + CF),27,0.0,0.0,0.0,0.0
+A: whole catalogue,content-based only,27,0.0,0.0,0.0,0.0
+A: whole catalogue,popularity,27,0.0,0.0,0.0,0.0
+A: whole catalogue,random,27,0.005,0.05,0.05,0.01505149978319906
+B: user's states,hybrid (CB + CF),27,0.0,0.0,0.0,0.0
+B: user's states,content-based only,27,0.0,0.0,0.0,0.0
+B: user's states,popularity,27,0.0,0.0,0.0,0.0
+B: user's states,random,27,0.01,0.1,0.1,0.03333333333333333
+A: whole catalogue,hybrid (CB + CF),28,0.1,0.5,1.0,0.23719771276929622
+A: whole catalogue,content-based only,28,0.0,0.0,0.0,0.0
+A: whole catalogue,popularity,28,0.0,0.0,0.0,0.0
+A: whole catalogue,random,28,0.005,0.025,0.05,0.00967132018086354
+B: user's states,hybrid (CB + CF),28,0.1,0.5,1.0,0.3065735963827292
+B: user's states,content-based only,28,0.1,0.5,1.0,0.18457569677956817
+B: user's states,popularity,28,0.0,0.0,0.0,0.0
+B: user's states,random,28,0.025,0.125,0.25,0.08521911987942431
+A: whole catalogue,hybrid (CB + CF),29,0.0,0.0,0.0,0.0
+A: whole catalogue,content-based only,29,0.1,0.5,1.0,0.21840743681816419
+A: whole catalogue,popularity,29,0.0,0.0,0.0,0.0
+A: whole catalogue,random,29,0.005,0.025,0.05,0.01092037184090821
+B: user's states,hybrid (CB + CF),29,0.0,0.0,0.0,0.0
+B: user's states,content-based only,29,0.1,0.5,1.0,0.21840743681816419
+B: user's states,popularity,29,0.0,0.0,0.0,0.0
+B: user's states,random,29,0.045,0.225,0.35,0.1489923797823328
+A: whole catalogue,hybrid (CB + CF),30,0.3,0.6,1.0,0.3402956050025172
+A: whole catalogue,content-based only,30,0.3,0.6,1.0,0.48160565320269266
+A: whole catalogue,popularity,30,0.0,0.0,0.0,0.0
+A: whole catalogue,random,30,0.01,0.02,0.1,0.021398626473452757
+B: user's states,hybrid (CB + CF),30,0.3,0.6,1.0,0.42159648284864404
+B: user's states,content-based only,30,0.4,0.8,1.0,0.6174310718287019
+B: user's states,popularity,30,0.1,0.2,1.0,0.13120507751234178
+B: user's states,random,30,0.195,0.39,0.95,0.24839847194177267
+A: whole catalogue,hybrid (CB + CF),31,0.0,0.0,0.0,0.0
+A: whole catalogue,content-based only,31,0.4,0.8,1.0,0.5603421391276531
+A: whole catalogue,popularity,31,0.0,0.0,0.0,0.0
+A: whole catalogue,random,31,0.005,0.01,0.05,0.005104869756145582
+B: user's states,hybrid (CB + CF),31,0.3,0.6,1.0,0.45824474400474136
+B: user's states,content-based only,31,0.4,0.8,1.0,0.5603421391276531
+B: user's states,popularity,31,0.3,0.6,1.0,0.3180858199564929
+B: user's states,random,31,0.18000000000000002,0.36000000000000004,0.9,0.23847222850728214
+A: whole catalogue,hybrid (CB + CF),32,0.3,1.0,1.0,0.9060254355346823
+A: whole catalogue,content-based only,32,0.2,0.6666666666666666,1.0,0.3379680345449381
+A: whole catalogue,popularity,32,0.0,0.0,0.0,0.0
+A: whole catalogue,random,32,0.0,0.0,0.0,0.0
+B: user's states,hybrid (CB + CF),32,0.3,1.0,1.0,1.0
+B: user's states,content-based only,32,0.2,0.6666666666666666,1.0,0.5307212739772434
+B: user's states,popularity,32,0.2,0.6666666666666666,1.0,0.38268031849431083
+B: user's states,random,32,0.095,0.31666666666666665,0.75,0.2427806190308416
+A: whole catalogue,hybrid (CB + CF),33,0.0,0.0,0.0,0.0
+A: whole catalogue,content-based only,33,0.1,1.0,1.0,0.3562071871080222
+A: whole catalogue,popularity,33,0.0,0.0,0.0,0.0
+A: whole catalogue,random,33,0.0,0.0,0.0,0.0
+B: user's states,hybrid (CB + CF),33,0.0,0.0,0.0,0.0
+B: user's states,content-based only,33,0.1,1.0,1.0,0.3562071871080222
+B: user's states,popularity,33,0.0,0.0,0.0,0.0
+B: user's states,random,33,0.0,0.0,0.0,0.0
+A: whole catalogue,hybrid (CB + CF),34,0.1,0.25,1.0,0.11751610475642714
+A: whole catalogue,content-based only,34,0.1,0.25,1.0,0.16812753627111746
+A: whole catalogue,popularity,34,0.0,0.0,0.0,0.0
+A: whole catalogue,random,34,0.02,0.05,0.2,0.02715336879289202
+B: user's states,hybrid (CB + CF),34,0.1,0.25,1.0,0.16812753627111746
+B: user's states,content-based only,34,0.1,0.25,1.0,0.16812753627111746
+B: user's states,popularity,34,0.1,0.25,1.0,0.13012668333070054
+B: user's states,random,34,0.05,0.125,0.35,0.08695042375853645
+A: whole catalogue,hybrid (CB + CF),35,0.1,0.3333333333333333,1.0,0.2960819109658652
+A: whole catalogue,content-based only,35,0.0,0.0,0.0,0.0
+A: whole catalogue,popularity,35,0.0,0.0,0.0,0.0
+A: whole catalogue,random,35,0.005,0.016666666666666666,0.05,0.007063348642991449
+B: user's states,hybrid (CB + CF),35,0.1,0.3333333333333333,1.0,0.46927872602275644
+B: user's states,content-based only,35,0.1,0.3333333333333333,1.0,0.2960819109658652
+B: user's states,popularity,35,0.1,0.3333333333333333,1.0,0.20210734650054757
+B: user's states,random,35,0.05,0.16666666666666669,0.5,0.12462436638291967
+A: whole catalogue,hybrid (CB + CF),37,0.0,0.0,0.0,0.0
+A: whole catalogue,content-based only,37,0.0,0.0,0.0,0.0
+A: whole catalogue,popularity,37,0.0,0.0,0.0,0.0
+A: whole catalogue,random,37,0.01,0.03333333333333333,0.1,0.017168715968018826
+B: user's states,hybrid (CB + CF),37,0.0,0.0,0.0,0.0
+B: user's states,content-based only,37,0.0,0.0,0.0,0.0
+B: user's states,popularity,37,0.0,0.0,0.0,0.0
+B: user's states,random,37,0.05,0.16666666666666669,0.4,0.11206760273996016
+A: whole catalogue,hybrid (CB + CF),38,0.0,0.0,0.0,0.0
+A: whole catalogue,content-based only,38,0.0,0.0,0.0,0.0
+A: whole catalogue,popularity,38,0.0,0.0,0.0,0.0
+A: whole catalogue,random,38,0.01,0.025,0.1,0.014563936532074124
+B: user's states,hybrid (CB + CF),38,0.1,0.25,1.0,0.16812753627111746
+B: user's states,content-based only,38,0.1,0.25,1.0,0.16812753627111746
+B: user's states,popularity,38,0.1,0.25,1.0,0.123151194370365
+B: user's states,random,38,0.05,0.125,0.35,0.08508380454596615
+A: whole catalogue,hybrid (CB + CF),39,0.2,0.2857142857142857,1.0,0.4123144993714363
+A: whole catalogue,content-based only,39,0.3,0.42857142857142855,1.0,0.5306972923267993
+A: whole catalogue,popularity,39,0.0,0.0,0.0,0.0
+A: whole catalogue,random,39,0.034999999999999996,0.04999999999999999,0.3,0.04730774349587298
+B: user's states,hybrid (CB + CF),39,0.5,0.7142857142857143,1.0,0.7032779342457537
+B: user's states,content-based only,39,0.6,0.8571428571428571,1.0,0.8029816832868508
+B: user's states,popularity,39,0.3,0.42857142857142855,1.0,0.441047240841178
+B: user's states,random,39,0.21999999999999997,0.3142857142857143,1.0,0.28060468546262995
+A: whole catalogue,hybrid (CB + CF),40,0.0,0.0,0.0,0.0
+A: whole catalogue,content-based only,40,0.0,0.0,0.0,0.0
+A: whole catalogue,popularity,40,0.0,0.0,0.0,0.0
+A: whole catalogue,random,40,0.005,0.05,0.05,0.02153382790366965
+B: user's states,hybrid (CB + CF),40,0.1,1.0,1.0,0.3333333333333333
+B: user's states,content-based only,40,0.1,1.0,1.0,0.3333333333333333
+B: user's states,popularity,40,0.1,1.0,1.0,0.6309297535714575
+B: user's states,random,40,0.02,0.2,0.2,0.11011588420101352
+A: whole catalogue,hybrid (CB + CF),42,0.0,0.0,0.0,0.0
+A: whole catalogue,content-based only,42,0.0,0.0,0.0,0.0
+A: whole catalogue,popularity,42,0.0,0.0,0.0,0.0
+A: whole catalogue,random,42,0.0,0.0,0.0,0.0
+B: user's states,hybrid (CB + CF),42,0.0,0.0,0.0,0.0
+B: user's states,content-based only,42,0.1,1.0,1.0,0.3333333333333333
+B: user's states,popularity,42,0.0,0.0,0.0,0.0
+B: user's states,random,42,0.01,0.1,0.1,0.053080315582242535
+A: whole catalogue,hybrid (CB + CF),43,0.1,0.16666666666666666,1.0,0.11706259313796355
+A: whole catalogue,content-based only,43,0.1,0.16666666666666666,1.0,0.1909208661789347
+A: whole catalogue,popularity,43,0.0,0.0,0.0,0.0
+A: whole catalogue,random,43,0.01,0.016666666666666666,0.05,0.00932764181564627
+B: user's states,hybrid (CB + CF),43,0.4,0.6666666666666666,1.0,0.487049205971125
+B: user's states,content-based only,43,0.4,0.6666666666666666,1.0,0.5460963797517798
+B: user's states,popularity,43,0.1,0.16666666666666666,1.0,0.08747171410140821
+B: user's states,random,43,0.29,0.4833333333333333,1.0,0.4525703636713234
+A: whole catalogue,hybrid (CB + CF),44,0.1,1.0,1.0,0.3010299956639812
+A: whole catalogue,content-based only,44,0.0,0.0,0.0,0.0
+A: whole catalogue,popularity,44,0.0,0.0,0.0,0.0
+A: whole catalogue,random,44,0.01,0.1,0.1,0.04659798746177194
+B: user's states,hybrid (CB + CF),44,0.1,1.0,1.0,0.3333333333333333
+B: user's states,content-based only,44,0.0,0.0,0.0,0.0
+B: user's states,popularity,44,0.0,0.0,0.0,0.0
+B: user's states,random,44,0.02,0.2,0.2,0.09259771645623921
+A: whole catalogue,hybrid (CB + CF),45,0.0,0.0,0.0,0.0
+A: whole catalogue,content-based only,45,0.0,0.0,0.0,0.0
+A: whole catalogue,popularity,45,0.0,0.0,0.0,0.0
+A: whole catalogue,random,45,0.005,0.016666666666666666,0.05,0.02346393630113782
+B: user's states,hybrid (CB + CF),45,0.2,0.6666666666666666,1.0,0.3379680345449381
+B: user's states,content-based only,45,0.0,0.0,0.0,0.0
+B: user's states,popularity,45,0.0,0.0,0.0,0.0
+B: user's states,random,45,0.03,0.09999999999999999,0.3,0.056273261017705634
+A: whole catalogue,hybrid (CB + CF),46,0.1,0.25,1.0,0.24630238874073
+A: whole catalogue,content-based only,46,0.1,0.25,1.0,0.16812753627111746
+A: whole catalogue,popularity,46,0.0,0.0,0.0,0.0
+A: whole catalogue,random,46,0.01,0.025,0.1,0.029278503749407624
+B: user's states,hybrid (CB + CF),46,0.2,0.5,1.0,0.3853585682515056
+B: user's states,content-based only,46,0.2,0.5,1.0,0.34620964322385606
+B: user's states,popularity,46,0.2,0.5,1.0,0.36331756126716835
+B: user's states,random,46,0.12000000000000002,0.3,0.8,0.2016642977430457
+A: whole catalogue,hybrid (CB + CF),47,0.1,0.25,1.0,0.11284514134893527
+A: whole catalogue,content-based only,47,0.0,0.0,0.0,0.0
+A: whole catalogue,popularity,47,0.0,0.0,0.0,0.0
+A: whole catalogue,random,47,0.01,0.025,0.1,0.031834121936641584
+B: user's states,hybrid (CB + CF),47,0.1,0.25,1.0,0.123151194370365
+B: user's states,content-based only,47,0.1,0.25,1.0,0.11751610475642714
+B: user's states,popularity,47,0.0,0.0,0.0,0.0
+B: user's states,random,47,0.07,0.175,0.55,0.13353253634696208
+A: whole catalogue,hybrid (CB + CF),48,0.0,0.0,0.0,0.0
+A: whole catalogue,content-based only,48,0.0,0.0,0.0,0.0
+A: whole catalogue,popularity,48,0.0,0.0,0.0,0.0
+A: whole catalogue,random,48,0.005,0.01,0.05,0.005652670087893602
+B: user's states,hybrid (CB + CF),48,0.0,0.0,0.0,0.0
+B: user's states,content-based only,48,0.2,0.4,1.0,0.3156484524795145
+B: user's states,popularity,48,0.1,0.2,1.0,0.14606834984270645
+B: user's states,random,48,0.21000000000000002,0.42000000000000004,0.95,0.34809748462796525
+A: whole catalogue,hybrid (CB + CF),49,0.1,0.5,1.0,0.38685280723454163
+A: whole catalogue,content-based only,49,0.1,0.5,1.0,0.3065735963827292
+A: whole catalogue,popularity,49,0.0,0.0,0.0,0.0
+A: whole catalogue,random,49,0.005,0.025,0.05,0.009228784838978408
+B: user's states,hybrid (CB + CF),49,0.2,1.0,1.0,0.5714285040141098
+B: user's states,content-based only,49,0.2,1.0,1.0,0.5249810332008933
+B: user's states,popularity,49,0.1,0.5,1.0,0.2640681225725909
+B: user's states,random,49,0.030000000000000006,0.15,0.25,0.07499716047649838
+A: whole catalogue,hybrid (CB + CF),50,0.1,0.25,1.0,0.13905617951077562
+A: whole catalogue,content-based only,50,0.2,0.5,1.0,0.369453583111095
+A: whole catalogue,popularity,50,0.0,0.0,0.0,0.0
+A: whole catalogue,random,50,0.01,0.025,0.1,0.015917060968320792
+B: user's states,hybrid (CB + CF),50,0.1,0.25,1.0,0.19519002499605084
+B: user's states,content-based only,50,0.3,0.75,1.0,0.4869696878675221
+B: user's states,popularity,50,0.3,0.75,1.0,0.5148381117249624
+B: user's states,random,50,0.07,0.175,0.55,0.10334174918814387

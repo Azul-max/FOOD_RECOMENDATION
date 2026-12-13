@@ -21,23 +21,24 @@ dishes = menu.groupby("restaurant_id")["food_name"].apply(" | ".join)
 rest["dishes"] = rest["restaurant_id"].map(dishes).fillna("")
 text = (rest["restaurant_name"] + " " + rest["dishes"]).str.lower()
 
-def reason(i):
+def priority(i):
     t = text.iloc[i]
+    label = rest.loc[i, "saji_halal_label"]
+    if label == "halal":
+        return "0-Saji label: halal"
     if any(w in t for w in ("halal", "muslim", "清真")):
         return "1-mentions halal/muslim"
-    if any(w in t for w in ("nasi kandar", "mamak", "murtabak", "roti canai")):
-        return "2-mamak style"
-    if rest.loc[i, "cuisine_type"] == "Malay":
-        return "3-malay cuisine"
-    if rest.loc[i, "cuisine_type"] == "Indian":
-        return "4-indian cuisine"
+    if label == "pengusaha-muslim" and any(w in t for w in ("nasi kandar", "mamak", "murtabak", "roti canai")):
+        return "2-Muslim-run mamak"
+    if label == "pengusaha-muslim":
+        return "3-Muslim-run"
     return ""
 
-rest["check_priority"] = [reason(i) for i in range(len(rest))]
+rest["check_priority"] = [priority(i) for i in range(len(rest))]
 cand = rest[(rest["halal_status"] == "unknown") & (rest["check_priority"] != "")].copy()
 cand = cand.sort_values(["check_priority", "state", "city", "restaurant_name"])
 
-sheet = cand[["restaurant_name", "city", "state", "check_priority"]].copy()
+sheet = cand[["restaurant_name", "city", "state", "check_priority", "saji_halal_label"]].copy()
 for col in ("halal_status", "halal_source", "checked_on"):
     sheet[col] = ""          # YOU fill these in after checking
 sheet.to_csv(OUT, index=False, encoding="utf-8-sig")
