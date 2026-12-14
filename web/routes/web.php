@@ -6,11 +6,13 @@ use App\Http\Controllers\PreferenceController;
 use App\Http\Controllers\RatingController;
 use App\Http\Controllers\RecommendationController;
 use App\Http\Controllers\RestaurantController;
+use App\Http\Controllers\SearchController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', fn () => view('home'))->name('home');
 
-// Anyone can look at a restaurant
+// Anyone can search and look at a restaurant
+Route::get('/search', [SearchController::class, 'index'])->name('search');
 Route::get('/restaurants/{id}', [RestaurantController::class, 'show'])->whereNumber('id')->name('restaurants.show');
 
 // Only for visitors who are NOT logged in
