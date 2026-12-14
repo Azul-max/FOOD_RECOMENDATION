@@ -1,12 +1,17 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\FeedbackController;
 use App\Http\Controllers\PreferenceController;
+use App\Http\Controllers\RatingController;
 use App\Http\Controllers\RecommendationController;
-
+use App\Http\Controllers\RestaurantController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', fn () => view('home'))->name('home');
+
+// Anyone can look at a restaurant
+Route::get('/restaurants/{id}', [RestaurantController::class, 'show'])->whereNumber('id')->name('restaurants.show');
 
 // Only for visitors who are NOT logged in
 Route::middleware('guest')->group(function () {
@@ -22,4 +27,9 @@ Route::middleware('auth')->group(function () {
     Route::get('/preferences', [PreferenceController::class, 'edit'])->name('preferences.edit');
     Route::post('/preferences', [PreferenceController::class, 'update'])->name('preferences.update');
     Route::get('/recommendations', [RecommendationController::class, 'index'])->name('recommendations');
+
+    Route::post('/restaurants/{id}/rating', [RatingController::class, 'store'])
+        ->whereNumber('id')->middleware('throttle:30,1')->name('rating.store');
+    Route::post('/recommendations/{recommendation}/feedback', [FeedbackController::class, 'store'])
+        ->whereNumber('recommendation')->middleware('throttle:30,1')->name('feedback.store');
 });

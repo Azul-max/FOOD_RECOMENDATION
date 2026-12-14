@@ -35,4 +35,14 @@ class EngineClient
 
         return $this->http()->post('/recommend', $payload)->throw()->json();
     }
+
+    /** Ask the engine to reload ratings and feedback now. Never fails the page if it is down. */
+    public function refresh(): void
+    {
+        try {
+            $this->http()->post('/refresh')->throw();
+        } catch (\Throwable $e) {
+            report($e);
+        }
+    }
 }
