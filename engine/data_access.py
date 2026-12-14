@@ -1,4 +1,4 @@
-﻿"""
+"""
 data_access.py - reads the tables the recommender needs from MySQL.
 """
 import json
@@ -7,6 +7,17 @@ import pymysql
 
 DB = dict(host="127.0.0.1", port=3306, user="root", password="",
           database="food_recommender", charset="utf8mb4")
+
+
+def _json_list(value):
+    """Turn a JSON text column into a list. NULL, NaN, empty or broken text become []."""
+    if isinstance(value, str) and value.strip():
+        try:
+            parsed = json.loads(value)
+        except ValueError:
+            return []
+        return parsed if isinstance(parsed, list) else []
+    return []
 
 
 def _query(conn, sql, columns):
@@ -38,10 +49,10 @@ def load_all():
         prefs = {}
         for r in pref_rows.itertuples(index=False):
             prefs[r.user_id] = {
-                "cuisines": json.loads(r.cuisine_types or "[]"),
-                "requires_halal": "halal" in json.loads(r.dietary_requirements or "[]"),
-                "budget_max": float(r.budget_max),
-                "preferred_state": r.state,
+                "cuisines": _json_list(r.cuisine_types),
+                "requires_halal": "halal" in _json_list(r.dietary_requirements),
+                "budget_max": float(r.budget_max) if pd.notna(r.budget_max) else 50.0,
+                "preferred_state": r.state if isinstance(r.state, str) else None,
             }
 
         feedback = _query(conn, """

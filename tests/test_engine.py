@@ -1,4 +1,4 @@
-﻿"""
+"""
 test_engine.py - automatic checks for the recommendation engine ("Machine Learning Testing").
 Run from the project root:  python tests/test_engine.py
 Uses the real data in MySQL. Prints PASS / FAIL for each check.
@@ -52,6 +52,11 @@ check("price limit RM12 is respected", (rec.recommend(prefs=NEW, max_price=12)["
 rated = set(data["ratings"].loc[data["ratings"]["user_id"] == uid, "restaurant_id"])
 user_out = rec.recommend(user_id=uid, n=50)
 check("stored user: no restaurant they already rated is recommended", not (set(user_out["restaurant_id"]) & rated))
+
+# 4b. a user who has not told us anything yet still gets suggestions
+nothing = rec.recommend(prefs={"cuisines": [], "budget_max": 50, "preferred_state": None, "requires_halal": False}, n=10)
+check("no preferences at all: still get 10 popular suggestions", len(nothing) == 10)
+check("those suggestions are explained", nothing["reason"].str.contains("popular suggestion").all())
 
 # 5. feedback re-ranking (rule-based): dislike x0.5, like x1.2
 top = user_out.iloc[0]

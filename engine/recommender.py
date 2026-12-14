@@ -1,4 +1,4 @@
-﻿"""
+"""
 recommender.py - hybrid restaurant recommender (Section 3.5 of the proposal).
 
   1. Content-based filtering (CB): cosine similarity between a restaurant feature vector
@@ -72,6 +72,11 @@ class HybridRecommender:
         self.n_ratings = rest["id"].map(grp.size()).fillna(0).astype(int)
         global_mean = self.ratings["rating_score"].mean() if len(self.ratings) else 3.0
         self.mean_rating = self.mean_rating.fillna(global_mean).values
+
+        # "popularity" score for users who have told us nothing yet:
+        # average rating, pulled towards the global mean when a restaurant has few ratings
+        sums = grp.sum().reindex(rest["id"]).fillna(0).values
+        self.popularity = ((sums + 3 * global_mean) / (self.n_ratings.values + 3)) / 5.0
 
         # restaurant feature matrix: cuisine one-hot | price one-hot | rating | state one-hot
         cuisine_block = pd.get_dummies(rest["cuisine"]).reindex(columns=self.cuisines, fill_value=0).values
@@ -148,6 +153,12 @@ class HybridRecommender:
 
         # 2. content-based score
         cb = cosine_similarity(self._user_vector(p), self.X[rows]).ravel()
+        if not p.get("cuisines") and not p.get("preferred_state"):
+            # nothing to match on yet: suggest popular, well-rated restaurants that fit the budget
+            budget = float(p.get("budget_max") or 50)
+            acceptable = {"budget": True, "moderate": budget > 15, "expensive": budget > 40}
+            fits = np.array([acceptable[b] for b in cand["price_range"]])
+            cb = self.popularity[rows] * np.where(fits, 1.0, 0.5)
 
         # 3. collaborative score and the hybrid
         alpha = alpha_for(n_rated)
@@ -177,6 +188,8 @@ class HybridRecommender:
     # ---------- "why was this recommended?" ----------
     def _reason(self, r, p):
         why = []
+        if not p.get("cuisines") and not p.get("preferred_state"):
+            why.append("a popular suggestion while we learn your tastes")
         if r.cuisine in p.get("cuisines", []):
             why.append(f"matches your favourite cuisine ({r.cuisine})")
         if p.get("preferred_state") == r.state:
