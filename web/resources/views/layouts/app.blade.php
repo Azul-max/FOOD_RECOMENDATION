@@ -38,11 +38,17 @@
                         <li class="nav-item">
                             <a class="nav-link {{ request()->routeIs('preferences.*') ? 'active' : '' }}" href="{{ route('preferences.edit') }}">Preferences</a>
                         </li>
+                        <li class="nav-item">
+                            <a class="nav-link {{ request()->routeIs('favourites') ? 'active' : '' }}" href="{{ route('favourites') }}">Favourites</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link {{ request()->routeIs('history') ? 'active' : '' }}" href="{{ route('history') }}">History</a>
+                        </li>
                     @endauth
                 </ul>
                 <ul class="navbar-nav ms-auto align-items-md-center">
                     @auth
-                        <li class="nav-item"><span class="navbar-text me-md-3">Hi, {{ auth()->user()->name }}</span></li>
+                        <li class="nav-item"><a class="nav-link me-md-2 {{ request()->routeIs('profile.*') ? 'active' : '' }}" href="{{ route('profile.show') }}">Hi, {{ auth()->user()->name }}</a></li>
                         <li class="nav-item">
                             <form method="POST" action="{{ route('logout') }}">
                                 @csrf

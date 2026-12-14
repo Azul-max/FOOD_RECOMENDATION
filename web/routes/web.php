@@ -1,8 +1,11 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\FavouriteController;
 use App\Http\Controllers\FeedbackController;
+use App\Http\Controllers\HistoryController;
 use App\Http\Controllers\PreferenceController;
+use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\RatingController;
 use App\Http\Controllers\RecommendationController;
 use App\Http\Controllers\RestaurantController;
@@ -26,9 +29,21 @@ Route::middleware('guest')->group(function () {
 // Only for logged-in users
 Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+
     Route::get('/preferences', [PreferenceController::class, 'edit'])->name('preferences.edit');
     Route::post('/preferences', [PreferenceController::class, 'update'])->name('preferences.update');
+
     Route::get('/recommendations', [RecommendationController::class, 'index'])->name('recommendations');
+    Route::get('/history', [HistoryController::class, 'index'])->name('history');
+
+    Route::get('/favourites', [FavouriteController::class, 'index'])->name('favourites');
+    Route::post('/restaurants/{id}/favourite', [FavouriteController::class, 'toggle'])
+        ->whereNumber('id')->middleware('throttle:60,1')->name('favourite.toggle');
+
+    Route::get('/profile', [ProfileController::class, 'show'])->name('profile.show');
+    Route::post('/profile', [ProfileController::class, 'update'])->name('profile.update');
+    Route::post('/profile/password', [ProfileController::class, 'password'])
+        ->middleware('throttle:10,1')->name('profile.password');
 
     Route::post('/restaurants/{id}/rating', [RatingController::class, 'store'])
         ->whereNumber('id')->middleware('throttle:30,1')->name('rating.store');

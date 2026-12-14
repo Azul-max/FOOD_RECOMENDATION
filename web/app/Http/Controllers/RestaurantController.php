@@ -41,6 +41,9 @@ class RestaurantController extends Controller
             ->limit(5)
             ->get(['users.username', 'ratings.rating_score', 'ratings.review_text', 'ratings.updated_at']);
 
-        return view('restaurants.show', compact('restaurant', 'menu', 'myRating', 'reviews'));
+        $isFavourite = auth()->check()
+            && DB::table('favourites')->where('user_id', auth()->id())->where('restaurant_id', $id)->exists();
+
+        return view('restaurants.show', compact('restaurant', 'menu', 'myRating', 'reviews', 'isFavourite'));
     }
 }

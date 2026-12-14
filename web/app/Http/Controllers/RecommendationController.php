@@ -34,11 +34,49 @@ class RecommendationController extends Controller
             ]);
         }
 
-        // Save what we showed: this is the user's recommendation history.
-        $sessionId = (string) Str::uuid();
+        $results = $this->saveHistory($userId, $response['results'] ?? []);
+
+        return view('recommendations.index', [
+            'engineDown' => false,
+            'results'    => $results,
+            'note'       => $response['note'] ?? null,
+            'prefs'      => $prefs,
+            'maxPrice'   => $maxPrice,
+        ]);
+    }
+
+    /**
+     * Save what we showed (the recommendation history). If the list is exactly the same as the
+     * user's previous one (for example they just reloaded the page), reuse it instead of saving
+     * ten more rows, so history stays readable and feedback stays attached to the same rows.
+     */
+    private function saveHistory(int $userId, array $items): array
+    {
+        if (count($items) === 0) {
+            return [];
+        }
+
+        $lastSession = DB::table('recommendations')->where('user_id', $userId)->orderByDesc('id')->value('session_id');
+        $last = $lastSession
+            ? DB::table('recommendations')->where('user_id', $userId)->where('session_id', $lastSession)
+                ->orderBy('rank_position')->get(['id', 'restaurant_id'])
+            : collect();
+
+        $newIds  = array_map('intval', array_column($items, 'restaurant_id'));
+        $lastIds = $last->pluck('restaurant_id')->map(fn ($v) => (int) $v)->all();
+
         $results = [];
-        DB::transaction(function () use ($response, $userId, $sessionId, &$results) {
-            foreach ($response['results'] as $r) {
+        if ($newIds === $lastIds) {
+            foreach ($items as $i => $r) {
+                $r['recommendation_id'] = $last[$i]->id;
+                $results[] = $r;
+            }
+            return $results;
+        }
+
+        $sessionId = (string) Str::uuid();
+        DB::transaction(function () use ($items, $userId, $sessionId, &$results) {
+            foreach ($items as $r) {
                 $r['recommendation_id'] = DB::table('recommendations')->insertGetId([
                     'user_id'             => $userId,
                     'restaurant_id'       => $r['restaurant_id'],
@@ -55,12 +93,6 @@ class RecommendationController extends Controller
             }
         });
 
-        return view('recommendations.index', [
-            'engineDown' => false,
-            'results'    => $results,
-            'note'       => $response['note'] ?? null,
-            'prefs'      => $prefs,
-            'maxPrice'   => $maxPrice,
-        ]);
+        return $results;
     }
 }

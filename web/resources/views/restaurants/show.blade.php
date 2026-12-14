@@ -24,6 +24,14 @@
         <div class="card shadow-sm mb-4">
             <div class="card-body p-4">
                 <h1 class="h3">{{ $restaurant->name }}</h1>
+                @auth
+                    <form method="POST" action="{{ route('favourite.toggle', $restaurant->id) }}" class="mb-2">
+                        @csrf
+                        <button type="submit" class="btn btn-sm {{ $isFavourite ? 'btn-warning' : 'btn-outline-warning' }}">
+                            @if ($isFavourite) &#9733; Saved to favourites (click to remove) @else &#9734; Save to favourites @endif
+                        </button>
+                    </form>
+                @endauth
                 <p class="text-muted mb-2">{{ $restaurant->address }}</p>
 
                 <div class="mb-3">
