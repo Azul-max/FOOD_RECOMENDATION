@@ -45,6 +45,13 @@
                             <a class="nav-link {{ request()->routeIs('history') ? 'active' : '' }}" href="{{ route('history') }}">History</a>
                         </li>
                     @endauth
+                    @auth
+                        @if (auth()->user()->role === 'admin')
+                            <li class="nav-item">
+                                <a class="nav-link {{ request()->routeIs('admin.*') ? 'active' : '' }}" href="{{ route('admin.dashboard') }}">Admin</a>
+                            </li>
+                        @endif
+                    @endauth
                 </ul>
                 <ul class="navbar-nav ms-auto align-items-md-center">
                     @auth

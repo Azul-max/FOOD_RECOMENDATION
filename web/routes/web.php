@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
+use App\Http\Controllers\Admin\RestaurantController as AdminRestaurantController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\FavouriteController;
 use App\Http\Controllers\FeedbackController;
@@ -10,6 +12,7 @@ use App\Http\Controllers\RatingController;
 use App\Http\Controllers\RecommendationController;
 use App\Http\Controllers\RestaurantController;
 use App\Http\Controllers\SearchController;
+use App\Http\Middleware\EnsureAdmin;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', fn () => view('home'))->name('home');
@@ -49,4 +52,19 @@ Route::middleware('auth')->group(function () {
         ->whereNumber('id')->middleware('throttle:30,1')->name('rating.store');
     Route::post('/recommendations/{recommendation}/feedback', [FeedbackController::class, 'store'])
         ->whereNumber('recommendation')->middleware('throttle:30,1')->name('feedback.store');
+});
+
+// Only for logged-in ADMINISTRATORS (anyone else gets a 403 page)
+Route::middleware(['auth', EnsureAdmin::class])->prefix('admin')->name('admin.')->group(function () {
+    Route::get('/', [AdminDashboardController::class, 'index'])->name('dashboard');
+
+    Route::get('/restaurants', [AdminRestaurantController::class, 'index'])->name('restaurants.index');
+    Route::get('/restaurants/create', [AdminRestaurantController::class, 'create'])->name('restaurants.create');
+    Route::post('/restaurants', [AdminRestaurantController::class, 'store'])->name('restaurants.store');
+    Route::get('/restaurants/{id}/edit', [AdminRestaurantController::class, 'edit'])
+        ->whereNumber('id')->name('restaurants.edit');
+    Route::post('/restaurants/{id}', [AdminRestaurantController::class, 'update'])
+        ->whereNumber('id')->name('restaurants.update');
+    Route::post('/restaurants/{id}/toggle', [AdminRestaurantController::class, 'toggle'])
+        ->whereNumber('id')->name('restaurants.toggle');
 });

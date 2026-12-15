@@ -117,7 +117,7 @@ class AuthController extends Controller
             'last_login'      => now()->toDateTimeString(),
         ])->save();
 
-        return redirect()->intended(route('home'));
+        return redirect()->intended($user->role === 'admin' ? route('admin.dashboard') : route('home'));
     }
 
     public function logout(Request $request): RedirectResponse
