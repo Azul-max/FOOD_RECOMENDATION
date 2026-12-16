@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Admin\RestaurantController as AdminRestaurantController;
+use App\Http\Controllers\Admin\UserController as AdminUserController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\FavouriteController;
 use App\Http\Controllers\FeedbackController;
@@ -12,6 +13,7 @@ use App\Http\Controllers\RatingController;
 use App\Http\Controllers\RecommendationController;
 use App\Http\Controllers\RestaurantController;
 use App\Http\Controllers\SearchController;
+use App\Http\Middleware\EnsureActive;
 use App\Http\Middleware\EnsureAdmin;
 use Illuminate\Support\Facades\Route;
 
@@ -29,8 +31,8 @@ Route::middleware('guest')->group(function () {
     Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:10,1');
 });
 
-// Only for logged-in users
-Route::middleware('auth')->group(function () {
+// Only for logged-in users (a suspended user is logged out on their next click)
+Route::middleware(['auth', EnsureActive::class])->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
     Route::get('/preferences', [PreferenceController::class, 'edit'])->name('preferences.edit');
@@ -55,7 +57,7 @@ Route::middleware('auth')->group(function () {
 });
 
 // Only for logged-in ADMINISTRATORS (anyone else gets a 403 page)
-Route::middleware(['auth', EnsureAdmin::class])->prefix('admin')->name('admin.')->group(function () {
+Route::middleware(['auth', EnsureActive::class, EnsureAdmin::class])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/', [AdminDashboardController::class, 'index'])->name('dashboard');
 
     Route::get('/restaurants', [AdminRestaurantController::class, 'index'])->name('restaurants.index');
@@ -67,4 +69,12 @@ Route::middleware(['auth', EnsureAdmin::class])->prefix('admin')->name('admin.')
         ->whereNumber('id')->name('restaurants.update');
     Route::post('/restaurants/{id}/toggle', [AdminRestaurantController::class, 'toggle'])
         ->whereNumber('id')->name('restaurants.toggle');
+
+    Route::get('/users', [AdminUserController::class, 'index'])->name('users.index');
+    Route::post('/users/{id}/toggle', [AdminUserController::class, 'toggle'])
+        ->whereNumber('id')->name('users.toggle');
+    Route::post('/users/{id}/unlock', [AdminUserController::class, 'unlock'])
+        ->whereNumber('id')->name('users.unlock');
+    Route::post('/users/{id}/delete', [AdminUserController::class, 'destroy'])
+        ->whereNumber('id')->name('users.destroy');
 });

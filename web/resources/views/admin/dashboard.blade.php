@@ -5,7 +5,10 @@
 @section('content')
 <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
     <h1 class="h3 mb-0">Admin dashboard</h1>
-    <a class="btn btn-brand" href="{{ route('admin.restaurants.index') }}">Manage restaurants</a>
+    <div class="d-flex gap-2">
+        <a class="btn btn-outline-secondary" href="{{ route('admin.users.index') }}">Manage users</a>
+        <a class="btn btn-brand" href="{{ route('admin.restaurants.index') }}">Manage restaurants</a>
+    </div>
 </div>
 <p class="text-muted">Figures are for real users unless a label says otherwise. Simulated development users are counted separately.</p>
 
