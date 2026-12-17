@@ -3,3 +3,5 @@ __pycache__/
 *.pyc
 .vscode/
 *.sql
+
+FOOD_RECOMENDATION/
