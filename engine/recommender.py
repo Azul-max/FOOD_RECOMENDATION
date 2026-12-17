@@ -61,6 +61,9 @@ class HybridRecommender:
 
     # ---------- training (building the model's tables) ----------
     def _build(self):
+        for col in ("saji_halal_label", "michelin"):          # older data may not have these columns
+            if col not in self.rest.columns:
+                self.rest[col] = None
         rest = self.rest
         self.cuisines = sorted(rest["cuisine"].unique())
         self.states = sorted(rest["state"].unique())
@@ -124,11 +127,37 @@ class HybridRecommender:
         den = (sims[:, None] * rated).sum(axis=0)
         return np.where(den > 0, num / np.maximum(den, 1e-9), np.nan)
 
+    # ---------- dietary hard filters ----------
+    @staticmethod
+    def halal_level(p):
+        """'any', 'muslim_friendly' or 'certified'. Older callers only send requires_halal (= certified)."""
+        level = p.get("halal_level")
+        if level in ("any", "muslim_friendly", "certified"):
+            return level
+        return "certified" if p.get("requires_halal") else "any"
+
+    def _diet_filter(self, cand, p):
+        """Apply the halal and vegetarian rules. Returns (candidates, message if nothing can ever match)."""
+        level = self.halal_level(p)
+        if level == "certified":
+            if not (self.rest["halal_status"] == "halal_certified").any():
+                return cand.iloc[0:0], "There are no halal-certified restaurants in the database yet."
+            cand = cand[cand["halal_status"] == "halal_certified"]
+        elif level == "muslim_friendly":
+            # certified, or Saji.my lists it as halal / Muslim-operated. Never a restaurant marked "not halal".
+            listed = cand["saji_halal_label"].isin(["halal", "pengusaha-muslim"]) & (cand["halal_status"] != "not_halal")
+            cand = cand[(cand["halal_status"] == "halal_certified") | listed]
+        if p.get("vegetarian"):
+            cand = cand[cand["saji_halal_label"] == "vegetarian"]
+        return cand, None
+
     # ---------- the main function ----------
     def recommend(self, user_id=None, prefs=None, n=TOP_N, max_price=None):
         """Top-n restaurants for a stored user (user_id) and/or ad-hoc preferences (new user)."""
         p = dict(self.prefs.get(user_id, {})) if user_id is not None else {}
         if prefs:
+            if "requires_halal" in prefs and "halal_level" not in prefs:
+                p.pop("halal_level", None)       # an older caller sent only the yes/no halal setting
             p.update(prefs)
         already = set(self.ratings.loc[self.ratings["user_id"] == user_id, "restaurant_id"]) \
             if user_id is not None else set()
@@ -136,12 +165,11 @@ class HybridRecommender:
 
         # 1. candidates + hard filters
         cand = self.rest[(self.rest["is_active"] == 1) & (~self.rest["id"].isin(already))]
-        if p.get("requires_halal"):
-            cand = cand[cand["halal_status"] == "halal_certified"]    # never show anything else
-            if not (self.rest["halal_status"] == "halal_certified").any():
-                empty = pd.DataFrame(columns=COLUMNS)
-                empty.attrs["note"] = "There are no halal-certified restaurants in the database yet."
-                return empty
+        cand, diet_note = self._diet_filter(cand, p)               # halal / vegetarian: never show anything else
+        if diet_note:
+            empty = pd.DataFrame(columns=COLUMNS)
+            empty.attrs["note"] = diet_note
+            return empty
         if max_price is not None:
             cand = cand[cand["avg_price"] <= max_price]
         if cand.empty:
@@ -166,6 +194,8 @@ class HybridRecommender:
             else np.full(len(cand), np.nan)
         use_cf = ~np.isnan(cf_pred)
         base = np.where(use_cf, alpha * cb + (1 - alpha) * (np.nan_to_num(cf_pred) / 5.0), cb)
+        if p.get("prefer_michelin"):
+            base = base * np.where(cand["michelin"].notna().values, 1.1, 1.0)   # a small preference, not a filter
 
         # 4. feedback re-ranking (rule-based)
         fb = np.array([self.feedback.get((user_id, rid)) for rid in cand["id"]], dtype=object)
@@ -197,8 +227,16 @@ class HybridRecommender:
         budget = float(p.get("budget_max") or 50)
         if r.avg_price <= budget:
             why.append(f"fits your budget (about RM{r.avg_price:.0f})")
-        if p.get("requires_halal"):
-            why.append("halal-certified (verified)")
+        level = self.halal_level(p)
+        if level in ("certified", "muslim_friendly"):
+            if r.halal_status == "halal_certified":
+                why.append("halal-certified (verified)")
+            else:
+                why.append("Muslim-operated or listed as halal by Saji.my (not a certificate)")
+        if p.get("vegetarian"):
+            why.append("a vegetarian restaurant")
+        if p.get("prefer_michelin") and isinstance(r.michelin, str):
+            why.append("MICHELIN-recognised")
         if not np.isnan(r.cf_pred):
             why.append(f"liked by similar users (predicted {r.cf_pred:.1f}/5)")
         if r.count_r >= 3 and r.mean_r >= 4.0:

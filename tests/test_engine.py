@@ -58,6 +58,24 @@ nothing = rec.recommend(prefs={"cuisines": [], "budget_max": 50, "preferred_stat
 check("no preferences at all: still get 10 popular suggestions", len(nothing) == 10)
 check("those suggestions are explained", nothing["reason"].str.contains("popular suggestion").all())
 
+# 4c. halal levels, vegetarian and the MICHELIN preference
+labels = dict(zip(data["restaurants"]["id"], data["restaurants"]["saji_halal_label"]))
+BASE0 = {"cuisines": [], "budget_max": 50, "preferred_state": None}
+mf = rec.recommend(prefs={**BASE0, "halal_level": "muslim_friendly"}, n=10)
+check("Muslim-friendly: only certified or Saji halal / Muslim-operated, never 'not halal'",
+      len(mf) > 0 and not (mf["halal_status"] == "not_halal").any()
+      and all(r.halal_status == "halal_certified" or labels[r.restaurant_id] in ("halal", "pengusaha-muslim")
+              for r in mf.itertuples()))
+veg = rec.recommend(prefs={**BASE0, "vegetarian": True}, n=10)
+check("Vegetarian: only restaurants Saji labels vegetarian",
+      len(veg) > 0 and all(labels[i] == "vegetarian" for i in veg["restaurant_id"]))
+legacy = rec.recommend(prefs={**BASE0, "requires_halal": True}, n=10)
+check("the older requires_halal=True still means certified only", (legacy["halal_status"] == "halal_certified").all())
+michelin_of = data["restaurants"].set_index("id")["michelin"]
+count_mi = lambda df: int(michelin_of.loc[df["restaurant_id"]].notna().sum())
+check("preferring MICHELIN never reduces the MICHELIN places in the top 10",
+      count_mi(rec.recommend(prefs={**BASE0, "prefer_michelin": True}, n=10)) >= count_mi(rec.recommend(prefs=BASE0, n=10)))
+
 # 5. feedback re-ranking (rule-based): dislike x0.5, like x1.2
 top = user_out.iloc[0]
 def with_feedback(kind):

@@ -106,6 +106,15 @@ def validate_prefs(p, rec):
         if not isinstance(p["requires_halal"], bool):
             return None, "prefs.requires_halal must be true or false."
         out["requires_halal"] = p["requires_halal"]
+    if "halal_level" in p:
+        if p["halal_level"] not in ("any", "muslim_friendly", "certified"):
+            return None, "prefs.halal_level must be any, muslim_friendly or certified."
+        out["halal_level"] = p["halal_level"]
+    for flag in ("vegetarian", "prefer_michelin"):
+        if flag in p:
+            if not isinstance(p[flag], bool):
+                return None, f"prefs.{flag} must be true or false."
+            out[flag] = p[flag]
     return out, None
 
 

@@ -1,4 +1,4 @@
-﻿"""
+"""
 test_api.py - automatic checks for the recommendation service (no server needs to be running).
 Run from the project root:  python tests/test_api.py
 """
@@ -53,6 +53,11 @@ check("max_price is respected",
       all(x["avg_price"] <= 12 for x in client.post("/recommend", json={"prefs": NEW, "max_price": 12}, headers=H).get_json()["results"]))
 check("not JSON -> 400", client.post("/recommend", data="hello", headers=H).status_code == 400)
 check("wrong method -> 405", client.get("/recommend", headers=H).status_code == 405)
+
+check("halal_level 'muslim_friendly' is accepted",
+      client.post("/recommend", json={"prefs": {"halal_level": "muslim_friendly", "budget_max": 50}, "n": 3}, headers=H).status_code == 200)
+check("a bad halal_level -> 400", client.post("/recommend", json={"prefs": {"halal_level": "maybe"}}, headers=H).status_code == 400)
+check("vegetarian must be true or false -> 400", client.post("/recommend", json={"prefs": {"vegetarian": "yes"}}, headers=H).status_code == 400)
 
 print(f"\n{sum(results)} of {len(results)} checks passed")
 sys.exit(0 if all(results) else 1)

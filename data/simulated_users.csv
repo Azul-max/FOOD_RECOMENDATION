@@ -1,51 +1,51 @@
 ﻿user_id,username,favourite_cuisines,max_budget_rm,spice,requires_halal,visits,SIMULATED
-1,sim_user_01,Cafe,15,medium,False,Pulau Pinang; Sarawak,True
-2,sim_user_02,"Chinese, Malay",40,none,False,Kuala Lumpur; Sabah,True
-3,sim_user_03,Western,80,none,False,Pahang; Kuala Lumpur,True
-4,sim_user_04,"Malay, Chinese",25,medium,False,Selangor; Pahang,True
-5,sim_user_05,"Indian, Seafood, Chinese",40,none,False,Kuala Lumpur; Sabah,True
-6,sim_user_06,"Cafe, Chinese",40,medium,False,Sarawak; Selangor,True
-7,sim_user_07,Seafood,25,none,False,Negeri Sembilan; Melaka,True
-8,sim_user_08,"Indian, Western, Cafe",40,hot,False,Pulau Pinang; Kuala Lumpur,True
-9,sim_user_09,Chinese,15,hot,False,Sarawak; Pulau Pinang,True
-10,sim_user_10,"Seafood, Western, Indian",25,mild,False,Kuala Lumpur; Kedah,True
-11,sim_user_11,Malay,40,hot,False,Kuala Lumpur; Labuan,True
-12,sim_user_12,Chinese,25,mild,False,Sabah; Kuala Lumpur,True
-13,sim_user_13,"Cafe, Chinese, Indian",15,medium,False,Kelantan; Johor,True
-14,sim_user_14,"Seafood, Cafe, Chinese",15,medium,False,Melaka; Kuala Lumpur,True
-15,sim_user_15,"Seafood, Chinese",15,medium,False,Putrajaya; Perlis,True
-16,sim_user_16,"Chinese, Western",80,none,False,Kuala Lumpur; Pulau Pinang,True
-17,sim_user_17,"Chinese, Cafe",40,medium,False,Kuala Lumpur; Pulau Pinang,True
-18,sim_user_18,"Western, Cafe, Chinese",80,medium,False,Pulau Pinang; Kuala Lumpur,True
-19,sim_user_19,"Indian, Western, Cafe",80,medium,False,Kuala Lumpur; Pahang,True
-20,sim_user_20,Malay,40,medium,False,Terengganu; Pulau Pinang,True
-21,sim_user_21,Malay,40,hot,False,Perlis; Kuala Lumpur,True
-22,sim_user_22,Chinese,15,medium,False,Perak; Kuala Lumpur,True
-23,sim_user_23,"Western, Seafood, Cafe",25,mild,False,Selangor; Kelantan,True
-24,sim_user_24,Indian,40,mild,False,Sarawak; Pulau Pinang,True
-25,sim_user_25,"Malay, Seafood, Indian",15,medium,False,Kelantan; Melaka,True
-26,sim_user_26,Seafood,40,hot,False,Johor; Pahang,True
-27,sim_user_27,"Malay, Seafood, Western",15,medium,False,Kuala Lumpur; Sarawak,True
-28,sim_user_28,"Cafe, Western, Indian",15,medium,False,Johor; Kuala Lumpur,True
-29,sim_user_29,Seafood,15,mild,False,Pulau Pinang; Sarawak,True
-30,sim_user_30,"Chinese, Western, Cafe",40,hot,False,Pahang; Johor,True
-31,sim_user_31,"Seafood, Cafe, Western",80,hot,False,Perak; Melaka,True
-32,sim_user_32,"Western, Cafe",15,mild,False,Selangor; Sarawak,True
-33,sim_user_33,"Western, Chinese",15,medium,False,Selangor; Kuala Lumpur,True
-34,sim_user_34,"Seafood, Indian",25,medium,False,Pulau Pinang; Perlis,True
-35,sim_user_35,"Malay, Indian, Western",40,medium,False,Sabah; Kuala Lumpur,True
-36,sim_user_36,"Western, Chinese",25,mild,False,Pahang; Kuala Lumpur,True
-37,sim_user_37,Western,80,none,False,Johor; Sabah,True
-38,sim_user_38,Cafe,25,mild,False,Melaka; Pulau Pinang,True
-39,sim_user_39,"Indian, Malay",40,hot,False,Selangor; Negeri Sembilan,True
-40,sim_user_40,Malay,15,mild,False,Selangor; Melaka,True
-41,sim_user_41,"Indian, Western",15,none,False,Selangor; Sarawak,True
-42,sim_user_42,"Malay, Cafe, Western",15,hot,False,Perlis; Kuala Lumpur,True
-43,sim_user_43,"Western, Seafood, Indian",40,medium,False,Pahang; Sabah,True
-44,sim_user_44,"Malay, Western, Indian",15,none,False,Kuala Lumpur; Sarawak,True
-45,sim_user_45,Seafood,40,none,False,Kuala Lumpur; Terengganu,True
-46,sim_user_46,"Western, Chinese",40,hot,False,Pahang; Johor,True
-47,sim_user_47,"Malay, Cafe",25,none,False,Pulau Pinang; Kelantan,True
-48,sim_user_48,"Chinese, Cafe",80,hot,False,Negeri Sembilan; Selangor,True
-49,sim_user_49,Indian,40,none,False,Pulau Pinang; Terengganu,True
-50,sim_user_50,"Malay, Cafe, Indian",40,hot,False,Pulau Pinang; Kedah,True
+53,sim_user_01,Cafe,15,medium,False,Pulau Pinang; Sarawak,True
+54,sim_user_02,"Indian, Malay",40,none,False,Kuala Lumpur; Sabah,True
+55,sim_user_03,"Chinese, Malay",80,none,False,Pahang; Kuala Lumpur,True
+56,sim_user_04,Seafood,15,mild,False,Sabah; Pulau Pinang,True
+57,sim_user_05,"Chinese, Indian, Western",25,mild,False,Pulau Pinang; Labuan,True
+58,sim_user_06,"Cafe, Indian, Chinese",15,mild,False,Negeri Sembilan; Johor,True
+59,sim_user_07,"Indian, Cafe",40,hot,False,Kuala Lumpur; Selangor,True
+60,sim_user_08,"Indian, Vegetarian",80,mild,False,Kuala Lumpur; Perak,True
+61,sim_user_09,"Vegetarian, Chinese",80,medium,False,Pulau Pinang; Johor,True
+62,sim_user_10,"Malay, Seafood",15,medium,False,Pulau Pinang; Johor,True
+63,sim_user_11,Seafood,15,mild,False,Perlis; Sarawak,True
+64,sim_user_12,"Cafe, Western, Chinese",40,none,False,Perlis; Selangor,True
+65,sim_user_13,"Western, Chinese",15,medium,False,Kedah; Kuala Lumpur,True
+66,sim_user_14,Malay,40,none,False,Perak; Negeri Sembilan,True
+67,sim_user_15,"Seafood, Chinese",15,mild,False,Pahang; Selangor,True
+68,sim_user_16,"Vegetarian, Seafood, Chinese",15,medium,False,Johor; Pulau Pinang,True
+69,sim_user_17,Western,15,none,False,Perak; Labuan,True
+70,sim_user_18,"Seafood, Cafe, Malay",80,none,False,Pulau Pinang; Melaka,True
+71,sim_user_19,"Western, Cafe, Vegetarian",80,medium,False,Pulau Pinang; Kuala Lumpur,True
+72,sim_user_20,"Vegetarian, Western, Chinese",80,medium,False,Kuala Lumpur; Pahang,True
+73,sim_user_21,Malay,40,medium,False,Terengganu; Pulau Pinang,True
+74,sim_user_22,"Chinese, Indian, Malay",25,mild,False,Sabah; Terengganu,True
+75,sim_user_23,"Chinese, Seafood, Western",80,medium,False,Terengganu; Putrajaya,True
+76,sim_user_24,"Malay, Seafood",40,mild,False,Johor; Pulau Pinang,True
+77,sim_user_25,"Vegetarian, Seafood",40,mild,False,Labuan; Selangor,True
+78,sim_user_26,"Western, Malay",80,mild,False,Kedah; Pulau Pinang,True
+79,sim_user_27,"Vegetarian, Chinese, Cafe",15,none,False,Pulau Pinang; Negeri Sembilan,True
+80,sim_user_28,Vegetarian,25,none,False,Johor; Sabah,True
+81,sim_user_29,Cafe,25,hot,False,Perak; Sarawak,True
+82,sim_user_30,Cafe,15,mild,False,Selangor; Pulau Pinang,True
+83,sim_user_31,Seafood,15,mild,False,Pulau Pinang; Sarawak,True
+84,sim_user_32,"Indian, Western, Cafe",40,hot,False,Pahang; Johor,True
+85,sim_user_33,"Chinese, Vegetarian, Cafe",15,mild,False,Putrajaya; Negeri Sembilan,True
+86,sim_user_34,"Western, Chinese",15,mild,False,Selangor; Sarawak,True
+87,sim_user_35,"Western, Indian",15,medium,False,Selangor; Kuala Lumpur,True
+88,sim_user_36,"Seafood, Indian",25,medium,False,Pulau Pinang; Perlis,True
+89,sim_user_37,Cafe,80,medium,False,Labuan; Melaka,True
+90,sim_user_38,Seafood,80,hot,False,Perak; Melaka,True
+91,sim_user_39,"Malay, Chinese",40,medium,False,Kedah; Labuan,True
+92,sim_user_40,"Chinese, Seafood",80,none,False,Terengganu; Selangor,True
+93,sim_user_41,Malay,15,mild,False,Kedah; Perlis,True
+94,sim_user_42,"Seafood, Vegetarian",15,hot,False,Sabah; Pulau Pinang,True
+95,sim_user_43,"Western, Indian",80,medium,False,Selangor; Sarawak,True
+96,sim_user_44,"Malay, Chinese, Vegetarian",25,none,False,Kelantan; Sabah,True
+97,sim_user_45,"Western, Cafe, Seafood",25,medium,False,Sarawak; Pulau Pinang,True
+98,sim_user_46,"Seafood, Western, Chinese",40,hot,False,Perlis; Sarawak,True
+99,sim_user_47,"Indian, Cafe",80,medium,False,Pahang; Melaka,True
+100,sim_user_48,Cafe,40,none,False,Kuala Lumpur; Perak,True
+101,sim_user_49,"Cafe, Vegetarian, Malay",40,hot,False,Pahang; Kuala Lumpur,True
+102,sim_user_50,"Western, Cafe",40,hot,False,Putrajaya; Sabah,True
