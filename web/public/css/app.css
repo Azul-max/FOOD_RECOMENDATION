@@ -1,0 +1,163 @@
+/* FoodieFind design system. Loaded after Bootstrap, so these rules restyle Bootstrap's components. */
+
+:root {
+  --brand: #1f3a68;
+  --brand-dark: #162b4f;
+  --brand-soft: #e8eef8;
+  --accent: #b45309;
+  --halal: #1e7e34;
+  --bg: #f6f7fb;
+  --surface: #ffffff;
+  --text: #1b2433;
+  --muted: #5b6475;
+  --line: #e3e7ef;
+
+  --radius-sm: 10px;
+  --radius: 16px;
+  --radius-lg: 24px;
+  --shadow-1: 0 1px 2px rgba(20, 30, 50, .06), 0 2px 8px rgba(20, 30, 50, .05);
+  --shadow-2: 0 4px 16px rgba(20, 30, 50, .12);
+
+  --space-1: 4px;  --space-2: 8px;  --space-3: 12px;
+  --space-4: 16px; --space-5: 24px; --space-6: 32px;
+
+  --nav-h: 64px;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+html { -webkit-text-size-adjust: 100%; }
+body {
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  -webkit-tap-highlight-color: transparent;
+}
+a { color: var(--brand); }
+.text-muted { color: var(--muted) !important; }
+
+/* Keep the class names the existing pages already use */
+.bg-brand { background-color: var(--brand); }
+.btn-brand { background-color: var(--brand); border-color: var(--brand); color: #fff; }
+.btn-brand:hover, .btn-brand:focus { background-color: var(--brand-dark); border-color: var(--brand-dark); color: #fff; }
+.badge-halal { background-color: var(--halal); color: #fff; }
+
+/* Focus: always visible for keyboard users */
+:focus-visible { outline: 3px solid #f59e0b; outline-offset: 2px; border-radius: 6px; }
+
+/* ---------- Bootstrap components, restyled ---------- */
+.card { border: 0; border-radius: var(--radius); box-shadow: var(--shadow-1); background: var(--surface); }
+.btn { border-radius: 12px; font-weight: 600; transition: transform .12s ease, background-color .15s ease, box-shadow .15s ease; }
+.btn:not(.btn-sm) { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
+.btn:active { transform: translateY(1px) scale(.985); }
+.btn-sm { border-radius: 10px; }
+.form-control, .form-select { border-radius: 12px; min-height: 44px; border-color: #cfd6e4; }
+.form-check-input { width: 1.25em; height: 1.25em; }
+.form-check-label { padding-left: .25rem; }
+.alert { border: 0; border-radius: var(--radius-sm); }
+.badge { font-weight: 600; letter-spacing: .01em; }
+.table { --bs-table-bg: transparent; }
+.pagination { gap: 4px; flex-wrap: wrap; }
+.page-link { border-radius: 10px !important; border: 0; min-width: 40px; text-align: center; }
+
+/* ---------- Top bars ---------- */
+.app-header { background: var(--brand); color: #fff; position: sticky; top: 0; z-index: 1030; }
+.app-header .navbar-brand { color: #fff; font-weight: 700; letter-spacing: .01em; }
+.app-header .nav-link { color: rgba(255, 255, 255, .82); border-radius: 10px; padding: .5rem .9rem; }
+.app-header .nav-link:hover { color: #fff; background: rgba(255, 255, 255, .1); }
+.app-header .nav-link.active { color: #fff; background: rgba(255, 255, 255, .18); }
+.app-header--mobile {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: calc(var(--space-2) + env(safe-area-inset-top)) var(--space-4) var(--space-2);
+  min-height: 56px;
+}
+.icon-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 44px; height: 44px; border-radius: 50%; color: #fff; text-decoration: none; font-size: 1.4rem;
+}
+.icon-btn:hover { background: rgba(255, 255, 255, .12); color: #fff; }
+
+/* ---------- Bottom navigation (phones) ---------- */
+.bottom-nav {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 1030;
+  display: flex; justify-content: space-around;
+  background: var(--surface); border-top: 1px solid var(--line);
+  padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+  box-shadow: 0 -4px 16px rgba(20, 30, 50, .06);
+}
+.bottom-nav__item {
+  flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  min-height: 52px; color: var(--muted); text-decoration: none; font-size: .72rem; font-weight: 600; border-radius: 12px;
+  transition: color .15s ease, background-color .15s ease;
+}
+.bottom-nav__item i { font-size: 1.35rem; line-height: 1; transition: transform .18s ease; }
+.bottom-nav__item.is-active { color: var(--brand); }
+.bottom-nav__item.is-active i { transform: translateY(-1px) scale(1.08); }
+.bottom-nav__item:active { background: var(--brand-soft); }
+
+/* Phones: leave room for the bottom bar */
+@media (max-width: 767.98px) {
+  .app-main { padding-bottom: calc(var(--nav-h) + 24px + env(safe-area-inset-bottom)); }
+}
+
+/* ---------- Toasts ---------- */
+.toast-stack {
+  position: fixed; z-index: 1080; left: 50%; transform: translateX(-50%);
+  top: calc(var(--space-3) + env(safe-area-inset-top));
+  width: min(92vw, 420px); display: flex; flex-direction: column; gap: var(--space-2); pointer-events: none;
+}
+.app-toast {
+  pointer-events: auto; display: flex; align-items: center; gap: var(--space-3);
+  background: var(--text); color: #fff; padding: 12px 14px; border-radius: 14px; box-shadow: var(--shadow-2);
+  animation: toast-in .22s ease-out both;
+}
+.app-toast span { flex: 1; }
+.app-toast--success i { color: #86efac; }
+.app-toast--danger i { color: #fca5a5; }
+.app-toast--info i { color: #93c5fd; }
+.app-toast__close { background: none; border: 0; color: #fff; font-size: 1.4rem; line-height: 1; min-width: 32px; min-height: 32px; }
+.app-toast.is-leaving { animation: toast-out .18s ease-in both; }
+@keyframes toast-in { from { opacity: 0; transform: translateY(-10px) scale(.98); } to { opacity: 1; transform: none; } }
+@keyframes toast-out { to { opacity: 0; transform: translateY(-8px); } }
+
+/* ---------- Empty and error states ---------- */
+.empty-state { text-align: center; padding: var(--space-6) var(--space-4); max-width: 520px; margin: 0 auto; }
+.empty-state__icon {
+  width: 84px; height: 84px; margin: 0 auto var(--space-4); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--brand-soft); color: var(--brand); font-size: 2.2rem;
+}
+
+/* ---------- Loading: buttons and skeletons ---------- */
+.btn.is-loading { pointer-events: none; opacity: .85; }
+.btn.is-loading::after {
+  content: ""; width: 1em; height: 1em; margin-left: .6em; border-radius: 50%;
+  border: 2px solid currentColor; border-right-color: transparent; animation: spin .7s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.skeleton {
+  background: linear-gradient(90deg, #e9edf5 25%, #f6f8fc 37%, #e9edf5 63%);
+  background-size: 400% 100%; animation: shimmer 1.4s ease infinite; border-radius: var(--radius-sm); min-height: 1em;
+}
+@keyframes shimmer { 0% { background-position: 100% 50%; } 100% { background-position: 0 50%; } }
+
+/* ---------- Page transitions ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root) { animation: vt-out .14s ease-in both; }
+  ::view-transition-new(root) { animation: vt-in .2s ease-out both; }
+  .no-vt .app-main { animation: page-in .2s ease-out both; }   /* browsers without view transitions */
+}
+@keyframes vt-out { to { opacity: 0; } }
+@keyframes vt-in { from { opacity: 0; transform: translateY(6px); } }
+@keyframes page-in { from { opacity: 0; transform: translateY(6px); } }
+
+/* Hover lift, only on devices with a real pointer */
+@media (hover: hover) {
+  .card { transition: box-shadow .18s ease, transform .18s ease; }
+  .row > [class*="col"] > .card:hover { box-shadow: var(--shadow-2); transform: translateY(-2px); }
+}
+
+/* People who ask their device for less motion get none */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
