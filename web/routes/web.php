@@ -7,6 +7,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\FavouriteController;
 use App\Http\Controllers\FeedbackController;
 use App\Http\Controllers\HistoryController;
+use App\Http\Controllers\OnboardingController;
 use App\Http\Controllers\PreferenceController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\RatingController;
@@ -15,6 +16,7 @@ use App\Http\Controllers\RestaurantController;
 use App\Http\Controllers\SearchController;
 use App\Http\Middleware\EnsureActive;
 use App\Http\Middleware\EnsureAdmin;
+use App\Http\Middleware\EnsureOnboarded;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', fn () => view('home'))->name('home');
@@ -31,10 +33,17 @@ Route::middleware('guest')->group(function () {
     Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:10,1');
 });
 
-// Only for logged-in users (a suspended user is logged out on their next click)
+// Logged in, but possibly not finished with the first-time questionnaire yet
 Route::middleware(['auth', EnsureActive::class])->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
+    Route::get('/onboarding', [OnboardingController::class, 'show'])->name('onboarding.show');
+    Route::post('/onboarding', [OnboardingController::class, 'store'])->middleware('throttle:20,1')->name('onboarding.store');
+    Route::post('/onboarding/skip', [OnboardingController::class, 'skip'])->name('onboarding.skip');
+});
+
+// Logged in AND past the questionnaire (a suspended user is logged out on their next click)
+Route::middleware(['auth', EnsureActive::class, EnsureOnboarded::class])->group(function () {
     Route::get('/preferences', [PreferenceController::class, 'edit'])->name('preferences.edit');
     Route::post('/preferences', [PreferenceController::class, 'update'])->name('preferences.update');
 

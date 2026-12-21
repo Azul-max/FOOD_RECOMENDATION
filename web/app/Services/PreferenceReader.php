@@ -17,13 +17,20 @@ class PreferenceReader
         }
 
         $cuisines = $row ? (json_decode($row->cuisine_types ?? '[]', true) ?: []) : [];
-        $dietary  = $row ? (json_decode($row->dietary_requirements ?? '[]', true) ?: []) : [];
+        $tags     = $row ? (json_decode($row->dietary_requirements ?? '[]', true) ?: []) : [];
+
+        // "halal" is the older yes/no setting and means certified
+        $level = (in_array('halal_certified', $tags, true) || in_array('halal', $tags, true)) ? 'certified'
+               : (in_array('muslim_friendly', $tags, true) ? 'muslim_friendly' : 'any');
 
         return [
             'cuisines'        => array_values($cuisines),
             'budget_max'      => $row ? (float) $row->budget_max : 50.0,
             'preferred_state' => $state,
-            'requires_halal'  => in_array('halal', $dietary, true),
+            'halal_level'     => $level,
+            'requires_halal'  => $level === 'certified',
+            'vegetarian'      => in_array('vegetarian', $tags, true),
+            'prefer_michelin' => $row ? (bool) ($row->prefer_michelin ?? false) : false,
             'spice_tolerance' => $row->spice_tolerance ?? 'mild',
         ];
     }

@@ -22,7 +22,7 @@ class RecommendationController extends Controller
         try {
             $response = $engine->recommend(
                 $userId,
-                Arr::only($prefs, ['cuisines', 'budget_max', 'preferred_state', 'requires_halal']),
+                Arr::only($prefs, ['cuisines', 'budget_max', 'preferred_state', 'requires_halal', 'halal_level', 'vegetarian', 'prefer_michelin']),
                 10,
                 $maxPrice
             );

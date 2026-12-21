@@ -59,7 +59,7 @@ class AuthController extends Controller
         Auth::login($user);
         $request->session()->regenerate();
 
-        return redirect()->route('preferences.edit')->with('status', 'Welcome! Your account has been created. Tell us what you like.');
+        return redirect()->route('onboarding.show')->with('status', 'Welcome! Your account has been created.');
     }
 
     public function showLogin()

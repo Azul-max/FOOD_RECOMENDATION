@@ -161,3 +161,33 @@ a { color: var(--brand); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* ---------- Choice tiles (questionnaire and Preferences) ---------- */
+.choice-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 10px; }
+.choice-tile, .choice-card, .choice-chip {
+  border: 2px solid var(--line); background: var(--surface); color: var(--text); cursor: pointer;
+  transition: transform .12s ease, border-color .15s ease, background-color .15s ease;
+}
+.choice-tile {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+  min-height: 92px; padding: 12px 6px; border-radius: var(--radius); font-weight: 600; text-align: center;
+}
+.choice-tile__icon { font-size: 1.9rem; line-height: 1; }
+.choice-card { display: block; padding: 14px 16px; border-radius: var(--radius); }
+.choice-card__title { display: block; font-weight: 700; }
+.choice-card__text { display: block; color: var(--muted); font-size: .9rem; margin-top: 2px; }
+.choice-chip { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px; font-weight: 600; }
+.btn-check:checked + .choice-tile, .btn-check:checked + .choice-card, .btn-check:checked + .choice-chip {
+  border-color: var(--brand); background: var(--brand-soft);
+}
+.btn-check:focus-visible + .choice-tile, .btn-check:focus-visible + .choice-card, .btn-check:focus-visible + .choice-chip {
+  outline: 3px solid #f59e0b; outline-offset: 2px;
+}
+.btn-check:disabled + .choice-tile { opacity: .45; cursor: not-allowed; }
+.choice-tile:active, .choice-chip:active { transform: scale(.97); }
+@media (hover: hover) {
+  .choice-tile:hover, .choice-card:hover, .choice-chip:hover { border-color: #9fb3d6; }
+}
+form:not(.wizard-on) .wizard-step + .wizard-step { border-top: 1px solid var(--line); padding-top: 1.5rem; }
+.progress { height: 10px; border-radius: 999px; background: #e3e7ef; }
+.progress-bar { background-color: var(--brand); transition: width .25s ease; }
