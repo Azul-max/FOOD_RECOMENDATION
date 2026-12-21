@@ -4,7 +4,7 @@
     $kind  = $r['cuisine'] ?? $r['cuisine_type'];
     $halal = $r['halal_status'] ?? 'unknown';
 @endphp
-<a class="mini-card" href="{{ route('restaurants.show', $rid) }}">
+<a class="mini-card" data-rise href="{{ route('restaurants.show', $rid) }}">
     <span class="mini-card__title">{{ $r['name'] }}</span>
     <span class="mini-card__place">{{ $r['city'] }}, {{ $r['state'] }}</span>
     <span class="mini-card__badges">

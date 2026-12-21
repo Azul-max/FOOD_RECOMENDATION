@@ -11,13 +11,47 @@ use Illuminate\Support\Str;
 
 class RecommendationController extends Controller
 {
+    /** The page appears at once with skeleton cards; the list itself loads in the background (see fragment()). */
     public function index(Request $request, EngineClient $engine)
     {
-        $request->validate(['max_price' => ['nullable', 'numeric', 'min:1', 'max:1000']]);
-        $maxPrice = $request->filled('max_price') ? (float) $request->input('max_price') : null;
+        $maxPrice = $this->maxPrice($request);
+        $prefs    = PreferenceReader::forUser(auth()->id());
 
+        // ?plain=1 builds the list on the server (no JavaScript needed)
+        $plain = $request->boolean('plain');
+        $data  = $plain ? $this->build($engine, $prefs, $maxPrice) : null;
+
+        return view('recommendations.index', [
+            'prefs'       => $prefs,
+            'maxPrice'    => $maxPrice,
+            'plain'       => $plain,
+            'data'        => $data,
+            'fragmentUrl' => route('fragments.recommendations', array_filter(['max_price' => $maxPrice])),
+        ]);
+    }
+
+    /** The list of restaurant cards, as an HTML piece. */
+    public function fragment(Request $request, EngineClient $engine)
+    {
+        $maxPrice = $this->maxPrice($request);
+        $prefs    = PreferenceReader::forUser(auth()->id());
+
+        return response()->view('fragments.recommendation-list',
+            $this->build($engine, $prefs, $maxPrice) + ['prefs' => $prefs, 'maxPrice' => $maxPrice])
+            ->header('Cache-Control', 'no-store');
+    }
+
+    /** A price limit typed into the URL is used only if it is a sensible number. */
+    private function maxPrice(Request $request): ?float
+    {
+        $value = $request->query('max_price');
+
+        return (is_numeric($value) && $value >= 1 && $value <= 1000) ? (float) $value : null;
+    }
+
+    private function build(EngineClient $engine, array $prefs, ?float $maxPrice): array
+    {
         $userId = auth()->id();   // always the logged-in user, never a value from the browser
-        $prefs  = PreferenceReader::forUser($userId);
 
         try {
             $response = $engine->recommend(
@@ -28,21 +62,14 @@ class RecommendationController extends Controller
             );
         } catch (\Throwable $e) {
             report($e);
-            return view('recommendations.index', [
-                'engineDown' => true, 'results' => [], 'note' => null,
-                'prefs' => $prefs, 'maxPrice' => $maxPrice,
-            ]);
+            return ['engineDown' => true, 'results' => [], 'note' => null];
         }
 
-        $results = $this->saveHistory($userId, $response['results'] ?? []);
-
-        return view('recommendations.index', [
+        return [
             'engineDown' => false,
-            'results'    => $results,
+            'results'    => $this->saveHistory($userId, $response['results'] ?? []),
             'note'       => $response['note'] ?? null,
-            'prefs'      => $prefs,
-            'maxPrice'   => $maxPrice,
-        ]);
+        ];
     }
 
     /**

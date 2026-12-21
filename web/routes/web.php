@@ -22,6 +22,7 @@ use App\Http\Middleware\EnsureOnboarded;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
+Route::get('/fragments/home', [HomeController::class, 'fragment'])->name('fragments.home');
 
 // Anyone can search and look at a restaurant
 Route::get('/search', [SearchController::class, 'index'])->name('search');
@@ -50,6 +51,7 @@ Route::middleware(['auth', EnsureActive::class, EnsureOnboarded::class])->group(
     Route::post('/preferences', [PreferenceController::class, 'update'])->name('preferences.update');
 
     Route::get('/recommendations', [RecommendationController::class, 'index'])->name('recommendations');
+    Route::get('/fragments/recommendations', [RecommendationController::class, 'fragment'])->name('fragments.recommendations');
     Route::get('/history', [HistoryController::class, 'index'])->name('history');
     Route::post('/recently-viewed/clear', [ActivityController::class, 'clearViewed'])->name('recently-viewed.clear');
     Route::post('/search-history/clear', [ActivityController::class, 'clearSearches'])->name('search-history.clear');

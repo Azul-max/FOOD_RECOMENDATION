@@ -13,12 +13,27 @@
     <link rel="apple-touch-icon" href="{{ asset('images/apple-touch-icon.png') }}">
 
     <script>if (!('CSSViewTransitionRule' in window)) { document.documentElement.classList.add('no-vt'); }</script>
+    <script>
+        (function () {
+            try {
+                var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                if (!reduce && !sessionStorage.getItem('ff-splash')) { document.documentElement.classList.add('show-splash'); }
+            } catch (e) { /* no splash */ }
+        })();
+    </script>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
     <link href="{{ asset('css/app.css') }}?v={{ @filemtime(public_path('css/app.css')) }}" rel="stylesheet">
 </head>
 <body>
+<div id="nav-progress" class="nav-progress" aria-hidden="true"></div>
+<div id="splash" class="splash" aria-hidden="true">
+    <img src="{{ asset('images/logo.svg') }}" alt="" width="84" height="84">
+    <div class="splash__name">FoodieFind</div>
+    <div class="splash__tag">Smart food recommendations</div>
+    <div class="splash__dots"><span></span><span></span><span></span></div>
+</div>
 @php
     $isAdmin = auth()->check() && auth()->user()->role === 'admin';
 

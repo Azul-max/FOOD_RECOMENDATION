@@ -223,3 +223,31 @@ form:not(.wizard-on) .wizard-step + .wizard-step { border-top: 1px solid var(--l
   .filter-card { background: transparent; box-shadow: none; padding: 0; }
   .filter-sheet.offcanvas-bottom { height: min(88vh, 680px); border-radius: 24px 24px 0 0; }
 }
+
+/* ---------- Splash screen ---------- */
+.splash {
+  display: none; position: fixed; inset: 0; z-index: 2000; background: var(--brand); color: #fff;
+  flex-direction: column; align-items: center; justify-content: center; gap: 8px; transition: opacity .25s ease;
+}
+.show-splash .splash { display: flex; animation: splash-failsafe 0s linear 1.8s forwards; }   /* can never get stuck */
+.splash.is-hiding { opacity: 0; pointer-events: none; }
+.splash img { animation: splash-pop .55s cubic-bezier(.2, .9, .3, 1.2) both; }
+.splash__name { font-size: 1.7rem; font-weight: 700; letter-spacing: .01em; }
+.splash__tag { opacity: .8; font-size: .95rem; }
+.splash__dots { display: flex; gap: 6px; margin-top: 14px; }
+.splash__dots span { width: 8px; height: 8px; border-radius: 50%; background: #fff; opacity: .5; animation: splash-dot 1s ease-in-out infinite; }
+.splash__dots span:nth-child(2) { animation-delay: .15s; }
+.splash__dots span:nth-child(3) { animation-delay: .3s; }
+@keyframes splash-pop { from { opacity: 0; transform: scale(.7); } to { opacity: 1; transform: none; } }
+@keyframes splash-dot { 0%, 100% { transform: translateY(0); opacity: .4; } 50% { transform: translateY(-6px); opacity: 1; } }
+@keyframes splash-failsafe { to { opacity: 0; visibility: hidden; pointer-events: none; } }
+
+/* ---------- Slow-navigation bar ---------- */
+.nav-progress { position: fixed; top: 0; left: 0; height: 3px; width: 0; z-index: 2100; background: #f59e0b; opacity: 0; pointer-events: none; }
+.nav-progress.is-active { opacity: 1; animation: nav-progress 8s cubic-bezier(.1, .6, .2, 1) forwards; }
+@keyframes nav-progress { to { width: 85%; } }
+
+/* ---------- Cards that arrive after loading fade up one by one ---------- */
+.rise { animation: rise .3s ease-out both; animation-delay: calc(var(--i, 0) * 45ms); }
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } }
+.mini-card.is-skeleton { pointer-events: none; box-shadow: var(--shadow-1); }

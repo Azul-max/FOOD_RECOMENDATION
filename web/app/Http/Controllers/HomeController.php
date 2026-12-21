@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Services\EngineClient;
 use App\Services\PreferenceReader;
+use Illuminate\Http\Request;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
 
@@ -12,35 +13,16 @@ class HomeController extends Controller
     private const ENGINE_KEYS = ['cuisines', 'budget_max', 'preferred_state', 'requires_halal',
                                  'halal_level', 'vegetarian', 'prefer_michelin'];
 
-    public function index(EngineClient $engine)
+    /** The page itself appears at once. The engine-powered rows load in the background (see fragment()). */
+    public function index(Request $request, EngineClient $engine)
     {
         $user  = auth()->user();
         $prefs = $user ? PreferenceReader::forUser($user->id) : null;
-        $needsProfile = $prefs !== null && empty($prefs['cuisines']) && ! $prefs['preferred_state'];
+        $needsProfile = $this->needsProfile($prefs);
 
-        $topPicks = [];
-        $popular = [];
-        $engineDown = false;
-
-        // The engine is optional here: if it is down the rest of the page still works.
-        try {
-            if ($user && ! $needsProfile) {
-                $topPicks = $engine->recommend($user->id, Arr::only($prefs, self::ENGINE_KEYS), 6)['results'] ?? [];
-            }
-
-            // "Popular right now": no cuisine or place, so the engine ranks by rating. Diet and budget still apply.
-            $generic = ['cuisines' => [], 'preferred_state' => null, 'budget_max' => $prefs['budget_max'] ?? 50.0];
-            if ($prefs) {
-                $generic += Arr::only($prefs, ['halal_level', 'vegetarian', 'requires_halal']);
-            }
-            $already = array_column($topPicks, 'restaurant_id');
-            $popular = collect($engine->recommendForPrefs($generic, 12)['results'] ?? [])
-                ->reject(fn ($r) => in_array($r['restaurant_id'], $already, true))
-                ->take(6)->values()->all();
-        } catch (\Throwable $e) {
-            report($e);
-            $engineDown = true;
-        }
+        // ?plain=1 builds everything on the server (no JavaScript needed)
+        $plain = $request->boolean('plain');
+        $recs  = $plain ? $this->recs($engine, $prefs, $user?->id) : null;
 
         $recent = collect();
         if ($user) {
@@ -61,6 +43,50 @@ class HomeController extends Controller
             ->groupBy('cuisine_type')->orderByDesc('total')->get()
             ->reject(fn ($c) => $c->cuisine_type === 'Other')->take(9)->values();
 
-        return view('home', compact('topPicks', 'popular', 'recent', 'cuisineChips', 'engineDown', 'needsProfile'));
+        return view('home', compact('recent', 'cuisineChips', 'needsProfile', 'plain', 'recs'));
+    }
+
+    /** "Top picks" and "Popular right now", as an HTML piece the page loads in the background. */
+    public function fragment(EngineClient $engine)
+    {
+        $user  = auth()->user();
+        $prefs = $user ? PreferenceReader::forUser($user->id) : null;
+
+        return response()->view('fragments.home-recs', $this->recs($engine, $prefs, $user?->id))
+            ->header('Cache-Control', 'no-store');
+    }
+
+    private function needsProfile(?array $prefs): bool
+    {
+        return $prefs !== null && empty($prefs['cuisines']) && ! $prefs['preferred_state'];
+    }
+
+    /** The engine is optional here: if it is down the rest of the page still works. */
+    private function recs(EngineClient $engine, ?array $prefs, ?int $userId): array
+    {
+        $topPicks = [];
+        $popular = [];
+        $engineDown = false;
+
+        try {
+            if ($userId !== null && ! $this->needsProfile($prefs)) {
+                $topPicks = $engine->recommend($userId, Arr::only($prefs, self::ENGINE_KEYS), 6)['results'] ?? [];
+            }
+
+            // "Popular right now": no cuisine or place, so the engine ranks by rating. Diet and budget still apply.
+            $generic = ['cuisines' => [], 'preferred_state' => null, 'budget_max' => $prefs['budget_max'] ?? 50.0];
+            if ($prefs) {
+                $generic += Arr::only($prefs, ['halal_level', 'vegetarian', 'requires_halal']);
+            }
+            $already = array_column($topPicks, 'restaurant_id');
+            $popular = collect($engine->recommendForPrefs($generic, 12)['results'] ?? [])
+                ->reject(fn ($r) => in_array($r['restaurant_id'], $already, true))
+                ->take(6)->values()->all();
+        } catch (\Throwable $e) {
+            report($e);
+            $engineDown = true;
+        }
+
+        return compact('topPicks', 'popular', 'engineDown');
     }
 }
