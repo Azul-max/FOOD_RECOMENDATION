@@ -208,3 +208,18 @@ form:not(.wizard-on) .wizard-step + .wizard-step { border-top: 1px solid var(--l
 .mini-card__place { color: var(--muted); font-size: .9rem; }
 .mini-card__badges { display: flex; flex-wrap: wrap; gap: 4px; }
 .mini-card__reason { color: var(--muted); font-size: .85rem; margin-top: auto; }
+
+/* ---------- Explore: filter sheet and active-filter chips ---------- */
+.filter-chip {
+  display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px;
+  background: var(--brand-soft); color: var(--brand); font-weight: 600; font-size: .9rem; text-decoration: none;
+  transition: background-color .15s ease, transform .12s ease;
+}
+.filter-chip:hover { background: #d9e4f6; color: var(--brand-dark); }
+.filter-chip:active { transform: scale(.97); }
+.filter-chip .bi { font-size: .7rem; }
+.filter-card { background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow-1); padding: 16px; }
+@media (max-width: 991.98px) {
+  .filter-card { background: transparent; box-shadow: none; padding: 0; }
+  .filter-sheet.offcanvas-bottom { height: min(88vh, 680px); border-radius: 24px 24px 0 0; }
+}

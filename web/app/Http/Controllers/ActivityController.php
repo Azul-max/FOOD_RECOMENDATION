@@ -14,4 +14,11 @@ class ActivityController extends Controller
 
         return back()->with('status', 'Your recently viewed list was cleared.');
     }
+
+    public function clearSearches(): RedirectResponse
+    {
+        DB::table('search_history')->where('user_id', auth()->id())->delete();
+
+        return back()->with('status', 'Your search history was cleared.');
+    }
 }

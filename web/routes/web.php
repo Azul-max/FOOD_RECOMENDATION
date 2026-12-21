@@ -52,6 +52,7 @@ Route::middleware(['auth', EnsureActive::class, EnsureOnboarded::class])->group(
     Route::get('/recommendations', [RecommendationController::class, 'index'])->name('recommendations');
     Route::get('/history', [HistoryController::class, 'index'])->name('history');
     Route::post('/recently-viewed/clear', [ActivityController::class, 'clearViewed'])->name('recently-viewed.clear');
+    Route::post('/search-history/clear', [ActivityController::class, 'clearSearches'])->name('search-history.clear');
 
     Route::get('/favourites', [FavouriteController::class, 'index'])->name('favourites');
     Route::post('/restaurants/{id}/favourite', [FavouriteController::class, 'toggle'])
