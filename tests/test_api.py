@@ -59,5 +59,13 @@ check("halal_level 'muslim_friendly' is accepted",
 check("a bad halal_level -> 400", client.post("/recommend", json={"prefs": {"halal_level": "maybe"}}, headers=H).status_code == 400)
 check("vegetarian must be true or false -> 400", client.post("/recommend", json={"prefs": {"vegetarian": "yes"}}, headers=H).status_code == 400)
 
+_rid = int(load_all()["restaurants"]["id"].iloc[0])
+_s = client.post("/similar", json={"restaurant_id": _rid, "n": 3}, headers=H)
+check("/similar: 200 and 3 results, not the restaurant itself",
+      _s.status_code == 200 and _s.get_json()["count"] == 3 and all(r["restaurant_id"] != _rid for r in _s.get_json()["results"]))
+check("/similar: unknown restaurant -> 404", client.post("/similar", json={"restaurant_id": 99999999}, headers=H).status_code == 404)
+check("/similar: bad id -> 400", client.post("/similar", json={"restaurant_id": "abc"}, headers=H).status_code == 400)
+check("/similar: without the key -> 401", client.post("/similar", json={"restaurant_id": _rid}).status_code == 401)
+
 print(f"\n{sum(results)} of {len(results)} checks passed")
 sys.exit(0 if all(results) else 1)

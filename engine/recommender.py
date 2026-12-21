@@ -151,6 +151,38 @@ class HybridRecommender:
             cand = cand[cand["saji_halal_label"] == "vegetarian"]
         return cand, None
 
+    # ---------- "more like this" ----------
+    def similar(self, restaurant_id, n=4, prefs=None):
+        """The restaurants most like the given one (same kind of food, price and area).
+        The halal and vegetarian rules in prefs still apply. Returns None for an unknown restaurant."""
+        if restaurant_id not in self.row_of:
+            return None
+        i = self.row_of[restaurant_id]
+        ref = self.rest.iloc[i]
+        cand = self.rest[(self.rest["is_active"] == 1) & (self.rest["id"] != restaurant_id)]
+        cand, _ = self._diet_filter(cand, dict(prefs or {}))
+        columns = ["restaurant_id", "name", "city", "state", "cuisine", "price_range", "avg_price",
+                   "halal_status", "similarity", "reason"]
+        if cand.empty:
+            return pd.DataFrame(columns=columns)
+
+        rows = [self.row_of[r] for r in cand["id"]]
+        sim = cosine_similarity(self.X[i:i + 1], self.X[rows]).ravel()
+        out = cand.assign(similarity=sim).sort_values(["similarity", "id"], ascending=[False, True]).head(n)
+
+        def why(r):
+            parts = []
+            if r.cuisine == ref["cuisine"]:
+                parts.append(f"same cuisine ({r.cuisine})")
+            if r.price_range == ref["price_range"]:
+                parts.append(f"similar price (about RM{r.avg_price:.0f})")
+            if r.state == ref["state"]:
+                parts.append(f"also in {r.state}")
+            return "Like " + ref["name"] + ": " + ("; ".join(parts) if parts else "similar overall")
+
+        out = out.assign(reason=[why(r) for r in out.itertuples()])
+        return out.rename(columns={"id": "restaurant_id"})[columns].reset_index(drop=True)
+
     # ---------- the main function ----------
     def recommend(self, user_id=None, prefs=None, n=TOP_N, max_price=None):
         """Top-n restaurants for a stored user (user_id) and/or ad-hoc preferences (new user)."""

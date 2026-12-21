@@ -76,6 +76,17 @@ count_mi = lambda df: int(michelin_of.loc[df["restaurant_id"]].notna().sum())
 check("preferring MICHELIN never reduces the MICHELIN places in the top 10",
       count_mi(rec.recommend(prefs={**BASE0, "prefer_michelin": True}, n=10)) >= count_mi(rec.recommend(prefs=BASE0, n=10)))
 
+# 4d. "more like this"
+first_id = int(data["restaurants"]["id"].iloc[0])
+sim = rec.similar(first_id, n=4)
+check("similar: 4 results, never the restaurant itself", len(sim) == 4 and first_id not in set(sim["restaurant_id"]))
+check("similar: sorted by similarity, every result explained",
+      list(sim["similarity"]) == sorted(sim["similarity"], reverse=True) and sim["reason"].str.startswith("Like ").all())
+sim_veg = rec.similar(first_id, n=4, prefs={"vegetarian": True})
+check("similar: the vegetarian rule still applies",
+      len(sim_veg) > 0 and all(labels[i] == "vegetarian" for i in sim_veg["restaurant_id"]))
+check("similar: an unknown restaurant gives None", rec.similar(99999999) is None)
+
 # 5. feedback re-ranking (rule-based): dislike x0.5, like x1.2
 top = user_out.iloc[0]
 def with_feedback(kind):

@@ -172,4 +172,14 @@
         @endif
     </div>
 </div>
+@if (count($similar))
+    <section class="mt-4" aria-labelledby="similar-title">
+        <h2 id="similar-title" class="h5 mb-3">More like this</h2>
+        <div class="h-scroll">
+            @foreach ($similar as $s)
+                @include('partials.restaurant-mini', ['r' => $s])
+            @endforeach
+        </div>
+    </section>
+@endif
 @endsection

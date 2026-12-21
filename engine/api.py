@@ -190,6 +190,39 @@ def recommend():
                     "model_age_seconds": round(time.time() - built_at, 1)})
 
 
+@app.post("/similar")
+def similar():
+    body = request.get_json(silent=True)
+    if not isinstance(body, dict):
+        return error(400, "Send a JSON object.")
+
+    rid, n, prefs_in = body.get("restaurant_id"), body.get("n", 4), body.get("prefs")
+    if isinstance(rid, bool) or not isinstance(rid, int) or rid < 1:
+        return error(400, "restaurant_id must be a positive whole number.")
+    if isinstance(n, bool) or not isinstance(n, int) or not (1 <= n <= 12):
+        return error(400, "n must be a whole number from 1 to 12.")
+
+    rec, data, built_at = get_model()
+    prefs = None
+    if prefs_in is not None:
+        prefs, problem = validate_prefs(prefs_in, rec)
+        if problem:
+            return error(400, problem)
+
+    df = rec.similar(rid, n=n, prefs=prefs)
+    if df is None:                                       # a restaurant added after the last rebuild?
+        rec, data, built_at = get_model(force=True)
+        df = rec.similar(rid, n=n, prefs=prefs)
+        if df is None:
+            return error(404, f"No restaurant with id {rid}.")
+
+    results = [{"restaurant_id": clean(r.restaurant_id), "name": r.name, "city": r.city, "state": r.state,
+                "cuisine": r.cuisine, "price_range": r.price_range, "avg_price": clean(r.avg_price),
+                "halal_status": r.halal_status, "similarity": clean(r.similarity), "reason": r.reason}
+               for r in df.itertuples(index=False)]
+    return jsonify({"restaurant_id": rid, "count": len(results), "results": results})
+
+
 if __name__ == "__main__":
     if API_KEY == "dev-key-change-me":
         print("WARNING: using the default development key. Set ENGINE_API_KEY before deploying.")
