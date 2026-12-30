@@ -24,6 +24,16 @@
         <div class="card shadow-sm mb-4">
             <div class="card-body p-4">
                 <h1 class="h3">{{ $restaurant->name }}</h1>
+                <button type="button" class="btn btn-outline-secondary btn-sm mb-2" data-offline-save
+                        data-offline-id="{{ $restaurant->id }}" data-offline-name="{{ $restaurant->name }}"
+                        data-offline-cuisine="{{ $restaurant->cuisine_type }}" data-offline-city="{{ $restaurant->city }}"
+                        data-offline-state="{{ $restaurant->state }}" data-offline-price-range="{{ $restaurant->price_range }}"
+                        data-offline-avg-price="{{ $restaurant->avg_price }}" data-offline-halal="{{ $restaurant->halal_status }}"
+                        data-offline-url="{{ route('restaurants.show', $restaurant->id) }}"
+                        data-offline-menu="{{ $menu->map(fn ($item) => ['name' => $item->food_name, 'price' => number_format($item->food_price, 2, '.', '')])->toJson() }}"
+                        aria-pressed="false">
+                    <i class="bi bi-download me-1" aria-hidden="true"></i>Save details offline
+                </button>
                 @auth
                     <form method="POST" action="{{ route('favourite.toggle', $restaurant->id) }}" class="mb-2">
                         @csrf

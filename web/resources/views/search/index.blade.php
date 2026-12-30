@@ -6,7 +6,20 @@
 @php
     $activeCount = count($chips) - ($term !== '' ? 1 : 0);
 @endphp
+<p class="page-kicker">Made for your next meal</p>
 <h1 class="h3 mb-3">Explore restaurants</h1>
+
+@if ($savedPreferenceFilters)
+    <div class="preference-shortcut d-flex flex-wrap align-items-center justify-content-between gap-3 mb-3">
+        <div>
+            <h2 class="h6 mb-1">Start with what you already like</h2>
+            <p class="small text-muted mb-0">Apply your saved cuisine, budget, location, and dietary choices together.</p>
+        </div>
+        <a class="btn btn-outline-primary btn-sm" href="{{ route('search', $savedPreferenceFilters) }}">
+            <i class="bi bi-stars me-1" aria-hidden="true"></i>Use my food preferences
+        </a>
+    </div>
+@endif
 
 <form method="GET" action="{{ route('search') }}" id="search-form">
     <div class="d-flex gap-2 mb-3">
@@ -19,7 +32,11 @@
         <button class="btn btn-outline-secondary d-lg-none" type="button" data-bs-toggle="offcanvas"
                 data-bs-target="#filterSheet" aria-controls="filterSheet">
             <i class="bi bi-sliders" aria-hidden="true"></i>
-            <span class="ms-1">Filters@if ($activeCount > 0) ({{ $activeCount }})@endif</span>
+            <span class="ms-1">Filters
+                @if ($activeCount > 0)
+                    ({{ $activeCount }})
+                @endif
+            </span>
         </button>
     </div>
 
@@ -171,6 +188,9 @@
             @if ($ignoredSomething)
                 <div class="alert alert-warning py-2" role="alert">Some filter values were not valid and were ignored.</div>
             @endif
+            @if ($errors->has('restaurants'))
+                <div class="alert alert-danger py-2" role="alert">{{ $errors->first('restaurants') }}</div>
+            @endif
 
             @if ($results->count() === 0)
                 <div class="empty-state">
@@ -183,11 +203,23 @@
                     <a class="btn btn-brand" href="{{ route('search') }}">Clear all filters</a>
                 </div>
             @else
+                <div class="compare-toolbar d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+                    <p class="small text-muted mb-0">Select two or three restaurants to compare them side by side.</p>
+                    <button class="btn btn-brand btn-sm" type="submit" formaction="{{ route('restaurants.compare') }}" formmethod="GET">
+                        <i class="bi bi-layout-three-columns me-1" aria-hidden="true"></i>Compare selected
+                    </button>
+                </div>
                 <div class="row row-cols-1 row-cols-md-2 g-3">
                     @foreach ($results as $r)
                         <div class="col">
                             <div class="card h-100 shadow-sm">
                                 <div class="card-body">
+                                    <div class="form-check compare-checkbox mb-2">
+                                        <input class="form-check-input" type="checkbox" name="restaurants[]" id="compare-{{ $r->id }}"
+                                               value="{{ $r->id }}" @checked(in_array((int) $r->id, $selectedRestaurants, true))
+                                               aria-label="Compare {{ $r->name }}">
+                                        <label class="form-check-label small" for="compare-{{ $r->id }}">Add to comparison</label>
+                                    </div>
                                     <h2 class="h5 mb-1">
                                         <a class="text-decoration-none" href="{{ route('restaurants.show', $r->id) }}">{{ $r->name }}</a>
                                     </h2>

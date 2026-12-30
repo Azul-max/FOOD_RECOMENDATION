@@ -21,4 +21,15 @@ class ActivityController extends Controller
 
         return back()->with('status', 'Your search history was cleared.');
     }
+
+    /** Also forgets the Helpful / Not for me votes, because they hang off the recommendations. */
+    public function clearRecommendations(): RedirectResponse
+    {
+        DB::transaction(function () {
+            DB::table('recommendation_feedback')->where('user_id', auth()->id())->delete();
+            DB::table('recommendations')->where('user_id', auth()->id())->delete();
+        });
+
+        return back()->with('status', 'Your recommendation history was cleared.');
+    }
 }

@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <meta name="theme-color" content="#1f3a68">
+    <meta name="theme-color" content="#f7f6f1" id="theme-color-meta">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-title" content="FoodieFind">
     <title>@yield('title', 'Home') | FoodieFind</title>
@@ -11,6 +11,22 @@
     <link rel="manifest" href="{{ asset('manifest.webmanifest') }}">
     <link rel="icon" type="image/svg+xml" href="{{ asset('images/logo.svg') }}">
     <link rel="apple-touch-icon" href="{{ asset('images/apple-touch-icon.png') }}">
+
+    <script>
+        (function () {
+            var preference = 'system';
+            try {
+                var saved = localStorage.getItem('foodiefind-theme');
+                if (saved === 'light' || saved === 'dark' || saved === 'system') { preference = saved; }
+            } catch (e) { /* storage may be unavailable */ }
+            var dark = preference === 'dark' || (preference === 'system' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+            document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+            document.documentElement.dataset.themePreference = preference;
+            document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
+            var meta = document.querySelector('meta[name="theme-color"]');
+            if (meta) { meta.content = dark ? '#171c1a' : '#f7f6f1'; }
+        })();
+    </script>
 
     <script>if (!('CSSViewTransitionRule' in window)) { document.documentElement.classList.add('no-vt'); }</script>
     <script>
@@ -22,8 +38,8 @@
         })();
     </script>
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="{{ asset('vendor/bootstrap/bootstrap.min.css') }}" rel="stylesheet">
+    <link href="{{ asset('vendor/bootstrap-icons/bootstrap-icons.min.css') }}" rel="stylesheet">
     <link href="{{ asset('css/app.css') }}?v={{ @filemtime(public_path('css/app.css')) }}" rel="stylesheet">
 </head>
 <body>
@@ -69,6 +85,10 @@
         <span>FoodieFind</span>
     </a>
     <div class="d-flex align-items-center">
+        <button type="button" class="icon-btn theme-toggle" data-theme-toggle aria-label="Theme: system. Switch to light mode" title="Theme: system" aria-pressed="false">
+            <i class="bi bi-sun theme-toggle__sun" aria-hidden="true"></i>
+            <i class="bi bi-moon-stars theme-toggle__moon" aria-hidden="true"></i>
+        </button>
         @if ($isAdmin)
             <a class="icon-btn" href="{{ route('admin.dashboard') }}" aria-label="Admin area"><i class="bi bi-shield-lock" aria-hidden="true"></i></a>
         @endif
@@ -98,6 +118,12 @@
             </ul>
 
             <ul class="navbar-nav ms-auto align-items-center">
+                <li class="nav-item me-2">
+                    <button type="button" class="icon-btn theme-toggle" data-theme-toggle aria-label="Theme: system. Switch to light mode" title="Theme: system" aria-pressed="false">
+                        <i class="bi bi-sun theme-toggle__sun" aria-hidden="true"></i>
+                        <i class="bi bi-moon-stars theme-toggle__moon" aria-hidden="true"></i>
+                    </button>
+                </li>
                 @auth
                     <li class="nav-item dropdown">
                         <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
@@ -128,6 +154,35 @@
 </header>
 
 <main id="main" class="app-main container py-3 py-md-4">
+    <section class="pwa-tools mb-3" aria-label="App status and offline tools">
+        <div class="pwa-tools__status">
+            <span id="connection-status" class="connection-status" role="status" aria-live="polite">
+                <i class="bi bi-wifi" aria-hidden="true"></i><span>Checking connection</span>
+            </span>
+            <a class="btn btn-sm btn-outline-primary" href="{{ asset('offline.html') }}">
+                <i class="bi bi-download me-1" aria-hidden="true"></i>Offline saves
+                <span id="offline-save-count" class="badge text-bg-secondary ms-1">0</span>
+            </a>
+        </div>
+        <button type="button" class="btn btn-sm btn-outline-primary" data-pwa-install hidden>
+            <i class="bi bi-phone me-1" aria-hidden="true"></i>Install app
+        </button>
+    </section>
+    <section id="pwa-install-banner" class="pwa-banner mb-3" aria-label="Install FoodieFind" hidden>
+        <div>
+            <strong>Keep FoodieFind close.</strong>
+            <span class="small">Install it for a quicker, app-like way to plan your next meal.</span>
+        </div>
+        <button type="button" class="btn btn-brand btn-sm" data-pwa-install>Install</button>
+        <button type="button" class="btn btn-link btn-sm pwa-banner__dismiss" data-pwa-dismiss aria-label="Dismiss install suggestion">
+            <i class="bi bi-x-lg" aria-hidden="true"></i>
+        </button>
+    </section>
+    <p id="pwa-install-help" class="pwa-help small text-muted mb-3" hidden></p>
+    <section id="pwa-update-banner" class="pwa-banner pwa-banner--update mb-3" aria-live="polite" hidden>
+        <span>A FoodieFind update is ready.</span>
+        <button type="button" class="btn btn-outline-primary btn-sm" data-pwa-update>Refresh app</button>
+    </section>
     @yield('content')
 </main>
 
@@ -146,8 +201,10 @@
 
 <div id="toast-stack" class="toast-stack" aria-live="polite" data-flash="{{ json_encode($flash) }}"></div>
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="{{ asset('vendor/bootstrap/bootstrap.bundle.min.js') }}"></script>
+<script src="{{ asset('js/theme.js') }}?v={{ @filemtime(public_path('js/theme.js')) }}"></script>
 <script src="{{ asset('js/app.js') }}?v={{ @filemtime(public_path('js/app.js')) }}"></script>
+<script src="{{ asset('js/pwa.js') }}?v={{ @filemtime(public_path('js/pwa.js')) }}"></script>
 @stack('scripts')
 </body>
 </html>

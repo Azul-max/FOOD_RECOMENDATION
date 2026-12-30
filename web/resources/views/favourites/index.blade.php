@@ -3,6 +3,7 @@
 @section('title', 'My favourites')
 
 @section('content')
+<p class="page-kicker">Your saved places</p>
 <h1 class="h3 mb-1">My favourites</h1>
 <p class="text-muted">Restaurants you saved.</p>
 
@@ -39,6 +40,14 @@
 
                         <div class="d-flex gap-2 mt-auto">
                             <a class="btn btn-outline-primary btn-sm" href="{{ route('restaurants.show', $r->id) }}">View details</a>
+                            <button type="button" class="btn btn-outline-secondary btn-sm" data-offline-save
+                                    data-offline-id="{{ $r->id }}" data-offline-name="{{ $r->name }}"
+                                    data-offline-cuisine="{{ $r->cuisine_type }}" data-offline-city="{{ $r->city }}"
+                                    data-offline-state="{{ $r->state }}" data-offline-price-range="{{ $r->price_range }}"
+                                    data-offline-avg-price="{{ $r->avg_price }}" data-offline-halal="{{ $r->halal_status }}"
+                                    data-offline-url="{{ route('restaurants.show', $r->id) }}" aria-pressed="false">
+                                <i class="bi bi-download me-1" aria-hidden="true"></i>Save offline
+                            </button>
                             <form method="POST" action="{{ route('favourite.toggle', $r->id) }}">
                                 @csrf
                                 <button type="submit" class="btn btn-outline-danger btn-sm">Remove</button>

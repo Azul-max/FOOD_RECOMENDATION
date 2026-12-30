@@ -50,6 +50,15 @@
                         <div class="d-flex flex-wrap gap-2 mt-auto">
                             <a class="btn btn-outline-primary btn-sm"
                                href="{{ route('restaurants.show', ['id' => $r['restaurant_id'], 'rec' => $r['recommendation_id']]) }}">View details</a>
+                            <button type="button" class="btn btn-outline-secondary btn-sm" data-offline-save
+                                    data-offline-id="{{ $r['restaurant_id'] }}" data-offline-name="{{ $r['name'] }}"
+                                    data-offline-cuisine="{{ $r['cuisine'] }}" data-offline-city="{{ $r['city'] }}"
+                                    data-offline-state="{{ $r['state'] }}" data-offline-price-range="{{ $r['price_range'] }}"
+                                    data-offline-avg-price="{{ $r['avg_price'] }}" data-offline-halal="{{ $r['halal_status'] }}"
+                                    data-offline-reason="{{ $r['reason'] }}"
+                                    data-offline-url="{{ route('restaurants.show', $r['restaurant_id']) }}" aria-pressed="false">
+                                <i class="bi bi-download me-1" aria-hidden="true"></i>Save offline
+                            </button>
 
                             <form method="POST" action="{{ route('feedback.store', $r['recommendation_id']) }}">
                                 @csrf

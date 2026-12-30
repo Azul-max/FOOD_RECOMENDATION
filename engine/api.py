@@ -7,7 +7,7 @@ api.py - the recommendation service (Flask). Laravel calls this; browsers never 
   POST /refresh     rebuild the model now (otherwise it rebuilds itself every 30 seconds)
 
 Every endpoint except /health needs the header   X-API-Key: <ENGINE_API_KEY>
-The service listens on 127.0.0.1 only, so it cannot be reached from other computers.
+When deployed, Vercel invokes the exported WSGI application as a Python Function.
 
 Run from the project root:   python engine/api.py
 """
@@ -24,7 +24,7 @@ from werkzeug.exceptions import HTTPException
 from data_access import load_all
 from recommender import PRICE_BANDS, TOP_N, HybridRecommender
 
-API_KEY = os.environ.get("ENGINE_API_KEY", "dev-key-change-me")
+API_KEY = os.environ.get("ENGINE_API_KEY") or ("dev-key-change-me" if os.environ.get("APP_ENV") != "production" else "")
 MODEL_TTL_SECONDS = 30
 HOST, PORT = "127.0.0.1", 5001
 
@@ -54,11 +54,12 @@ def error(status, message):
 def check_key():
     if request.endpoint == "health":
         return None
+    if not API_KEY:
+        return error(503, "Recommendation service is not configured.")
     sent = request.headers.get("X-API-Key", "")
     if not hmac.compare_digest(sent.encode(), API_KEY.encode()):
         return error(401, "Missing or wrong X-API-Key.")
     return None
-
 
 @app.errorhandler(Exception)
 def handle_exception(exc):

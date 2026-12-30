@@ -13,6 +13,7 @@
 @endphp
 
 <section class="home-hero bg-brand text-white mb-4">
+    <p class="page-kicker">Good food, found well</p>
     @auth
         <p class="mb-1 opacity-75">Hello, {{ $first }}</p>
         <h1 class="h3 fw-bold mb-3">What would you like to eat today?</h1>
