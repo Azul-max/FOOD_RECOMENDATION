@@ -1,0 +1,15 @@
+.git
+.env
+.env.*
+!.env.example
+database/database.sqlite
+/node_modules
+/tests
+/vendor
+/.vercel
+
+# Composer's Laravel scripts need this entrypoint during the image build.
+!artisan
+
+# Separate Flutter application - not required by Laravel deployment
+/food_recommender_app/
