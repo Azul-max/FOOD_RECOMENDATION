@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#285b4e">
+  <meta name="robots" content="noindex">
+  <title>Offline saves | FoodieFind</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/images/logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+  <script>
+    (function () {
+      var preference = 'system';
+      try { var saved = localStorage.getItem('foodiefind-theme'); if (saved === 'light' || saved === 'dark' || saved === 'system') preference = saved; } catch (e) {}
+      var dark = preference === 'dark' || (preference === 'system' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      document.documentElement.dataset.themePreference = preference;
+      document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
+      var meta = document.querySelector('meta[name="theme-color"]'); if (meta) meta.content = dark ? '#171c1a' : '#f7f6f1';
+    })();
+  </script>
+  <link rel="stylesheet" href="/vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <header class="offline-header">
+    <a href="/" aria-label="FoodieFind home">
+      <img src="/images/logo.svg" alt="" width="32" height="32">
+      <span>FoodieFind</span>
+    </a>
+    <span id="connection-status" class="connection-status" role="status" aria-live="polite">
+      <i class="bi bi-wifi-off" aria-hidden="true"></i><span>Offline</span>
+    </span>
+    <button type="button" class="icon-btn theme-toggle" data-theme-toggle aria-label="Theme: system. Switch to light mode" title="Theme: system" aria-pressed="false">
+      <i class="bi bi-sun theme-toggle__sun" aria-hidden="true"></i>
+      <i class="bi bi-moon-stars theme-toggle__moon" aria-hidden="true"></i>
+    </button>
+  </header>
+  <main class="offline-main">
+    <p class="page-kicker">Ready when you are</p>
+    <h1 class="h3">Your offline saves</h1>
+    <p class="text-muted">These restaurant details were saved on this device. Prices and availability may have changed since you saved them.</p>
+    <div id="offline-saved-list" data-offline-list aria-live="polite">
+      <div class="empty-state">
+        <div class="empty-state__icon"><i class="bi bi-download" aria-hidden="true"></i></div>
+        <h2 class="h5">Loading saved places</h2>
+      </div>
+    </div>
+    <a class="btn btn-outline-primary mt-3" href="/">
+      <i class="bi bi-arrow-left me-1" aria-hidden="true"></i>Back to FoodieFind
+    </a>
+  </main>
+  <script src="/js/theme.js"></script>
+  <script src="/js/pwa.js"></script>
+</body>
+</html>

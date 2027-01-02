@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Services\EngineClient;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\DB;
 
@@ -26,7 +27,7 @@ class FavouriteController extends Controller
     }
 
     /** Save the restaurant if it is not saved yet, remove it if it is. */
-    public function toggle(int $id): RedirectResponse
+    public function toggle(int $id, EngineClient $engine): RedirectResponse
     {
         abort_if(! DB::table('restaurants')->where('id', $id)->where('is_active', 1)->exists(), 404);
 
@@ -35,12 +36,14 @@ class FavouriteController extends Controller
 
         if (! $removed) {
             DB::table('favourites')->insertOrIgnore([   // the unique key stops duplicates
-                'user_id'       => $userId,
+                'user_id' => $userId,
                 'restaurant_id' => $id,
-                'created_at'    => now(),
-                'updated_at'    => now(),
+                'created_at' => now(),
+                'updated_at' => now(),
             ]);
         }
+
+        $engine->refresh();
 
         return back()->with('status', $removed ? 'Removed from your favourites.' : 'Saved to your favourites.');
     }

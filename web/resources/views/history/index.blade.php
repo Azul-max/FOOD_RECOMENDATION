@@ -3,6 +3,7 @@
 @section('title', 'Recommendation history')
 
 @section('content')
+<p class="page-kicker">Pick up where you left off</p>
 <h1 class="h3 mb-1">Recommendation history</h1>
 <p class="text-muted">Each box is a list we showed you, newest first. A new list is saved when it changes.</p>
 

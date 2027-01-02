@@ -129,6 +129,83 @@
     }
   }
 
+  /* ---------- Restaurant rails: arrows, wheel mapping, and desktop drag ---------- */
+  function initCarousels(box) {
+    var rails = box.querySelectorAll('[data-carousel]');
+    rails.forEach(function (rail) {
+      if (rail.dataset.carouselReady === 'true') { return; }
+      var track = rail.querySelector('[data-carousel-track]');
+      var previous = rail.querySelector('[data-carousel-previous]');
+      var next = rail.querySelector('[data-carousel-next]');
+      if (!track || !previous || !next) { return; }
+      rail.dataset.carouselReady = 'true';
+
+      function updateArrows() {
+        var canScroll = track.scrollWidth > track.clientWidth + 2;
+        previous.hidden = !canScroll;
+        next.hidden = !canScroll;
+        previous.disabled = track.scrollLeft <= 2;
+        next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
+      }
+
+      previous.addEventListener('click', function () {
+        track.scrollBy({ left: -Math.round(track.clientWidth * 0.82), behavior: 'smooth' });
+      });
+      next.addEventListener('click', function () {
+        track.scrollBy({ left: Math.round(track.clientWidth * 0.82), behavior: 'smooth' });
+      });
+      track.addEventListener('scroll', updateArrows, { passive: true });
+      track.addEventListener('wheel', function (event) {
+        if (Math.abs(event.deltaY) > Math.abs(event.deltaX) && track.scrollWidth > track.clientWidth) {
+          track.scrollLeft += event.deltaY;
+          event.preventDefault();
+        }
+      }, { passive: false });
+
+      var drag = null;
+      track.addEventListener('pointerdown', function (event) {
+        if (event.pointerType !== 'mouse' || event.button !== 0) { return; }
+        drag = { x: event.clientX, left: track.scrollLeft, moved: false };
+        track.classList.add('is-drag-ready');
+        track.setPointerCapture(event.pointerId);
+      });
+      track.addEventListener('pointermove', function (event) {
+        if (!drag) { return; }
+        var distance = event.clientX - drag.x;
+        if (Math.abs(distance) > 5) {
+          drag.moved = true;
+          track.classList.add('is-dragging');
+          track.scrollLeft = drag.left - distance;
+          event.preventDefault();
+        }
+      });
+      function finishDrag(event) {
+        if (drag && track.hasPointerCapture(event.pointerId)) { track.releasePointerCapture(event.pointerId); }
+        if (drag && drag.moved) {
+          track.dataset.dragged = 'true';
+          window.setTimeout(function () { delete track.dataset.dragged; }, 0);
+        }
+        drag = null;
+        track.classList.remove('is-drag-ready', 'is-dragging');
+      }
+      track.addEventListener('pointerup', finishDrag);
+      track.addEventListener('pointercancel', finishDrag);
+      track.addEventListener('click', function (event) {
+        if (track.dataset.dragged === 'true') {
+          event.preventDefault();
+          event.stopPropagation();
+        }
+      }, true);
+
+      if ('ResizeObserver' in window) {
+        new ResizeObserver(updateArrows).observe(track);
+      } else {
+        window.addEventListener('resize', updateArrows);
+      }
+      updateArrows();
+    });
+  }
+
   function showRetry(box) {
     box.removeAttribute('aria-busy');
     box.innerHTML = '';
@@ -162,6 +239,7 @@
         box.innerHTML = html;
         box.removeAttribute('aria-busy');
         rise(box);
+        initCarousels(box);
       })
       .catch(function () { showRetry(box); });
   }
@@ -170,4 +248,5 @@
     box._skeleton = box.innerHTML;
     load(box, false);
   });
+  initCarousels(document);
 })();

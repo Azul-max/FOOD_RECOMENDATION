@@ -5,6 +5,7 @@
 @section('content')
 <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-3">
     <div>
+        <p class="page-kicker">Your personal shortlist</p>
         <h1 class="h3 mb-1">Recommended for you</h1>
         <p class="text-muted mb-0">
             @if (count($prefs['cuisines']))

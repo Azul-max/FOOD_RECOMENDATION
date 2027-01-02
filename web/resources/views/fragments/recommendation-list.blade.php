@@ -17,6 +17,7 @@
         @foreach ($results as $r)
             <div class="col-md-6" data-rise>
                 <div class="card h-100 shadow-sm">
+                    @include('partials.restaurant-image', ['r' => $r])
                     <div class="card-body d-flex flex-column">
                         <div class="d-flex justify-content-between align-items-start gap-2">
                             <h2 class="h5 mb-1">
@@ -35,8 +36,8 @@
 
                         <div class="mb-2">
                             <span class="badge text-bg-secondary">{{ $r['cuisine'] }}</span>
-                            <span class="badge text-bg-light border">{{ ucfirst($r['price_range']) }} &middot; about RM{{ number_format($r['avg_price'], 0) }}</span>
-                            @if ($r['halal_status'] === 'halal_certified')
+                           <span class="badge text-bg-light border">@if ($r['avg_price']) {{ ucfirst($r['price_range']) }} &middot; about RM{{ number_format($r['avg_price'], 0) }} @else Price not available @endif</span>
+@if ($r['halal_status'] === 'halal_certified')
                                 <span class="badge badge-halal">Halal-certified</span>
                             @elseif ($r['halal_status'] === 'not_halal')
                                 <span class="badge text-bg-light border">Not halal</span>
@@ -50,6 +51,15 @@
                         <div class="d-flex flex-wrap gap-2 mt-auto">
                             <a class="btn btn-outline-primary btn-sm"
                                href="{{ route('restaurants.show', ['id' => $r['restaurant_id'], 'rec' => $r['recommendation_id']]) }}">View details</a>
+                            <button type="button" class="btn btn-outline-secondary btn-sm" data-offline-save
+                                    data-offline-id="{{ $r['restaurant_id'] }}" data-offline-name="{{ $r['name'] }}"
+                                    data-offline-cuisine="{{ $r['cuisine'] }}" data-offline-city="{{ $r['city'] }}"
+                                    data-offline-state="{{ $r['state'] }}" data-offline-price-range="{{ $r['price_range'] }}"
+                                    data-offline-avg-price="{{ $r['avg_price'] }}" data-offline-halal="{{ $r['halal_status'] }}"
+                                    data-offline-reason="{{ $r['reason'] }}"
+                                    data-offline-url="{{ route('restaurants.show', $r['restaurant_id']) }}" aria-pressed="false">
+                                <i class="bi bi-download me-1" aria-hidden="true"></i>Save offline
+                            </button>
 
                             <form method="POST" action="{{ route('feedback.store', $r['recommendation_id']) }}">
                                 @csrf

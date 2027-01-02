@@ -13,6 +13,7 @@
 @endphp
 
 <section class="home-hero bg-brand text-white mb-4">
+    <p class="page-kicker">Good food, found well</p>
     @auth
         <p class="mb-1 opacity-75">Hello, {{ $first }}</p>
         <h1 class="h3 fw-bold mb-3">What would you like to eat today?</h1>
@@ -84,10 +85,18 @@
                     <button type="submit" class="btn btn-link btn-sm text-muted p-0">Clear</button>
                 </form>
             </div>
-            <div class="h-scroll">
+            <div class="restaurant-rail" data-carousel>
+                <button class="restaurant-rail__arrow restaurant-rail__arrow--previous" type="button" data-carousel-previous aria-label="Scroll recently viewed left" hidden>
+                    <i class="bi bi-chevron-left" aria-hidden="true"></i>
+                </button>
+                <div class="h-scroll" data-carousel-track tabindex="0" aria-label="Recently viewed restaurants">
                 @foreach ($recent as $r)
-                    @include('partials.restaurant-mini', ['r' => $r])
+                    @include('partials.restaurant-mini', ['r' => $r, 'showReason' => false, 'compact' => true])
                 @endforeach
+                </div>
+                <button class="restaurant-rail__arrow restaurant-rail__arrow--next" type="button" data-carousel-next aria-label="Scroll recently viewed right" hidden>
+                    <i class="bi bi-chevron-right" aria-hidden="true"></i>
+                </button>
             </div>
         </section>
     @endif

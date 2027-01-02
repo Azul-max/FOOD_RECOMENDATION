@@ -4,13 +4,14 @@ namespace App\Http\Controllers;
 
 use App\Services\EngineClient;
 use App\Services\PreferenceReader;
+use App\Services\RestaurantImageEnricher;
 use Illuminate\Http\Request;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
 
 class RestaurantController extends Controller
 {
-    public function show(Request $request, EngineClient $engine, int $id)
+    public function show(Request $request, EngineClient $engine, RestaurantImageEnricher $imageEnricher, int $id)
     {
         $restaurant = DB::table('restaurants')
             ->join('locations', 'locations.id', '=', 'restaurants.location_id')
@@ -50,7 +51,7 @@ class RestaurantController extends Controller
         $isFavourite = auth()->check()
             && DB::table('favourites')->where('user_id', auth()->id())->where('restaurant_id', $id)->exists();
 
-        $similar = $this->similar($engine, $id);
+        $similar = $imageEnricher->attach($this->similar($engine, $id));
 
         return view('restaurants.show', compact('restaurant', 'menu', 'myRating', 'reviews', 'isFavourite', 'similar'));
     }
@@ -66,6 +67,7 @@ class RestaurantController extends Controller
             return $engine->similar($id, $prefs, 4)['results'] ?? [];
         } catch (\Throwable $e) {
             report($e);
+
             return [];
         }
     }

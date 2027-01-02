@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Jobs\RetrieveRestaurantImage;
 use App\Services\EngineClient;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -20,8 +21,8 @@ class RestaurantController extends Controller
         $query = DB::table('restaurants')
             ->join('locations', 'locations.id', '=', 'restaurants.location_id')
             ->select('restaurants.id', 'restaurants.name', 'restaurants.cuisine_type', 'restaurants.avg_price',
-                     'restaurants.halal_status', 'restaurants.is_active', 'restaurants.total_ratings',
-                     'locations.city', 'locations.state');
+                'restaurants.halal_status', 'restaurants.is_active', 'restaurants.total_ratings',
+                'locations.city', 'locations.state');
 
         if ($q !== '') {
             $like = '%'.addcslashes($q, '%_\\').'%';
@@ -47,9 +48,10 @@ class RestaurantController extends Controller
     {
         $data = $this->validated($request, null);
 
-        DB::table('restaurants')->insert($this->row($data) + [
+        $restaurantId = DB::table('restaurants')->insertGetId($this->row($data) + [
             'average_rating' => 0, 'total_ratings' => 0, 'is_active' => 1, 'created_at' => now(),
         ]);
+        RetrieveRestaurantImage::dispatch((int) $restaurantId)->afterCommit();
         $engine->refresh();
 
         return redirect()->route('admin.restaurants.index')->with('status', 'Restaurant added.');
@@ -78,7 +80,7 @@ class RestaurantController extends Controller
     {
         $restaurant = $this->find($id);
         DB::table('restaurants')->where('id', $id)->update([
-            'is_active'  => $restaurant->is_active ? 0 : 1,
+            'is_active' => $restaurant->is_active ? 0 : 1,
             'updated_at' => now(),
         ]);
         $engine->refresh();
@@ -104,8 +106,8 @@ class RestaurantController extends Controller
     {
         return [
             'restaurant' => $restaurant,
-            'cuisines'   => DB::table('restaurants')->distinct()->orderBy('cuisine_type')->pluck('cuisine_type')->all(),
-            'states'     => DB::table('locations')->distinct()->orderBy('state')->pluck('state')->all(),
+            'cuisines' => DB::table('restaurants')->distinct()->orderBy('cuisine_type')->pluck('cuisine_type')->all(),
+            'states' => DB::table('locations')->distinct()->orderBy('state')->pluck('state')->all(),
         ];
     }
 
@@ -114,18 +116,18 @@ class RestaurantController extends Controller
         $form = $this->formData(null);
 
         $data = $request->validate([
-            'name'            => ['required', 'string', 'max:150'],
-            'description'     => ['nullable', 'string', 'max:1000'],
-            'cuisine_type'    => ['required', Rule::in($form['cuisines'])],
-            'city'            => ['required', 'string', 'max:60'],
-            'state'           => ['required', Rule::in($form['states'])],
-            'address'         => ['required', 'string', 'max:255'],
-            'avg_price'       => ['required', 'numeric', 'min:1', 'max:5000'],
-            'halal_status'    => ['required', Rule::in(['halal_certified', 'not_halal', 'unknown'])],
-            'halal_source'    => ['nullable', 'string', 'max:255', 'required_if:halal_status,halal_certified'],
+            'name' => ['required', 'string', 'max:150'],
+            'description' => ['nullable', 'string', 'max:1000'],
+            'cuisine_type' => ['required', Rule::in($form['cuisines'])],
+            'city' => ['required', 'string', 'max:60'],
+            'state' => ['required', Rule::in($form['states'])],
+            'address' => ['required', 'string', 'max:255'],
+            'avg_price' => ['required', 'numeric', 'min:1', 'max:5000'],
+            'halal_status' => ['required', Rule::in(['halal_certified', 'not_halal', 'unknown'])],
+            'halal_source' => ['nullable', 'string', 'max:255', 'required_if:halal_status,halal_certified'],
             'operating_hours' => ['nullable', 'string', 'max:255'],
-            'latitude'        => ['nullable', 'numeric', 'between:-90,90'],
-            'longitude'       => ['nullable', 'numeric', 'between:-180,180'],
+            'latitude' => ['nullable', 'numeric', 'between:-90,90'],
+            'longitude' => ['nullable', 'numeric', 'between:-180,180'],
         ], [
             'halal_source.required_if' => 'To mark a restaurant halal-certified, record where and when you checked it (for example: MYeHALAL, valid until 2027-03-31, checked 2026-12-15).',
         ]);
@@ -160,20 +162,20 @@ class RestaurantController extends Controller
         $price = (float) $data['avg_price'];
 
         return [
-            'name'            => trim($data['name']),
-            'description'     => $data['description'] ?? null,
-            'cuisine_type'    => $data['cuisine_type'],
-            'category_id'     => $category,
-            'location_id'     => $location,
-            'address'         => $data['address'],
-            'latitude'        => $data['latitude'] ?? null,
-            'longitude'       => $data['longitude'] ?? null,
-            'avg_price'       => $price,
-            'price_range'     => $price <= 15 ? 'budget' : ($price <= 40 ? 'moderate' : 'expensive'),
-            'halal_status'    => $data['halal_status'],
-            'halal_source'    => $data['halal_source'] ?? null,
+            'name' => trim($data['name']),
+            'description' => $data['description'] ?? null,
+            'cuisine_type' => $data['cuisine_type'],
+            'category_id' => $category,
+            'location_id' => $location,
+            'address' => $data['address'],
+            'latitude' => $data['latitude'] ?? null,
+            'longitude' => $data['longitude'] ?? null,
+            'avg_price' => $price,
+            'price_range' => $price <= 15 ? 'budget' : ($price <= 40 ? 'moderate' : 'expensive'),
+            'halal_status' => $data['halal_status'],
+            'halal_source' => $data['halal_source'] ?? null,
             'operating_hours' => $data['operating_hours'] ?? null,
-            'updated_at'      => now(),
+            'updated_at' => now(),
         ];
     }
 }

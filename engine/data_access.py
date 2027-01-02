@@ -1,13 +1,33 @@
-﻿"""
+"""
 data_access.py - reads the tables the recommender needs from MySQL.
 """
 import json
+import os
+import ssl
+import certifi
 import pandas as pd
 import pymysql
 
-DB = dict(host="127.0.0.1", port=3306, user="root", password="",
-          database="food_recommender", charset="utf8mb4")
+_REQUIRED_DB_SETTINGS = ("DB_HOST", "DB_PORT", "DB_USERNAME", "DB_PASSWORD", "DB_DATABASE")
+if os.environ.get("APP_ENV") == "production":
+    missing_db_settings = [name for name in _REQUIRED_DB_SETTINGS if name not in os.environ]
+    if missing_db_settings:
+        raise RuntimeError("Missing production database settings: " + ", ".join(missing_db_settings))
 
+DB = dict(
+    host=os.environ.get("DB_HOST", "127.0.0.1"),
+    port=int(os.environ.get("DB_PORT", "3306")),
+    user=os.environ.get("DB_USERNAME", "root"),
+    password=os.environ.get("DB_PASSWORD", ""),
+    database=os.environ.get("DB_DATABASE", "food_recommender"),
+    charset="utf8mb4",
+    connect_timeout=int(os.environ.get("DB_CONNECT_TIMEOUT", "5")),
+    read_timeout=int(os.environ.get("DB_READ_TIMEOUT", "30")),
+    write_timeout=int(os.environ.get("DB_WRITE_TIMEOUT", "30")),
+)
+
+if os.environ.get("DB_SSL", "").lower() in {"1", "true", "yes", "on"}:
+    DB["ssl"] = ssl.create_default_context(cafile=certifi.where())
 
 def _json_list(value):
     """Turn a JSON text column into a list. NULL, NaN, empty or broken text become []."""
@@ -38,6 +58,17 @@ def _query(conn, sql, columns):
     cur.close()
     return pd.DataFrame(rows, columns=columns)
 
+
+def merge_favorites_with_feedback(favorites, feedback):
+    """Use saved favorites as positive signals unless explicit feedback exists."""
+    favorite_pairs = favorites[["user_id", "restaurant_id"]].drop_duplicates()
+    explicit_pairs = set(feedback[["user_id", "restaurant_id"]].itertuples(index=False, name=None))
+    favorite_pairs = favorite_pairs[
+        ~favorite_pairs.apply(lambda row: (row["user_id"], row["restaurant_id"]) in explicit_pairs, axis=1)
+    ].copy()
+    favorite_pairs["feedback_type"] = "like"
+
+    return pd.concat([favorite_pairs, feedback], ignore_index=True)
 
 def load_all():
     conn = pymysql.connect(**DB)
@@ -78,7 +109,10 @@ def load_all():
             JOIN recommendations rec ON rec.id = rf.recommendation_id
             ORDER BY rf.created_at""", ["user_id", "restaurant_id", "feedback_type"])
 
+        favorites = _query(conn, "SELECT user_id, restaurant_id FROM favourites",
+                           ["user_id", "restaurant_id"])
         users = _query(conn, "SELECT id, name, is_simulated FROM users", ["id", "name", "is_simulated"])
     finally:
         conn.close()
+    feedback = merge_favorites_with_feedback(favorites, feedback)
     return dict(restaurants=restaurants, ratings=ratings, prefs=prefs, feedback=feedback, users=users)

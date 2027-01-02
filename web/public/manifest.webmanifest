@@ -1,16 +1,33 @@
 {
   "name": "FoodieFind - Smart Food Recommendation",
   "short_name": "FoodieFind",
-  "description": "Personalised restaurant recommendations for tourists in Malaysia.",
+  "id": "/",
+  "description": "Personalised food and restaurant recommendations for university students in Malaysia.",
+  "lang": "en-MY",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "orientation": "portrait",
-  "background_color": "#1f3a68",
-  "theme_color": "#1f3a68",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#285b4e",
+  "theme_color": "#285b4e",
   "icons": [
     { "src": "/images/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
     { "src": "/images/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
     { "src": "/images/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    {
+      "name": "Explore restaurants",
+      "short_name": "Explore",
+      "url": "/search",
+      "icons": [{ "src": "/images/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Offline saves",
+      "short_name": "Offline saves",
+      "url": "/offline.html",
+      "icons": [{ "src": "/images/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
   ]
 }

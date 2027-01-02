@@ -35,4 +35,11 @@ return [
         ],
     ],
 
+    'restaurant_images' => [
+        'commons_user_agent' => env('WIKIMEDIA_USER_AGENT', env('APP_NAME', 'Laravel').'/1.0 (restaurant image retrieval)'),
+        'commons_request_delay_ms' => env('WIKIMEDIA_REQUEST_DELAY_MS', 1500),
+        'unsplash_enabled' => env('RESTAURANT_IMAGES_UNSPLASH_ENABLED', false),
+        'unsplash_access_key' => env('RESTAURANT_IMAGES_UNSPLASH_ACCESS_KEY'),
+    ],
+
 ];

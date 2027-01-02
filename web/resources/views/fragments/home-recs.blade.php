@@ -11,22 +11,37 @@
             <h2 id="picks-title" class="h5 mb-0">Top picks for you</h2>
             <a href="{{ route('recommendations') }}">See all</a>
         </div>
-        <div class="h-scroll">
+        <div class="restaurant-rail" data-carousel>
+            <button class="restaurant-rail__arrow restaurant-rail__arrow--previous" type="button" data-carousel-previous aria-label="Scroll top picks left" hidden>
+                <i class="bi bi-chevron-left" aria-hidden="true"></i>
+            </button>
+            <div class="h-scroll" data-carousel-track tabindex="0" aria-label="Top picks for you">
             @foreach ($topPicks as $r)
-                @include('partials.restaurant-mini', ['r' => $r])
+                @include('partials.restaurant-mini', ['r' => $r, 'showReason' => false, 'compact' => true])
             @endforeach
+            </div>
+            <button class="restaurant-rail__arrow restaurant-rail__arrow--next" type="button" data-carousel-next aria-label="Scroll top picks right" hidden>
+                <i class="bi bi-chevron-right" aria-hidden="true"></i>
+            </button>
         </div>
     </section>
 @endif
 
 @if (count($popular))
     <section class="mb-4" aria-labelledby="popular-title">
-        <h2 id="popular-title" class="h5 mb-1">Popular right now</h2>
-        <p class="text-muted small mb-2">Well rated by other users. In this prototype many ratings are simulated for development.</p>
-        <div class="h-scroll">
+        <h2 id="popular-title" class="h5 mb-2">Popular right now</h2>
+        <div class="restaurant-rail" data-carousel>
+            <button class="restaurant-rail__arrow restaurant-rail__arrow--previous" type="button" data-carousel-previous aria-label="Scroll popular restaurants left" hidden>
+                <i class="bi bi-chevron-left" aria-hidden="true"></i>
+            </button>
+            <div class="h-scroll" data-carousel-track tabindex="0" aria-label="Popular right now">
             @foreach ($popular as $r)
-                @include('partials.restaurant-mini', ['r' => $r])
+                @include('partials.restaurant-mini', ['r' => $r, 'showReason' => false, 'compact' => true])
             @endforeach
+            </div>
+            <button class="restaurant-rail__arrow restaurant-rail__arrow--next" type="button" data-carousel-next aria-label="Scroll popular restaurants right" hidden>
+                <i class="bi bi-chevron-right" aria-hidden="true"></i>
+            </button>
         </div>
     </section>
 @endif

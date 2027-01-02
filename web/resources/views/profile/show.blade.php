@@ -12,6 +12,16 @@
             <div class="card-body p-4">
                 <h2 class="h5">Account details</h2>
 
+                <section class="theme-preference mb-4" aria-labelledby="theme-preference-heading">
+                    <label id="theme-preference-heading" for="theme-preference" class="form-label fw-semibold">Appearance</label>
+                    <p class="form-text mt-0 mb-2">Choose how FoodieFind looks on this device.</p>
+                    <select id="theme-preference" class="form-select" data-theme-select>
+                        <option value="light">Light</option>
+                        <option value="dark">Dark</option>
+                        <option value="system">System</option>
+                    </select>
+                </section>
+
                 @if ($errors->getBag('profile')->any())
                     <div class="alert alert-danger" role="alert">
                         <ul class="mb-0">
@@ -108,6 +118,79 @@
                     <a class="btn btn-outline-primary" href="{{ route('favourites') }}">My favourites</a>
                     <a class="btn btn-outline-primary" href="{{ route('history') }}">Recommendation history</a>
                 </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="row g-4 mt-1" id="privacy">
+    <div class="col-lg-7">
+        <div class="card">
+            <div class="card-body p-4">
+                <h2 class="h5">Privacy and data</h2>
+                <p class="text-muted small">
+                    FoodieFind keeps your preferences, ratings, favourites, what you viewed and searched, and the
+                    recommendations it showed you, so it can personalise your list. You are in control of all of it.
+                </p>
+
+                <div class="d-flex flex-wrap gap-2 mb-2">
+                    <a class="btn btn-outline-primary" href="{{ route('profile.export') }}" download="foodiefind-my-data.json">
+                        <i class="bi bi-download me-1" aria-hidden="true"></i>Download my data
+                    </a>
+                    <form method="POST" action="{{ route('search-history.clear') }}">
+                        @csrf
+                        <button type="submit" class="btn btn-outline-secondary">Clear search history</button>
+                    </form>
+                    <form method="POST" action="{{ route('recently-viewed.clear') }}">
+                        @csrf
+                        <button type="submit" class="btn btn-outline-secondary">Clear recently viewed</button>
+                    </form>
+                    <form method="POST" action="{{ route('history.clear') }}"
+                          onsubmit="return confirm('Clear your recommendation history? This also forgets your Helpful and Not for me votes.');">
+                        @csrf
+                        <button type="submit" class="btn btn-outline-secondary">Clear recommendation history</button>
+                    </form>
+                </div>
+                <p class="text-muted small mb-4">Clearing the recommendation history also forgets your Helpful and Not for me votes.</p>
+
+                <h3 class="h6">Sign out of other devices</h3>
+                @if ($errors->getBag('sessions')->any())
+                    <div class="alert alert-danger" role="alert">{{ $errors->getBag('sessions')->first() }}</div>
+                @endif
+                <form method="POST" action="{{ route('profile.sessions.logout-others') }}" class="row g-2 align-items-end">
+                    @csrf
+                    <div class="col-sm-8">
+                        <label for="sessions_password" class="form-label">Your password</label>
+                        <input type="password" id="sessions_password" name="current_password" autocomplete="current-password" required class="form-control">
+                    </div>
+                    <div class="col-sm-4">
+                        <button type="submit" class="btn btn-outline-dark w-100">Sign out others</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-5">
+        <div class="card border border-danger">
+            <div class="card-body p-4">
+                <h2 class="h5 text-danger">Delete my account</h2>
+                <p class="small">This permanently deletes your account, preferences, ratings, favourites, history and feedback. It cannot be undone.</p>
+                @if ($errors->getBag('delete')->any())
+                    <div class="alert alert-danger" role="alert">{{ $errors->getBag('delete')->first() }}</div>
+                @endif
+                <form method="POST" action="{{ route('profile.destroy') }}"
+                      onsubmit="return confirm('Delete your account permanently? This cannot be undone.');">
+                    @csrf
+                    <div class="mb-3">
+                        <label for="delete_password" class="form-label">Your password</label>
+                        <input type="password" id="delete_password" name="current_password" autocomplete="current-password" required class="form-control">
+                    </div>
+                    <div class="mb-3">
+                        <label for="delete_confirm" class="form-label">Type DELETE to confirm</label>
+                        <input type="text" id="delete_confirm" name="confirm" autocomplete="off" required class="form-control">
+                    </div>
+                    <button type="submit" class="btn btn-danger w-100">Delete my account</button>
+                </form>
             </div>
         </div>
     </div>

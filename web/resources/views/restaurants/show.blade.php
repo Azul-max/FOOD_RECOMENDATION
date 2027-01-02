@@ -22,8 +22,19 @@
 <div class="row g-4">
     <div class="col-lg-7">
         <div class="card shadow-sm mb-4">
+            @include('partials.restaurant-image', ['r' => $restaurant])
             <div class="card-body p-4">
                 <h1 class="h3">{{ $restaurant->name }}</h1>
+                <button type="button" class="btn btn-outline-secondary btn-sm mb-2" data-offline-save
+                        data-offline-id="{{ $restaurant->id }}" data-offline-name="{{ $restaurant->name }}"
+                        data-offline-cuisine="{{ $restaurant->cuisine_type }}" data-offline-city="{{ $restaurant->city }}"
+                        data-offline-state="{{ $restaurant->state }}" data-offline-price-range="{{ $restaurant->price_range }}"
+                        data-offline-avg-price="{{ $restaurant->avg_price }}" data-offline-halal="{{ $restaurant->halal_status }}"
+                        data-offline-url="{{ route('restaurants.show', $restaurant->id) }}"
+                        data-offline-menu="{{ $menu->map(fn ($item) => ['name' => $item->food_name, 'price' => number_format($item->food_price, 2, '.', '')])->toJson() }}"
+                        aria-pressed="false">
+                    <i class="bi bi-download me-1" aria-hidden="true"></i>Save details offline
+                </button>
                 @auth
                     <form method="POST" action="{{ route('favourite.toggle', $restaurant->id) }}" class="mb-2">
                         @csrf
@@ -36,7 +47,7 @@
 
                 <div class="mb-3">
                     <span class="badge text-bg-secondary">{{ $restaurant->cuisine_type }}</span>
-                    <span class="badge text-bg-light border">{{ ucfirst($restaurant->price_range) }} &middot; about RM{{ number_format($restaurant->avg_price, 0) }} per person</span>
+                    <span class="badge text-bg-light border">@if ($restaurant->avg_price) {{ ucfirst($restaurant->price_range) }} &middot; about RM{{ number_format($restaurant->avg_price, 0) }} per person @else Price not available @endif</span>
                     @if ($restaurant->halal_status === 'halal_certified')
                         <span class="badge badge-halal">Halal-certified</span>
                     @elseif ($restaurant->halal_status === 'not_halal')
@@ -175,10 +186,18 @@
 @if (count($similar))
     <section class="mt-4" aria-labelledby="similar-title">
         <h2 id="similar-title" class="h5 mb-3">More like this</h2>
-        <div class="h-scroll">
+        <div class="restaurant-rail" data-carousel>
+            <button class="restaurant-rail__arrow restaurant-rail__arrow--previous" type="button" data-carousel-previous aria-label="Scroll similar restaurants left" hidden>
+                <i class="bi bi-chevron-left" aria-hidden="true"></i>
+            </button>
+            <div class="h-scroll" data-carousel-track tabindex="0" aria-label="More restaurants like this">
             @foreach ($similar as $s)
                 @include('partials.restaurant-mini', ['r' => $s])
             @endforeach
+            </div>
+            <button class="restaurant-rail__arrow restaurant-rail__arrow--next" type="button" data-carousel-next aria-label="Scroll similar restaurants right" hidden>
+                <i class="bi bi-chevron-right" aria-hidden="true"></i>
+            </button>
         </div>
     </section>
 @endif

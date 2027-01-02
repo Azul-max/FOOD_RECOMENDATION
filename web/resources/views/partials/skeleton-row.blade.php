@@ -7,7 +7,6 @@
                 <span class="skeleton" style="height: 18px; width: 75%;"></span>
                 <span class="skeleton" style="height: 13px; width: 45%;"></span>
                 <span class="skeleton" style="height: 20px; width: 60%;"></span>
-                <span class="skeleton mt-auto" style="height: 13px; width: 90%;"></span>
             </div>
         @endfor
     </div>
